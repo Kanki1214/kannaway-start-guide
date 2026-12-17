@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>キャナウェイ スタートガイド</title>
+<style>
+:root {
+--bg: #fdf6e7;
+--bg-soft: #f8ecd4;
+--card: #fffdf8;
+--ink: #4a3f2a;
+--ink-soft: #7a6c52;
+--green: #5d8a4e;
+--green-deep: #47703a;
+--green-soft: #eef4e4;
+--gold: #c39a3b;
+--gold-soft: #faf0d7;
+--line-green: #06c755;
+--pink: #e58aa5;
+--radius: 20px;
+--shadow: 0 4px 18px rgba(122, 96, 44, 0.10);
+}
+* { box-sizing: border-box;}
+html { scroll-behavior: smooth;}
+body {
+margin: 0;
+background: var(--bg);
+color: var(--ink);
+font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+font-size: 16px;
+line-height: 1.85;
+padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+}
+.wrap {
+max-width: 640px;
+margin: 0 auto;
+padding: 0 16px 48px;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+text-align: center;
+padding: 36px 8px 8px;
+}
+.hero-chosu {
+width: 168px;
+height: auto;
+border-radius: 36px;
+box-shadow: var(--shadow);
+}
+.hero h1 {
+margin: 14px 0 6px;
+font-size: 30px;
+line-height: 1.4;
+letter-spacing: 0.04em;
+color: var(--green-deep);
+}
+.hero-sub {
+margin: 0;
+color: var(--ink-soft);
+font-size: 15px;
+}
+.hero-welcome {
+margin: 18px auto 0;
+max-width: 30em;
+font-size: 15.5px;
+}
+
+/* ---------- Chosu guide (speech bubble) ---------- */
+.guide {
+display: flex;
+align-items: center;
+gap: 12px;
+margin: 4px 0 18px;
+text-align: left;
+}
+.guide-img {
+flex: 0 0 auto;
+width: 86px;
+height: 86px;
+object-fit: cover;
+object-position: top center;
+border-radius: 24px;
+box-shadow: 0 3px 10px rgba(122, 96, 44, 0.15);
+}
+.bubble {
+position: relative;
+flex: 1;
+background: #ffffff;
+border: 1.5px solid var(--bg-soft);
+border-radius: 16px;
+padding: 10px 14px;
+font-size: 14.5px;
+line-height: 1.65;
+}
+.bubble::before {
+content: "";
+position: absolute;
+left: -8px;
+top: 50%;
+margin-top: -7px;
+width: 14px;
+height: 14px;
+background: #ffffff;
+border-left: 1.5px solid var(--bg-soft);
+border-bottom: 1.5px solid var(--bg-soft);
+transform: rotate(45deg);
+}
+.bubble-who {
+display: block;
+font-size: 11.5px;
+font-weight: 800;
+color: var(--green);
+letter-spacing: 0.06em;
+margin-bottom: 2px;
+}
+.guide-center {
+flex-direction: column;
+margin: 18px auto 0;
+max-width: 430px;
+text-align: center;
+}
+.bubble-center::before {
+left: 50%;
+top: -8px;
+margin: 0 0 0 -7px;
+border-left: 1.5px solid var(--bg-soft);
+border-bottom: none;
+border-top: 1.5px solid var(--bg-soft);
+}
+
+/* ---------- Flow overview ---------- */
+.flow {
+background: var(--card);
+border: 1.5px solid var(--bg-soft);
+border-radius: var(--radius);
+box-shadow: var(--shadow);
+padding: 20px 22px 14px;
+margin-top: 28px;
+}
+.flow h2 {
+margin: 0 0 10px;
+font-size: 16px;
+color: var(--green-deep);
+text-align: center;
+}
+.flow ol {
+list-style: none;
+margin: 0;
+padding: 0;
+}
+.flow li { border-top: 1px dashed var(--bg-soft);}
+.flow li:first-child { border-top: none;}
+.flow a {
+display: flex;
+align-items: center;
+gap: 12px;
+padding: 10px 2px;
+min-height: 44px;
+color: var(--ink);
+text-decoration: none;
+font-size: 15px;
+}
+.flow-num {
+flex: 0 0 auto;
+width: 26px;
+height: 26px;
+border-radius: 50%;
+background: var(--green-soft);
+color: var(--green-deep);
+font-size: 13px;
+font-weight: 700;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+}
+.flow-arrow { margin-left: auto; color: var(--gold); font-size: 13px;}
+
+/* ---------- Step cards ---------- */
+.step {
+background: var(--card);
+border: 1.5px solid var(--bg-soft);
+border-radius: var(--radius);
+box-shadow: var(--shadow);
+padding: 26px 22px 28px;
+margin-top: 26px;
+}
+.step-head {
+display: flex;
+align-items: flex-start;
+gap: 14px;
+margin-bottom: 14px;
+}
+.badge {
+flex: 0 0 auto;
+width: 52px;
+height: 52px;
+border-radius: 50%;
+background: linear-gradient(145deg, #7ba866, var(--green-deep));
+color: #ffffff;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+line-height: 1.1;
+box-shadow: 0 3px 8px rgba(71, 112, 58, 0.30);
+}
+.badge-label { font-size: 9px; letter-spacing: 0.08em;}
+.badge-num { font-size: 20px; font-weight: 800;}
+.badge-intro {
+background: linear-gradient(145deg, #d9b45f, var(--gold));
+box-shadow: 0 3px 8px rgba(195, 154, 59, 0.30);
+font-size: 22px;
+}
+.badge-final {
+background: linear-gradient(145deg, #eda9bf, var(--pink));
+box-shadow: 0 3px 8px rgba(229, 138, 165, 0.30);
+font-size: 22px;
+}
+.step h2 {
+margin: 2px 0 0;
+font-size: 20px;
+line-height: 1.5;
+color: var(--ink);
+flex: 1;
+min-width: 0;
+}
+.h-line { display: block; white-space: nowrap;}
+.h-nowrap { white-space: nowrap;}
+@media (max-width: 560px) {
+.wrap { padding: 0 12px 40px;}
+.step { padding: 24px 16px 26px;}
+.step-head { gap: 10px;}
+.badge { width: 46px; height: 46px;}
+.badge-num { font-size: 18px;}
+.step h2 { font-size: 18px; letter-spacing: -0.01em;}
+.step h2.title-long { font-size: 16.5px;}
+.step h2.title-intro { font-size: 17px;}
+}
+@media (max-width: 380px) {
+.step h2 { font-size: 16.5px;}
+.step h2.title-long { font-size: 15.5px;}
+.step h2.title-intro { font-size: 15.5px;}
+}
+.step p { margin: 10px 0;}
+
+/* ---------- Buttons ---------- */
+.btn {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+width: 100%;
+min-height: 56px;
+padding: 14px 18px;
+margin-top: 16px;
+border-radius: 999px;
+background: var(--green);
+color: #ffffff;
+font-size: 16.5px;
+font-weight: 700;
+text-decoration: none;
+text-align: center;
+line-height: 1.5;
+box-shadow: 0 4px 12px rgba(93, 138, 78, 0.35);
+}
+.btn:active { transform: translateY(1px);}
+.btn-big { min-height: 64px; font-size: 17.5px;}
+.btn-line { background: var(--line-green); box-shadow: 0 4px 12px rgba(6, 199, 85, 0.30);}
+.btn-gold { background: var(--gold); box-shadow: 0 4px 12px rgba(195, 154, 59, 0.35);}
+.btn-ext { font-size: 13px; opacity: 0.85;}
+
+/* ---------- Inner boxes ---------- */
+.howto {
+background: var(--green-soft);
+border-radius: 14px;
+padding: 16px 18px 8px;
+margin-top: 16px;
+}
+.howto h3 {
+margin: 0 0 8px;
+font-size: 15px;
+color: var(--green-deep);
+}
+.howto ol {
+margin: 0;
+padding-left: 1.4em;
+}
+.howto li { margin-bottom: 8px;}
+.howto h4 {
+margin: 16px 0 6px;
+font-size: 15px;
+color: var(--green-deep);
+}
+.howto h4:first-of-type { margin-top: 12px;}
+.howto p { margin: 6px 0 4px; font-size: 15px;}
+.setting {
+display: flex;
+align-items: center;
+flex-wrap: wrap;
+gap: 6px 10px;
+margin: 6px 0;
+}
+.setting-from {
+background: #ffffff;
+border: 1px solid #d8e2c8;
+border-radius: 8px;
+padding: 2px 10px;
+font-size: 13.5px;
+font-weight: 700;
+letter-spacing: 0.02em;
+color: var(--ink-soft);
+}
+.setting-to {
+background: var(--green-deep);
+color: #ffffff;
+border-radius: 8px;
+padding: 2px 12px;
+font-size: 14.5px;
+font-weight: 700;
+}
+.setting-arr { color: var(--green); font-weight: 700;}
+
+.login-box {
+background: var(--gold-soft);
+border: 1.5px dashed var(--gold);
+border-radius: 14px;
+padding: 16px 18px;
+margin-top: 16px;
+}
+.login-box h3 {
+margin: 0 0 6px;
+font-size: 15px;
+color: #96702a;
+}
+.login-box p { margin: 6px 0; font-size: 15px;}
+.pw-formula {
+background: #ffffff;
+border-radius: 10px;
+padding: 10px 12px;
+margin-top: 10px;
+text-align: center;
+font-weight: 700;
+font-size: 15.5px;
+line-height: 1.7;
+}
+.pw-plus { color: var(--gold); margin: 0 2px;}
+.pw-example { text-align: center; color: var(--ink-soft); font-size: 13.5px; margin-top: 6px;}
+.small { font-size: 13.5px; color: var(--ink-soft);}
+
+.must {
+background: #fdf0ec;
+border: 1.5px solid #f0c4b4;
+border-radius: 14px;
+padding: 18px 18px;
+margin-top: 16px;
+text-align: center;
+}
+.must-title { font-weight: 800; color: #b3543a; margin: 0 0 12px; font-size: 15.5px;}
+.must-item {
+display: block;
+background: #ffffff;
+border: 2px solid #e8a58d;
+color: #a34a30;
+border-radius: 14px;
+padding: 10px 16px;
+font-weight: 800;
+font-size: 22px;
+line-height: 1.4;
+margin: 10px auto;
+max-width: 340px;
+}
+.must-note { margin: 12px 0 0; font-size: 14.5px;}
+
+.meta {
+background: var(--bg);
+border-radius: 12px;
+padding: 12px 16px;
+margin-top: 16px;
+font-size: 14.5px;
+}
+.meta p { margin: 4px 0;}
+.meta-k { color: var(--ink-soft); font-size: 13px; margin-right: 6px;}
+
+.video-title {
+background: var(--bg);
+border-radius: 12px;
+padding: 14px 16px;
+margin-top: 14px;
+font-size: 16.5px;
+font-weight: 800;
+line-height: 1.7;
+}
+.video-title-k {
+display: block;
+color: var(--ink-soft);
+font-size: 13px;
+font-weight: 700;
+margin-bottom: 4px;
+}
+
+.quote {
+margin-top: 20px;
+padding: 18px 18px 10px;
+border-radius: 14px;
+background: linear-gradient(160deg, #fdf3e3, #fdeef3);
+text-align: center;
+}
+.quote p { margin: 6px 0; font-size: 15.5px;}
+.quote-en {
+font-weight: 700;
+color: var(--green-deep);
+letter-spacing: 0.01em;
+}
+
+.pw-box {
+background: var(--gold-soft);
+border: 1.5px dashed var(--gold);
+border-radius: 14px;
+padding: 16px 18px;
+margin-top: 16px;
+text-align: center;
+}
+.pw-box p { margin: 6px 0; font-size: 15px;}
+.pw-row {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 10px;
+flex-wrap: wrap;
+margin: 10px 0 4px;
+}
+.pw-value {
+background: #ffffff;
+border-radius: 10px;
+padding: 8px 20px;
+font-size: 22px;
+font-weight: 800;
+letter-spacing: 0.12em;
+color: #96702a;
+}
+.copy-btn {
+min-height: 44px;
+padding: 8px 18px;
+border: none;
+border-radius: 999px;
+background: var(--gold);
+color: #ffffff;
+font-size: 14.5px;
+font-weight: 700;
+cursor: pointer;
+}
+.copy-btn-copied { background: var(--green);}
+
+.caution {
+display: inline-block;
+background: #fdf0ec;
+color: #b3543a;
+border-radius: 999px;
+padding: 3px 14px;
+font-size: 13.5px;
+font-weight: 700;
+margin-top: 4px;
+}
+
+.video-place {
+margin: 12px 2px 0;
+text-align: right;
+color: var(--ink-soft);
+font-size: 13.5px;
+line-height: 1.6;
+}
+
+video {
+width: 100%;
+border-radius: 14px;
+margin-top: 14px;
+background: #000000;
+display: block;
+}
+
+footer {
+text-align: center;
+margin-top: 36px;
+padding-top: 22px;
+border-top: 1.5px dashed var(--bg-soft);
+color: var(--ink-soft);
+font-size: 14px;
+}
+footer a {
+color: var(--green-deep);
+font-weight: 700;
+text-decoration: none;
+display: inline-block;
+min-height: 32px;
+padding: 4px 2px;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ===== Hero ===== -->
+<header class="hero">
+<img class="hero-chosu" src="assets/chosu-wave.png" alt="手を振るちょす" />
+<h1>キャナウェイ<br />スタートガイド</h1>
+<p class="hero-sub">〜 はじめてのオリエンテーション 〜</p>
+<div class="guide guide-center">
+<div class="bubble bubble-center">
+<span class="bubble-who">ちょす</span>
+<span class="h-line">こんにちは、ちょすだよ！</span><span class="h-line">ぼくが順番に案内するから、</span><span class="h-line">一緒に進めていこうね🌿</span>
+</div>
+</div>
+<p class="hero-welcome"><span class="h-line">キャナウェイへようこそ😊</span><span class="h-line">ご登録ありがとうございます。</span><span class="h-line">最初にやっていただくことを、</span><span class="h-line">順番にご案内しますね。</span></p>
+</header>
+
+<!-- ===== Flow ===== -->
+<nav class="flow" aria-label="スタートの流れ">
+<h2>🌱 スタートの流れ</h2>
+<ol>
+<li><a href="#intro"><span class="flow-num">!</span>まずはマイページに入りましょう<span class="flow-arrow">›</span></a></li>
+<li><a href="#step1"><span class="flow-num">1</span>公式LINEに登録しましょう<span class="flow-arrow">›</span></a></li>
+<li><a href="#step2"><span class="flow-num">2</span>グループLINEに参加しましょう<span class="flow-arrow">›</span></a></li>
+<li><a href="#step3"><span class="flow-num">3</span>製品について知りましょう<span class="flow-arrow">›</span></a></li>
+<li><a href="#step4"><span class="flow-num">4</span><span><span class="h-line">スピリチュアルな面からみた</span><span class="h-line">製品の使い方</span></span><span class="flow-arrow">›</span></a></li>
+<li><a href="#step5"><span class="flow-num">5</span>報酬プランを知りましょう<span class="flow-arrow">›</span></a></li>
+<li><a href="#step6"><span class="flow-num">6</span>スマートシップについて<span class="flow-arrow">›</span></a></li>
+<li><a href="#keita"><span class="flow-num">♥</span>最後に、けいたさんの動画<span class="flow-arrow">›</span></a></li>
+</ol>
+</nav>
+
+<!-- ===== はじめに ===== -->
+<section class="step" id="intro">
+<div class="step-head">
+<div class="badge badge-intro" aria-hidden="true">🌱</div>
+<h2 class="title-intro"><span class="h-line">はじめに</span><span class="h-line">まずはマイページに入りましょう</span></h2>
+</div>
+<div class="guide">
+<img class="guide-img" src="assets/chosu-smile.png" alt="笑顔のちょす" />
+<div class="bubble">
+<span class="bubble-who">ちょす</span>
+<span class="h-line">まずはマイページに</span><span class="h-line">入ってみよう！</span>
+</div>
+</div>
+<p><span class="h-line">キャナウェイのスタートは、</span><span class="h-line">まず<strong>マイページに入ること</strong>が大事です😊</span><span class="h-line">下のボタンから、キャナウェイの</span><span class="h-line">公式サイトを開いてください。</span></p>
+<a class="btn btn-big" href="https://kannaway.com/#" target="_blank" rel="noopener"><span><span class="h-line">キャナウェイ公式サイト</span><span class="h-line">（マイページ）はこちら</span></span> <span class="btn-ext">↗</span></a>
+
+<div class="howto">
+<h3>🌐 言語設定のしかた（スマホの場合）</h3>
+<ol>
+<li><span class="h-line">スマホで見た場合、</span><span class="h-line"><strong>右上の三本線の上に、</strong></span><span class="h-line"><strong>言語を変更するボタン</strong>があります。</span></li>
+<li><span class="h-line">下のように変更すると</span><span class="h-line">見やすいです😊</span>
+<div class="setting"><span class="setting-from">CHOOSE COUNTRY</span><span class="setting-arr">→</span><span class="setting-to">Japan</span></div>
+<div class="setting"><span class="setting-from">CHOOSE YOUR LANGUAGE</span><span class="setting-arr">→</span><span class="setting-to">Japanese</span></div>
+</li>
+</ol>
+</div>
+
+<div class="login-box">
+<h3>🔑 初回のログインについて</h3>
+<p><span class="h-line">初回のログインは、<strong>メールアドレス</strong>と、</span><span class="h-line"><strong>登録の時につけたパスワード</strong>です。</span></p>
+<p><span class="h-line">パスワードは、</span><span class="h-line"><strong>ご自身で考えてつけたもの</strong>か、</span><span class="h-line"><strong>グループで統一しているこちらの</strong></span><span class="h-line"><strong>パスワード</strong>のどちらかです。</span></p>
+<p><span class="h-line">グループで統一している</span><span class="h-line">パスワードはこちらです👇</span></p>
+<div class="pw-formula"><span class="h-line">名前<span class="pw-plus">＋</span>@<span class="pw-plus">＋</span>お誕生日4桁</span><span class="h-line"><span class="small">（アルファベット最初の1文字は大文字）</span></span></div>
+<p class="pw-example"><span class="h-line">（例）お名前が Taro さん、</span><span class="h-line">お誕生日が1月1日なら → Taro@0101</span></p>
+</div>
+
+<div class="guide" style="margin-top:20px;">
+<img class="guide-img" src="assets/chosu-thumb.png" alt="親指を立てるちょす" />
+<div class="bubble">
+<span class="bubble-who">ちょす</span>
+<span class="h-line">ホーム画面に置くと、</span><span class="h-line">すぐ開けて便利だよ！</span>
+</div>
+</div>
+
+<div class="howto">
+<h3><span class="h-line">📱 マイページをホーム画面に</span><span class="h-line">置きましょう</span></h3>
+<p><span class="h-line">マイページをスマホのホーム画面に</span><span class="h-line">追加すると、アプリみたいに</span><span class="h-line">ワンタップで開けて便利です😊</span></p>
+<h4>iPhone（Safari）の場合</h4>
+<ol>
+<li>マイページを開きます</li>
+<li><span class="h-line">画面の下にある「共有」ボタン</span><span class="h-line">（四角に上向き矢印のマーク）を</span><span class="h-line">押します</span></li>
+<li>「ホーム画面に追加」を押します</li>
+<li>右上の「追加」を押したら完了です</li>
+</ol>
+<h4>Android（Chrome）の場合</h4>
+<ol>
+<li>マイページを開きます</li>
+<li>右上の「⋮」メニューを押します</li>
+<li><span class="h-line">「ホーム画面に追加」</span><span class="h-line">（または「アプリをインストール」）を</span><span class="h-line">押したら完了です</span></li>
+</ol>
+</div>
+</section>
+
+<!-- ===== ステップ① 公式LINE ===== -->
+<section class="step" id="step1">
+<div class="step-head">
+<div class="badge" aria-hidden="true"><span class="badge-label">STEP</span><span class="badge-num">1</span></div>
+<h2><span class="h-nowrap">公式LINEに登録しましょう</span></h2>
+</div>
+<div class="guide">
+<img class="guide-img" src="assets/chosu-cheer.png" alt="両手を上げるちょす" />
+<div class="bubble">
+<span class="bubble-who">ちょす</span>
+<span class="h-line">公式LINEの登録は</span><span class="h-line">1分ほどで終わるよ。</span><span class="h-line">登録したら&#x3010;会員ID&#x3011;と</span><span class="h-line">&#x3010;ご紹介者の名前&#x3011;を</span><span class="h-line">送ってね！</span>
+</div>
+</div>
+<p><span class="h-line">登録すると、毎朝8時ごろに</span><span class="h-line">「今日の記録」が届きます🌿</span><span class="h-line">ポチッと押すだけ、10秒で終わります♫</span><span class="h-line">続けていると、14日目と30日目に、</span><span class="h-line">自分の記録レポートも届きます✨</span></p>
+<p>登録は1分ほどで終わります。</p>
+
+<div class="must">
+<p class="must-title"><span class="h-line">⚠️ 公式LINEに登録されましたら、</span><span class="h-line">この2つを必ず送信してくださいませ</span></p>
+<span class="must-item">&#x3010;会員ID&#x3011;</span>
+<span class="must-item">&#x3010;ご紹介者の名前&#x3011;</span>
+<p class="must-note">お忘れのないよう、お願いいたします😊</p>
+</div>
+
+<p style="margin-top:16px;"><span class="h-line">登録のやり方と、毎日の記録の仕方は、</span><span class="h-line">こちらのページにまとめました👇</span><span class="h-line">ページの中のボタンから、</span><span class="h-line">公式LINEを友だち追加してください😊</span><span class="h-line">毎月の体験シェア会のご案内も、</span><span class="h-line">このLINEに届きます。</span></p>
+<p><span class="h-line">ぜひ登録して、毎日の記録を</span><span class="h-line">一緒に続けていきましょう✨</span></p>
+<a class="btn btn-line" href="https://kanki1214.github.io/kannaway-support-lp/" target="_blank" rel="noopener"><span><span class="h-line">登録のやり方と毎日の</span><span class="h-line">記録の仕方はこちら</span></span> <span class="btn-ext">↗</span></a>
+</section>
+
+<!-- ===== ステップ② グループLINE ===== -->
+<section class="step" id="step2">
+<div class="step-head">
+<div class="badge" aria-hidden="true"><span class="badge-label">STEP</span><span class="badge-num">2</span></div>
+<h2><span class="h-nowrap">グループLINEに参加しましょう</span></h2>
+</div>
+<div style="text-align:center; margin: 6px 0 14px;">
+<img class="guide-img" src="assets/chosu-thumb.png" alt="親指を立てるちょす" />
+</div>
+<p style="text-align:center; margin: 0;"><span class="h-line">ご紹介者さんが教えてくれた</span><span class="h-line">グループLINEに参加しましょう</span></p>
+<p style="text-align:center; margin: 14px 0 0;"><span class="h-line">ゆくゆくは、ご自身で</span><span class="h-line">グループLINEを作成して、</span><span class="h-line">チームを大きくして、</span><span class="h-line">みんなをまとめていけると、</span><span class="h-line">もっと素敵ですね😊</span></p>
+</section>
+
+<!-- ===== ステップ③ 製品について ===== -->
+<section class="step" id="step3">
+<div class="step-head">
+<div class="badge" aria-hidden="true"><span class="badge-label">STEP</span><span class="badge-num">3</span></div>
+<h2><span class="h-nowrap">製品について知りましょう</span></h2>
+</div>
+<div class="guide">
+<img class="guide-img" src="assets/chosu-surprise.png" alt="驚くちょす" />
+<div class="bubble">
+<span class="bubble-who">ちょす</span>
+<span class="h-line">製品の使い方は、</span><span class="h-line">この収録動画で</span><span class="h-line">確認できるよ！</span>
+</div>
+</div>
+<p><span class="h-line">本当にあなたの『人生が変わる✨』ほど</span><span class="h-line">素晴らしいキャナウエイ🌿製品です。</span></p>
+<p><span class="h-line">使い方をしっかり理解して継続すると、</span><span class="h-line">『キャナウエイの製品たち』は</span><span class="h-line">あらゆる面であなたの最強の</span><span class="h-line">『応援パートナー』になります。</span></p>
+<p><span class="h-line">✨専門知識がすごい。美人助産師</span><span class="h-line">『あゆちゃん』をゲストに招いて、</span><span class="h-line">『キャナウエイジャパン🇯🇵 </span><span class="h-line">全製品完全攻略法』のzoomの</span><span class="h-line">アーカイブをご覧ください。</span></p>
+
+<div class="meta">
+<p><span class="h-line"><span class="meta-k">収録動画</span>『全製品🌿完全攻略法ZOOM』</span><span class="h-line">製品完全攻略法（2024.10.01）</span></p>
+<p><span class="meta-k">スピーカー</span>窪田愛由、ヘイゼル香代子 ほか</p>
+<p><span class="meta-k">再生時間</span>1時間7分</p>
+</div>
+<a class="btn" href="https://youtu.be/OhzPfl2_O74" target="_blank" rel="noopener">▶ 収録動画を見る（YouTube） <span class="btn-ext">↗</span></a>
+
+<div class="quote">
+<p>🌈人生はあなたが思うより<br />ずっと短いのです🌿</p>
+<p>だから会いたい人には絶対会って❣️<br />あなたから行動しよう🌈</p>
+<p class="quote-en">Your youngest day is today<br />so don't hesitate just DO IT✨✨✨</p>
+</div>
+</section>
+
+<!-- ===== ステップ④ スピ面 ===== -->
+<section class="step" id="step4">
+<div class="step-head">
+<div class="badge" aria-hidden="true"><span class="badge-label">STEP</span><span class="badge-num">4</span></div>
+<h2 class="title-long"><span class="h-line">スピリチュアルな面からみた</span><span class="h-line">製品の使い方</span></h2>
+</div>
+<div class="guide">
+<img class="guide-img" src="assets/chosu-calm.png" alt="目を閉じるちょす" />
+<div class="bubble">
+<span class="bubble-who">ちょす</span>
+<span class="h-line">スピリチュアルな面からの</span><span class="h-line">使い方のお話だよ。</span><span class="h-line">ぜひ見てみてね！</span>
+</div>
+</div>
+<div class="video-title">
+<span class="video-title-k">ZOOMアーカイブ</span>
+<span class="h-line">&#x3010;キャナウェイ製品を</span><span class="h-line">スピリチュアル・霊体・ご神事・</span><span class="h-line">祭司的に活用するシェア会&#x3011;</span>
+</div>
+<p><span class="caution">※キャナウェイ会員のみ視聴可能</span></p>
+<a class="btn" href="https://youtu.be/ZDlp6kSOp2s?si=X2ygWGjti3l1l0qv" target="_blank" rel="noopener"><span><span class="h-line">▶ シェア会のアーカイブを</span><span class="h-line">見る（YouTube）</span></span> <span class="btn-ext">↗</span></a>
+</section>
+
+<!-- ===== ステップ⑤ 報酬プラン ===== -->
+<section class="step" id="step5">
+<div class="step-head">
+<div class="badge" aria-hidden="true"><span class="badge-label">STEP</span><span class="badge-num">5</span></div>
+<h2><span class="h-nowrap">報酬プランを知りましょう</span></h2>
+</div>
+<div class="guide">
+<img class="guide-img" src="assets/chosu-smile.png" alt="笑顔のちょす" />
+<div class="bubble">
+<span class="bubble-who">ちょす</span>
+<span class="h-line">報酬プランのページは</span><span class="h-line">ロックがかかっているから、</span><span class="h-line">下のパスワードを使ってね！</span>
+</div>
+</div>
+<p><span class="h-line">報酬プランをわかりやすくしたものです。</span><span class="h-line">動画や概要書面をまとめたものに</span><span class="h-line">なりますので、非公式となります。</span></p>
+<a class="btn btn-gold" href="https://kanki1214.github.io/kannaway-lp/" target="_blank" rel="noopener">報酬プランのページはこちら <span class="btn-ext">↗</span></a>
+
+<div class="pw-box">
+<p><span class="h-line">こちらは、会員以外の方が</span><span class="h-line">見れないように、</span><span class="h-line">ロックをかけています🔑</span></p>
+<p>現在のパスワードはこちらです👇</p>
+<div class="pw-row">
+<span class="pw-value" id="pwValue">gold2026</span>
+<button type="button" class="copy-btn" id="copyBtn">コピーする</button>
+</div>
+<p class="small"><span class="h-line">パスワードは時々変更することも</span><span class="h-line">ありますので、入れなくなったら</span><span class="h-line">ご連絡くださいませ。</span></p>
+</div>
+</section>
+
+<!-- ===== ステップ⑥ スマートシップ ===== -->
+<section class="step" id="step6">
+<div class="step-head">
+<div class="badge" aria-hidden="true"><span class="badge-label">STEP</span><span class="badge-num">6</span></div>
+<h2><span class="h-nowrap">スマートシップについて</span></h2>
+</div>
+<div class="guide">
+<img class="guide-img" src="assets/chosu-wave.png" alt="手を振るちょす" />
+<div class="bubble">
+<span class="bubble-who">ちょす</span>
+<span class="h-line">スマートシップのことも、</span><span class="h-line">ページにまとまっているよ！</span>
+</div>
+</div>
+<p>スマートシップについてのお知らせです☺️</p>
+<p><span class="h-line">わかりやすくLPにまとめてみましたので、</span><span class="h-line">よかったらご覧ください。</span></p>
+<a class="btn" href="https://kanki1214.github.io/kannaway-smartship-lp/" target="_blank" rel="noopener">スマートシップのページはこちら <span class="btn-ext">↗</span></a>
+</section>
+
+<!-- ===== 最後に：けいたさんの動画 ===== -->
+<section class="step" id="keita">
+<div class="step-head">
+<div class="badge badge-final" aria-hidden="true">♥</div>
+<h2 class="title-long"><span class="h-line">最後に、けいたさんの動画を</span><span class="h-line">ご覧ください</span></h2>
+</div>
+<div class="guide">
+<img class="guide-img" src="assets/chosu-heart.png" alt="ハートを持つちょす" />
+<div class="bubble">
+<span class="bubble-who">ちょす</span>
+<span class="h-line">最後まで見てくれて</span><span class="h-line">ありがとう！けいたさんの</span><span class="h-line">動画もぜひ見てね💓</span>
+</div>
+</div>
+<p><span class="h-line">けいたさんがタイタス博士と</span><span class="h-line">1時間半の対談をした際の、</span><span class="h-line">ほんの一部をご紹介しています</span><span class="h-line">（日本語字幕つき）。</span><span class="h-line">3分弱の動画ですが、</span><span class="h-line">最後は必見ですよ✨</span></p>
+<p class="video-place">2026.11.28<br />エクシブ浜名湖にて</p>
+<video controls playsinline preload="metadata" src="assets/keita-titus-v2.mp4" poster="assets/keita-poster.jpg"></video>
+</section>
+
+<footer>
+<p>制作者：<a href="https://kanki1214.github.io/kanki-card/" target="_blank" rel="noopener">神吉弘子（HIROKO KANKI）</a></p>
+</footer>
+
+</div>
+
+<script>
+(function () {
+var btn = document.getElementById('copyBtn');
+var val = document.getElementById('pwValue');
+if (!btn ||!val) return;
+btn.addEventListener('click', function () {
+var text = val.textContent.trim();
+function done() {
+btn.textContent = 'コピーしました ✓';
+btn.classList.add('copy-btn-copied');
+setTimeout(function () {
+btn.textContent = 'コピーする';
+btn.classList.remove('copy-btn-copied');
+}, 2000);
+}
+function fallback() {
+var ta = document.createElement('textarea');
+ta.value = text;
+ta.style.position = 'fixed';
+ta.style.opacity = '0';
+document.body.appendChild(ta);
+ta.select();
+try { document.execCommand('copy'); done();} catch (e) { /* noop */}
+document.body.removeChild(ta);
+}
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(done, fallback);
+} else {
+fallback();
+}
+});
+})();
+</script>
+</body>
+</html>
