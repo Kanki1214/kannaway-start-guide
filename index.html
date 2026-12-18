@@ -550,6 +550,15 @@ white-space: nowrap;
 }
 .cal-note { margin: 18px 0 0; text-align: center; font-weight: 700; }
 
+/* ===== 目次チップ ===== */
+.toc { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 16px 0 0; }
+.toc a { display: inline-block; padding: 5px 11px; border: 1px solid var(--green); border-radius: 999px; background: #fff; color: var(--green-deep); font-size: 12px; font-weight: 700; line-height: 1.5; text-decoration: none; }
+.toc a:active { background: var(--green-soft); }
+
+/* ===== トップに戻るボタン ===== */
+.topbtn { position: fixed; right: 14px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: rgba(93, 138, 78, 0.92); color: #fff; text-decoration: none; font-size: 15px; line-height: 1.1; box-shadow: 0 4px 14px rgba(74, 63, 42, 0.25); }
+.topbtn small { font-size: 9px; font-weight: 700; }
+
 /* ===== password gate ===== */
 body.gate-locked{overflow:hidden}
 body.gate-locked .wrap{display:none}
@@ -611,6 +620,17 @@ body:not(.gate-locked) .gate{display:none}
 </div>
 <p class="hero-welcome"><span class="h-line">キャナウェイへようこそ😊</span><span class="h-line">ご登録ありがとうございます。</span><span class="h-line">最初にやっていただくことを、</span><span class="h-line">順番にご案内しますね。</span></p>
 </header>
+
+<nav class="toc" aria-label="目次">
+<a href="#step1">① 公式LINE</a>
+<a href="#step2">② グループLINE</a>
+<a href="#step3">③ 製品</a>
+<a href="#step4">④ スピ面</a>
+<a href="#step5">⑤ 報酬プラン</a>
+<a href="#step6">⑥ スマートシップ</a>
+<a href="#seminar">📅 セミナー日程</a>
+<a href="#keita">🎬 けいたさんの動画</a>
+</nav>
 
 <p style="margin:18px auto 0;background:var(--gold-soft);border:1px solid var(--gold);border-radius:14px;padding:12px 16px;font-size:.85rem;line-height:1.8;color:var(--ink);text-align:center"><span class="h-line">🌿 このLPは、人から人へ、</span><span class="h-line">手渡しでつないでいくものです。</span><br /><span class="h-line">グループLINEなどへの</span><span class="h-line">貼り付けはご遠慮いただき、</span><span class="h-line">ご紹介者様から直接受け取り、</span><span class="h-line">新しい仲間の方へも</span><span class="h-line">直接お渡しください。</span></p>
 
@@ -766,26 +786,18 @@ body:not(.gate-locked) .gate{display:none}
 <div style="margin-top:22px;background:var(--green-soft);border:1px solid var(--green);border-radius:18px;padding:18px 16px;text-align:center">
 <p style="font-weight:900;color:var(--green-deep);font-size:1.02rem"><span class="h-line">📖 漫画でわかる</span><span class="h-line">『CBDってナニ？』</span></p>
 <p style="margin-top:8px;font-size:.9rem;line-height:1.8"><span class="h-line">CBDのことが、漫画で楽しくわかるよ。</span><span class="h-line">絵本みたいにページをめくって読んでね。</span></p>
-<img src="https://kanki1214.github.io/cbd-manga/assets/pages/pg01.jpg" alt="漫画『CBDってナニ？』の表紙" loading="lazy" style="display:block;width:62%;max-width:230px;height:auto;margin:12px auto;border-radius:10px;box-shadow:0 6px 18px rgba(74,63,42,.22)" />
 <a class="btn" href="cbd-manga/">📖 めくって読む <span class="btn-ext">›</span></a>
-<a class="btn" href="downloads/cbd-manga-color.pdf" download>🖨 印刷用PDF（カラー）</a>
-<a class="btn" href="downloads/cbd-manga-bw.pdf" download>🖨 印刷用PDF（白黒）</a>
 </div>
 
 <div style="margin-top:22px;background:var(--green-soft);border:1px solid var(--green);border-radius:18px;padding:18px 16px;text-align:center">
 <p style="font-weight:900;color:var(--green-deep);font-size:1.02rem"><span class="h-line">🌿 Kannawayが選ばれる</span><span class="h-line">7つの理由</span></p>
 <p style="margin-top:8px;font-size:.9rem;line-height:1.8"><span class="h-line">キャナウェイの製品が選ばれる理由を</span><span class="h-line">まとめた冊子だよ。</span><span class="h-line">ページをめくって読んでね。</span></p>
-<img src="7reasons/assets/pages/pg01.jpg" alt="冊子『Kannawayが選ばれる7つの理由』の表紙" loading="lazy" style="display:block;width:62%;max-width:230px;height:auto;margin:12px auto;border-radius:10px;box-shadow:0 6px 18px rgba(74,63,42,.22)" />
 <a class="btn" href="7reasons/">📖 めくって読む <span class="btn-ext">›</span></a>
-<a class="btn" href="downloads/7reasons.pdf" download>🖨 印刷用PDF</a>
 </div>
 
 <div style="margin-top:22px;background:var(--green-soft);border:1px solid var(--green);border-radius:18px;padding:18px 16px;text-align:center">
 <p style="font-weight:900;color:var(--green-deep);font-size:1.02rem"><span class="h-line">キャナウェイの製品、</span><span class="h-line">どんなのがあるの？</span></p>
 <p style="margin-top:8px;font-size:.9rem;line-height:1.8"><span class="h-line">キャナウェイの製品たちだよ。</span><span class="h-line">気になる製品があったら、</span><span class="h-line">ご紹介者様に聞いてみてね。</span></p>
-<a href="assets/products-catalog-1.jpg" target="_blank" rel="noopener"><img src="assets/products-catalog-1.jpg" alt="キャナウェイ製品カタログ1（ピュアゴールド2000mg・1000mg・ソフトジェル、ピュアCBDリキッド500mg、アクティブ3ヘンプオイル、HEMP+Vape）" loading="lazy" style="display:block;width:100%;height:auto;margin:12px auto 0;border-radius:10px;box-shadow:0 6px 18px rgba(74,63,42,.22)" /></a>
-<a href="assets/products-catalog-2.jpg" target="_blank" rel="noopener"><img src="assets/products-catalog-2.jpg" alt="キャナウェイ製品カタログ2（サルヴェ500mg、ロールオン、ハイドロラックスボディクリーム、クレンザー、保湿剤、美容液）" loading="lazy" style="display:block;width:100%;height:auto;margin:12px auto 0;border-radius:10px;box-shadow:0 6px 18px rgba(74,63,42,.22)" /></a>
-<p style="margin-top:6px;font-size:.78rem;color:var(--ink-soft)">タップすると大きく見れるよ</p>
 <p style="margin-top:16px;font-weight:900;color:var(--green-deep);font-size:.95rem">ポイント（BV）の目安</p>
 <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:.86rem;border:1px solid var(--green-soft);border-radius:10px;overflow:hidden"><tr style="background:#fff"><td style="padding:7px 10px;text-align:left;border-bottom:1px solid var(--green-soft);">ピュアゴールド 2000mg</td><td style="padding:7px 10px;text-align:right;font-weight:900;color:#d3382c;border-bottom:1px solid var(--green-soft);">110</td></tr><tr style="background:var(--cream)"><td style="padding:7px 10px;text-align:left;border-bottom:1px solid var(--green-soft);">ピュアゴールド 1000mg</td><td style="padding:7px 10px;text-align:right;font-weight:900;color:#d3382c;border-bottom:1px solid var(--green-soft);">55</td></tr><tr style="background:#fff"><td style="padding:7px 10px;text-align:left;border-bottom:1px solid var(--green-soft);">ピュアゴールド ソフトジェル</td><td style="padding:7px 10px;text-align:right;font-weight:900;color:#d3382c;border-bottom:1px solid var(--green-soft);">55</td></tr><tr style="background:var(--cream)"><td style="padding:7px 10px;text-align:left;border-bottom:1px solid var(--green-soft);">ピュアCBDリキッド 500mg</td><td style="padding:7px 10px;text-align:right;font-weight:900;color:#d3382c;border-bottom:1px solid var(--green-soft);">55</td></tr><tr style="background:#fff"><td style="padding:7px 10px;text-align:left;border-bottom:1px solid var(--green-soft);">アクティブ3 ヘンプオイル</td><td style="padding:7px 10px;text-align:right;font-weight:900;color:#d3382c;border-bottom:1px solid var(--green-soft);">220</td></tr><tr style="background:var(--cream)"><td style="padding:7px 10px;text-align:left;border-bottom:1px solid var(--green-soft);">Hemp+Vape（使い切り）</td><td style="padding:7px 10px;text-align:right;font-weight:900;color:#d3382c;border-bottom:1px solid var(--green-soft);">55</td></tr><tr style="background:#fff"><td style="padding:7px 10px;text-align:left;border-bottom:1px solid var(--green-soft);">サルヴェ 500mg</td><td style="padding:7px 10px;text-align:right;font-weight:900;color:#d3382c;border-bottom:1px solid var(--green-soft);">30</td></tr><tr style="background:var(--cream)"><td style="padding:7px 10px;text-align:left;border-bottom:1px solid var(--green-soft);">キャナウェイ ロールオン</td><td style="padding:7px 10px;text-align:right;font-weight:900;color:#d3382c;border-bottom:1px solid var(--green-soft);">55</td></tr><tr style="background:#fff"><td style="padding:7px 10px;text-align:left;border-bottom:1px solid var(--green-soft);">ハイドロラックス ボディクリーム</td><td style="padding:7px 10px;text-align:right;font-weight:900;color:#d3382c;border-bottom:1px solid var(--green-soft);">55</td></tr><tr style="background:var(--cream)"><td style="padding:7px 10px;text-align:left;border-bottom:1px solid var(--green-soft);">ゴボウとヘンプのクレンザー</td><td style="padding:7px 10px;text-align:right;font-weight:900;color:#d3382c;border-bottom:1px solid var(--green-soft);">32</td></tr><tr style="background:#fff"><td style="padding:7px 10px;text-align:left;border-bottom:1px solid var(--green-soft);">高麗人参とヘンプの保湿剤</td><td style="padding:7px 10px;text-align:right;font-weight:900;color:#d3382c;border-bottom:1px solid var(--green-soft);">35</td></tr><tr style="background:var(--cream)"><td style="padding:7px 10px;text-align:left;">白牡丹とヘンプの美容液</td><td style="padding:7px 10px;text-align:right;font-weight:900;color:#d3382c;">43</td></tr></table>
 <p style="margin-top:10px;font-size:.8rem;line-height:1.8;text-align:left">ほかの製品：トラベルサルヴェ（10個入り）<b style="color:#d3382c">32</b>／プレミアムフォーカス（10本<b style="color:#d3382c">40</b>・20本<b style="color:#d3382c">80</b>・40本<b style="color:#d3382c">110</b>・50本<b style="color:#d3382c">120</b>・200本<b style="color:#d3382c">200</b>）</p>
@@ -799,7 +811,7 @@ body:not(.gate-locked) .gate{display:none}
 <a class="btn" href="https://www.pdr.net/full-prescribing-information/hl/?druglabelid=24362" target="_blank" rel="noopener" style="margin-top:12px"><span class="h-line">PDR（アメリカの医学参考書）</span><span class="h-line">ピュアゴールド掲載ページ</span> <span class="btn-ext">↗</span></a>
 <p style="margin-top:12px;font-size:.88rem;line-height:1.8;text-align:left"><span class="h-line">CBDについて学べる『MM411』という</span><span class="h-line">コースもあり、CBDとキャナウェイの</span><span class="h-line">製品について学ぶことができます。</span></p>
 <p style="margin-top:16px;font-weight:900;color:var(--green-deep);font-size:.95rem">ポル・グレース掲載の研究論文</p>
-<ul style="list-style:none;margin:8px 0 0;padding:10px 14px;background:#fff;border:1px solid var(--green-soft);border-radius:10px;font-size:.84rem;line-height:1.7;text-align:left"><li style="padding:8px 2px;border-bottom:1px dashed var(--green-soft)"><a href="https://www.mdpi.com/2072-6694/14/4/885/htm" target="_blank" rel="noopener" style="color:var(--green-deep);text-decoration:underline"><b>癌</b> ― がん管理におけるカンナビジオール（CBD）（2022年・Cancers）</a></li><li style="padding:8px 2px;border-bottom:1px dashed var(--green-soft)"><a href="https://www.sciencedirect.com/science/article/pii/B9780128179338000529" target="_blank" rel="noopener" style="color:var(--green-deep);text-decoration:underline"><b>うつ</b> ― うつ病とシナプス可塑性におけるカンナビジオールの推定効果（2021年・The Neuroscience of Depression）</a></li><li style="padding:8px 2px;border-bottom:1px dashed var(--green-soft)"><a href="https://onlinelibrary.wiley.com/doi/abs/10.1111/cch.12909" target="_blank" rel="noopener" style="color:var(--green-deep);text-decoration:underline"><b>自閉症スペクトラム障害</b> ― 小児および青少年における医療大麻：スコーピングレビュー（2021年・Child: Care, Health and Development）</a></li><li style="padding:8px 2px;border-bottom:1px dashed var(--green-soft)"><a href="https://www.mdpi.com/1422-0067/21/22/8870" target="_blank" rel="noopener" style="color:var(--green-deep);text-decoration:underline"><b>痛み</b> ― 疼痛治療のためのカンナビジオール（2020年・International Journal of Molecular Sciences）</a></li><li style="padding:8px 2px;border-bottom:none"><a href="https://www.thepermanentejournal.org/issues/43-the-permanente-journal/original-research-and-contributions/6960-cannabidiol-in-anxiety-and-sleep-a-large-case-series.html" target="_blank" rel="noopener" style="color:var(--green-deep);text-decoration:underline"><b>不安と睡眠</b> ― 不安と睡眠におけるカンナビジオール：大規模事例シリーズ（2019年・The Permanente Journal）</a></li></ul>
+<ul style="list-style:none;margin:8px 0 0;padding:10px 14px;background:#fff;border:1px solid var(--green-soft);border-radius:10px;font-size:.84rem;line-height:1.7;text-align:left"><li style="padding:8px 2px;border-bottom:1px dashed var(--green-soft)"><a href="papers/paper1.html" style="color:var(--green-deep);text-decoration:underline"><b>癌</b> ― がん管理におけるカンナビジオール（CBD）（2022年・Cancers）</a></li><li style="padding:8px 2px;border-bottom:1px dashed var(--green-soft)"><a href="papers/paper2.html" style="color:var(--green-deep);text-decoration:underline"><b>うつ</b> ― うつ病とシナプス可塑性におけるカンナビジオールの推定効果（2021年・The Neuroscience of Depression）</a></li><li style="padding:8px 2px;border-bottom:1px dashed var(--green-soft)"><a href="papers/paper3.html" style="color:var(--green-deep);text-decoration:underline"><b>自閉症スペクトラム障害</b> ― 小児および青少年における医療大麻：スコーピングレビュー（2021年・Child: Care, Health and Development）</a></li><li style="padding:8px 2px;border-bottom:1px dashed var(--green-soft)"><a href="papers/paper4.html" style="color:var(--green-deep);text-decoration:underline"><b>痛み</b> ― 疼痛治療のためのカンナビジオール（2020年・International Journal of Molecular Sciences）</a></li><li style="padding:8px 2px;border-bottom:none"><a href="papers/paper5.html" style="color:var(--green-deep);text-decoration:underline"><b>不安と睡眠</b> ― 不安と睡眠におけるカンナビジオール：大規模事例シリーズ（2019年・The Permanente Journal）</a></li></ul>
 <p style="margin-top:12px;font-size:.76rem;color:var(--ink-soft);text-align:left">出典：Por Grace ホームページ https://www.porgrace.org/english/</p>
 </div>
 </section>
@@ -820,6 +832,7 @@ body:not(.gate-locked) .gate{display:none}
 <div class="video-title">
 <span class="video-title-k">ZOOMアーカイブ</span>
 <span class="h-line">&#x3010;キャナウェイ製品を</span><span class="h-line">スピリチュアル・霊体・ご神事・</span><span class="h-line">祭司的に活用するシェア会&#x3011;</span>
+<p style="margin:8px 0 0;font-size:14.5px;font-weight:400;line-height:1.7"><span class="meta-k">スピーカー</span>吉澤晃、横山友香</p>
 </div>
 <p><span class="caution">※キャナウェイ会員のみ視聴可能</span></p>
 <a class="btn" href="https://youtu.be/ZDlp6kSOp2s?si=X2ygWGjti3l1l0qv" target="_blank" rel="noopener"><span><span class="h-line">▶ シェア会のアーカイブを</span><span class="h-line">見る（YouTube）</span></span> <span class="btn-ext">↗</span></a>
@@ -926,7 +939,7 @@ body:not(.gate-locked) .gate{display:none}
 <footer>
 <p>制作者：<a href="https://kanki1214.github.io/kanki-card/" target="_blank" rel="noopener">神吉弘子（HIROKO KANKI）</a></p>
 </footer>
-
+<a class="topbtn" href="#" aria-label="トップに戻る">↑<small>トップ</small></a>
 </div>
 
 <script>
