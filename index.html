@@ -498,9 +498,48 @@ display: inline-block;
 min-height: 32px;
 padding: 4px 2px;
 }
+
+/* ===== password gate ===== */
+body.gate-locked{overflow:hidden}
+body.gate-locked .wrap{display:none}
+.gate{position:fixed;inset:0;z-index:100;overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:20px 14px calc(20px + env(safe-area-inset-bottom,0px));background:var(--bg)}
+body:not(.gate-locked) .gate{display:none}
+.gate-card{width:100%;max-width:420px;background:var(--card);border:1px solid var(--gold);border-radius:26px;box-shadow:0 12px 32px rgba(74,63,42,.16);padding:26px 22px 20px;text-align:center;box-sizing:border-box}
+.gate-chosu{width:110px;height:auto;margin:0 auto 6px;display:block}
+.gate-card h1{font-size:1.45rem;font-weight:900;color:var(--green-deep);line-height:1.45}
+.gate-sub{font-size:.85rem;color:var(--ink-soft);margin-top:2px}
+.gate-title{font-size:1.05rem;margin-top:14px;color:var(--ink)}
+.gate-lead{margin-top:10px;font-size:.9rem;color:var(--ink-soft);line-height:1.7}
+.gate-form{margin-top:14px;text-align:left}
+.gate-form label{display:block;font-size:.85rem;font-weight:700;color:var(--ink-soft);margin-bottom:8px}
+.gate-form input{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:#fff;border:1.5px solid var(--gold);border-radius:14px;padding:12px 14px;min-height:48px;box-sizing:border-box}
+.gate-form input:focus{outline:2px solid var(--gold-soft);outline-offset:1px}
+.gate-error{margin-top:10px;font-size:.9rem;font-weight:700;color:#c0562f;min-height:1.5em;text-align:center}
+.gate-btn{margin-top:6px;width:100%;font:inherit;font-weight:900;font-size:1rem;color:#fff;background:var(--green);border:0;border-radius:999px;padding:13px 20px;cursor:pointer}
+.gate-note{margin-top:14px;font-size:.8rem;color:var(--ink-soft);line-height:1.7}
+.gate-credit{margin-top:10px;font-size:.72rem;color:var(--ink-soft)}
+.gate-credit a{color:inherit}
 </style>
 </head>
-<body>
+<body class="gate-locked">
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+<div class="gate-card">
+<img class="gate-chosu" src="assets/chosu-wave.png" alt="手を振るちょす" />
+<h1>キャナウェイ<br />スタートガイド</h1>
+<p class="gate-sub">〜 はじめてのオリエンテーション 〜</p>
+<h2 class="gate-title" id="gate-title">パスワードを入力してください</h2>
+<p class="gate-lead">このページは、パスワードを知っている方だけが開けるようになっています。</p>
+<form class="gate-form" id="gate-form" novalidate>
+<label for="gate-pw">パスワード（半角英数字）</label>
+<input id="gate-pw" name="gate-pw" type="password" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="パスワード" />
+<p class="gate-error" id="gate-error" aria-live="polite"></p>
+<button type="submit" class="gate-btn" id="gate-btn">開く</button>
+</form>
+<p class="gate-note">パスワードがわからないときは、ご紹介者様にご確認ください。<br />パスワードは変更になることもありますので、入れなくなったらご紹介者様にご連絡ください。</p>
+<p class="gate-credit">制作者：<a href="https://kanki1214.github.io/kanki-card/" target="_blank" rel="noopener">神吉弘子（HIROKO KANKI）</a></p>
+</div>
+</div>
+
 <div class="wrap">
 
 <!-- ===== Hero ===== -->
@@ -781,6 +820,51 @@ navigator.clipboard.writeText(text).then(done, fallback);
 } else {
 fallback();
 }
+});
+})();
+</script>
+
+<script>
+(function(){
+var EXPECTED="693c2fb068c8aae9fd6df39c3dfe70cdad456b2991b0dacf1d20f81434dc20c6";
+var KEY="sg-unlock-v1";
+function unlock(){
+document.body.classList.remove("gate-locked");
+var gate=document.getElementById("gate");
+if(gate){gate.style.display="none";}
+}
+try{
+if(window.localStorage&&localStorage.getItem(KEY)==="1"){unlock();return;}
+}catch(e){}
+var form=document.getElementById("gate-form");
+var input=document.getElementById("gate-pw");
+var error=document.getElementById("gate-error");
+var btn=document.getElementById("gate-btn");
+if(!form||!input){unlock();return;}
+function toHex(buf){var bytes=new Uint8Array(buf);var hex="";for(var i=0;i<bytes.length;i++){hex+=("0"+bytes[i].toString(16)).slice(-2);}return hex;}
+form.addEventListener("submit",function(ev){
+ev.preventDefault();
+var value=input.value;
+error.textContent="";
+if(!value){error.textContent="パスワードを入力してください。";input.focus();return;}
+if(!window.crypto||!crypto.subtle||!crypto.subtle.digest){error.textContent="このブラウザでは確認できませんでした。別のブラウザでお試しください。";return;}
+btn.disabled=true;btn.textContent="確認中…";
+var data=new TextEncoder().encode(value);
+crypto.subtle.digest("SHA-256",data).then(function(buf){
+btn.disabled=false;btn.textContent="開く";
+if(toHex(buf)===EXPECTED){
+try{if(window.localStorage){localStorage.setItem(KEY,"1");}}catch(e){}
+input.value="";
+unlock();
+window.scrollTo(0,0);
+}else{
+error.textContent="パスワードが違います。もう一度お試しください。";
+input.value="";input.focus();
+}
+},function(){
+btn.disabled=false;btn.textContent="開く";
+error.textContent="確認できませんでした。もう一度お試しください。";
+});
 });
 })();
 </script>
