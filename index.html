@@ -570,6 +570,15 @@ white-space: nowrap;
 .vnote { display: block; font-size: 12.5px; color: var(--ink-soft); line-height: 1.5; }
 .varrow { flex: 0 0 auto; color: var(--green); font-weight: 700; margin-top: 2px; }
 
+/* ===== 毎週水曜Zoomお話会 ===== */
+.zoom-box { margin: 18px 0 0; background: linear-gradient(180deg, #fdf7e1, #fbeecb); border: 2.5px solid var(--gold); border-radius: 18px; padding: 18px 16px 16px; text-align: center; box-shadow: 0 6px 18px rgba(190, 150, 40, .20); }
+.zoom-box h2 { font-size: 1.08rem; font-weight: 900; color: var(--green-deep); line-height: 1.55; }
+.zoom-box p { margin-top: 10px; font-size: .9rem; line-height: 1.8; color: var(--ink); }
+.zoom-btn { display: block; margin: 14px auto 0; max-width: 320px; background: #2d8cff; color: #fff; font-weight: 900; font-size: 1rem; text-decoration: none; border-radius: 999px; padding: 13px 20px; box-shadow: 0 4px 12px rgba(45, 140, 255, .35); }
+.zoom-btn:active { opacity: .85; }
+.zoom-meta { margin-top: 12px; font-size: .8rem; line-height: 1.7; color: var(--ink-soft); }
+.zoom-warn { margin-top: 8px; font-size: .8rem; line-height: 1.7; color: #c0562f; font-weight: 700; }
+
 /* ===== トップに戻るボタン ===== */
 .topbtn { position: fixed; right: 14px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: rgba(93, 138, 78, 0.92); color: #fff; text-decoration: none; font-size: 15px; line-height: 1.1; box-shadow: 0 4px 14px rgba(74, 63, 42, 0.25); }
 .topbtn small { font-size: 9px; font-weight: 700; }
@@ -647,6 +656,15 @@ body:not(.gate-locked) .gate{display:none}
 <a href="#videos">🎬 おすすめ動画</a>
 <a href="#keita">🎬 神吉けい太さんの動画</a>
 </nav>
+
+<!-- ===== 毎週水曜Zoomお話会 ===== -->
+<section class="zoom-box">
+<h2><span class="h-line">🌿 毎週水曜日 21:00〜開催</span><span class="h-line">『CBDと麻の素晴らしさ』</span></h2>
+<p><span class="h-line">予防医学のスペシャリスト</span><span class="h-line">吉澤社長が、CBDについて</span><span class="h-line">分かりやすく説明いたします。</span><span class="h-line">説明後に質問タイムも</span><span class="h-line">準備しております。</span><span class="h-line">どなたでも参加できますので、</span><span class="h-line">お気軽にご参加ください。</span></p>
+<a class="zoom-btn" href="https://us06web.zoom.us/j/85180121962?pwd=Lsr3xvk0lpLRly8ta41GYRPQWjKI7S.1" target="_blank" rel="noopener">▶ Zoomで参加する</a>
+<p class="zoom-meta">ミーティング ID：851 8012 1962<br />パスコード：369</p>
+<p class="zoom-warn"><span class="h-line">⚠️ フルネーム表示での参加が必須です</span><span class="h-line">（ニックネームやあだ名では入室できません）。</span><span class="h-line">原則お顔出しが基本になります。</span></p>
+</section>
 
 <p style="margin:18px auto 0;background:var(--gold-soft);border:1px solid var(--gold);border-radius:14px;padding:12px 16px;font-size:.85rem;line-height:1.8;color:var(--ink);text-align:center"><span class="h-line">🌿 このLPは、人から人へ、</span><span class="h-line">手渡しでつないでいくものです。</span><br /><span class="h-line">グループLINEなどへの</span><span class="h-line">貼り付けはご遠慮いただき、</span><span class="h-line">ご紹介者様から直接受け取り、</span><span class="h-line">新しい仲間の方へも</span><span class="h-line">直接お渡しください。</span></p>
 
@@ -946,13 +964,15 @@ body:not(.gate-locked) .gate{display:none}
 <p><span class="h-line">キャナウェイのことを</span><span class="h-line">もっと知りたい方へ。</span><span class="h-line">まず見てほしい動画を</span><span class="h-line">集めました。</span></p>
 <ul class="vlist">
 <li><a href="https://youtu.be/OVn5W5tgcZg" target="_blank" rel="noopener"><span class="vnum">1</span><span class="vbody"><span class="vtitle">【期間限定公開】池川明先生CBDお話会</span><span class="vnote">YouTube（チャンネル：M.T）</span></span><span class="varrow">›</span></a></li>
-<li><a href="https://youtu.be/oylk7eKlnek" target="_blank" rel="noopener"><span class="vnum">2</span><span class="vbody"><span class="vtitle">自閉症とおしっことCBDの秘密　あゆさん</span><span class="vnote">YouTube（2025.03.05）</span></span><span class="varrow">›</span></a></li>
-<li><a href="https://youtu.be/4L4Z4WaCbwE" target="_blank" rel="noopener"><span class="vnum">3</span><span class="vbody"><span class="vtitle">15分〜20分で【８割】が体感する「ミニ体験・ミラクル体験　伝授会」</span><span class="vnote">YouTube</span></span><span class="varrow">›</span></a></li>
-<li><a href="https://youtu.be/fIAp4syRjzs" target="_blank" rel="noopener"><span class="vnum">4</span><span class="vbody"><span class="vtitle">神事にも暮らしにも欠かせなかった"大麻"は、なぜ日本から消えたのか｜小田真嘉×井戸理恵子</span><span class="vnote">YouTube（チャンネル：LIMIT BREAKER）</span></span><span class="varrow">›</span></a></li>
-<li><a href="https://www.instagram.com/reel/Dc7F41NkyyB/" target="_blank" rel="noopener"><span class="vnum">5</span><span class="vbody"><span class="vtitle">大麻草と日本の暮らし、からだの仕組み</span><span class="vnote">Instagramリール（Instagramで開きます）</span></span><span class="varrow">›</span></a></li>
-<li><a href="https://youtu.be/OhzPfl2_O74" target="_blank" rel="noopener"><span class="vnum">6</span><span class="vbody"><span class="vtitle">製品完全攻略法</span><span class="vnote">YouTube（2024.10.01）</span></span><span class="varrow">›</span></a></li>
-<li><a href="https://youtu.be/7DUMiuKm-3o" target="_blank" rel="noopener"><span class="vnum">7</span><span class="vbody"><span class="vtitle">ユダヤ人の教育</span><span class="vnote">YouTube（約4分）</span></span><span class="varrow">›</span></a></li>
-<li><a href="https://youtu.be/m1aHMgEIJMo" target="_blank" rel="noopener"><span class="vnum">8</span><span class="vbody"><span class="vtitle">最短最速でエリアディレクター（最低月収30万円）になる方法</span><span class="vnote">YouTube（ZOOM動画）</span></span><span class="varrow">›</span></a></li>
+<li><a href="https://youtu.be/wGx04iemtZQ" target="_blank" rel="noopener"><span class="vnum">2</span><span class="vbody"><span class="vtitle">シニア世代へのCBDの有用性</span><span class="vnote">YouTube（トランプ大統領 公式Xの投稿 Trump Truth Social Posts On X／2025.09.29）</span><span class="vnote">※再生スピードを「0.7」くらいにすると字幕が読みやすいです</span></span><span class="varrow">›</span></a></li>
+<li><a href="https://youtu.be/oylk7eKlnek" target="_blank" rel="noopener"><span class="vnum">3</span><span class="vbody"><span class="vtitle">自閉症とおしっことCBDの秘密　あゆさん</span><span class="vnote">YouTube（2025.03.05）</span></span><span class="varrow">›</span></a></li>
+<li><a href="https://youtu.be/4YtzJnfRS_8" target="_blank" rel="noopener"><span class="vnum">4</span><span class="vbody"><span class="vtitle">箱開け会（ビッグパック）ナースあやみ氏</span><span class="vnote">YouTube</span></span><span class="varrow">›</span></a></li>
+<li><a href="https://youtu.be/4L4Z4WaCbwE" target="_blank" rel="noopener"><span class="vnum">5</span><span class="vbody"><span class="vtitle">15分〜20分で【８割】が体感する「ミニ体験・ミラクル体験　伝授会」</span><span class="vnote">YouTube</span></span><span class="varrow">›</span></a></li>
+<li><a href="https://youtu.be/fIAp4syRjzs" target="_blank" rel="noopener"><span class="vnum">6</span><span class="vbody"><span class="vtitle">神事にも暮らしにも欠かせなかった"大麻"は、なぜ日本から消えたのか｜小田真嘉×井戸理恵子</span><span class="vnote">YouTube（チャンネル：LIMIT BREAKER）</span></span><span class="varrow">›</span></a></li>
+<li><a href="https://www.instagram.com/reel/Dc7F41NkyyB/" target="_blank" rel="noopener"><span class="vnum">7</span><span class="vbody"><span class="vtitle">大麻草と日本の暮らし、からだの仕組み</span><span class="vnote">Instagramリール（Instagramで開きます）</span></span><span class="varrow">›</span></a></li>
+<li><a href="https://youtu.be/OhzPfl2_O74" target="_blank" rel="noopener"><span class="vnum">8</span><span class="vbody"><span class="vtitle">製品完全攻略法</span><span class="vnote">YouTube（2024.10.01）</span></span><span class="varrow">›</span></a></li>
+<li><a href="https://youtu.be/7DUMiuKm-3o" target="_blank" rel="noopener"><span class="vnum">9</span><span class="vbody"><span class="vtitle">ユダヤ人の教育</span><span class="vnote">YouTube（約4分）</span></span><span class="varrow">›</span></a></li>
+<li><a href="https://youtu.be/m1aHMgEIJMo" target="_blank" rel="noopener"><span class="vnum">10</span><span class="vbody"><span class="vtitle">最短最速でエリアディレクター（最低月収30万円）になる方法</span><span class="vnote">YouTube（ZOOM動画）</span></span><span class="varrow">›</span></a></li>
 </ul>
 </section>
 
