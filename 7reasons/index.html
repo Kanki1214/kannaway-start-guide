@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Kannawayが選ばれる7つの理由</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", sans-serif;
+        background:
+          radial-gradient(120% 90% at 50% 0%, #332619 0%, #241a12 46%, #171008 100%);
+        color: #f3e9dc;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      header {
+        flex: 0 0 auto;
+        text-align: center;
+        padding: 10px 16px 6px;
+      }
+      header h1 {
+        margin: 0;
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: #f5ead9;
+      }
+
+      /* ---------- stage ---------- */
+      .stage {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px 10px 2px;
+        perspective: 2200px;
+      }
+      .book {
+        position: relative;
+        aspect-ratio: 1200 / 1732;
+        height: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+      }
+      @media (max-aspect-ratio: 1200/1732) {
+        .book { width: 100%; height: auto; }
+      }
+      .page-frame {
+        position: absolute;
+        inset: 0;
+        border-radius: 3px 10px 10px 3px;
+        overflow: hidden;
+        background: #fffdf7;
+        box-shadow:
+          -14px 18px 44px rgba(0, 0, 0, 0.55),
+          0 4px 14px rgba(0, 0, 0, 0.45);
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      /* spine shading on the right edge (right-bound book) */
+      .page-frame::after {
+        content: "";
+        position: absolute;
+        top: 0; bottom: 0; right: 0;
+        width: 26px;
+        background: linear-gradient(to left, rgba(60, 38, 18, 0.28), rgba(60, 38, 18, 0) 78%);
+        pointer-events: none;
+        z-index: 3;
+      }
+      .page-frame img.page-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        background: #fffdf7;
+        display: block;
+        pointer-events: none;
+      }
+      .zoom-wrap {
+        position: absolute;
+        inset: 0;
+        transform-origin: center center;
+        will-change: transform;
+        z-index: 1;
+      }
+      .shade {
+        position: absolute;
+        inset: 0;
+        background: #1a0f04;
+        opacity: 0;
+        pointer-events: none;
+        z-index: 2;
+      }
+
+      /* flipping sheet */
+      .sheet {
+        position: absolute;
+        inset: 0;
+        transform-origin: 100% 50%;
+        transform-style: preserve-3d;
+        will-change: transform;
+        z-index: 5;
+        pointer-events: none;
+      }
+      .sheet .face {
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        overflow: hidden;
+        border-radius: 3px 10px 10px 3px;
+        background: #fffdf7;
+      }
+      .sheet .face img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+        background: #fffdf7;
+      }
+      .sheet .face.back {
+        transform: rotateY(180deg);
+        background: linear-gradient(to left, #f7efdd 0%, #efe3cb 55%, #e2d0ab 100%);
+      }
+      .sheet .face .gloss {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to left, rgba(0,0,0,0.20), rgba(0,0,0,0) 30%, rgba(255,255,255,0.10) 55%, rgba(0,0,0,0.14));
+        pointer-events: none;
+      }
+
+      /* tap zones */
+      .tapzone {
+        position: absolute;
+        top: 0; bottom: 0;
+        width: 20%;
+        z-index: 4;
+        pointer-events: none;
+      }
+      .tapzone.next { left: 0; }
+      .tapzone.prev { right: 0; }
+      .zoomed .tapzone { display: none; }
+
+      /* ---------- end mark ---------- */
+      .end-mark {
+        flex: 0 0 auto;
+        text-align: center;
+        font-size: 12.5px;
+        letter-spacing: 0.35em;
+        color: #cdbb96;
+        height: 20px;
+        line-height: 20px;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+      }
+      .end-mark.show { opacity: 1; }
+
+      /* ---------- control bar ---------- */
+      .controls {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 8px 10px 12px;
+      }
+      .controls button {
+        appearance: none;
+        border: 1px solid rgba(243, 233, 220, 0.22);
+        background: rgba(255, 248, 236, 0.07);
+        color: #f3e9dc;
+        min-width: 52px;
+        height: 46px;
+        padding: 0 10px;
+        border-radius: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background 0.15s ease, opacity 0.15s ease, transform 0.1s ease;
+      }
+      .controls button:active { transform: scale(0.95); background: rgba(255, 248, 236, 0.16); }
+      .controls button:disabled { opacity: 0.32; cursor: default; }
+      .controls button:disabled:active { transform: none; background: rgba(255, 248, 236, 0.07); }
+      .controls button svg { width: 22px; height: 22px; display: block; }
+      .controls button.main { min-width: 64px; background: rgba(255, 248, 236, 0.13); }
+      .page-num {
+        min-width: 74px;
+        text-align: center;
+        font-size: 15px;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.06em;
+        color: #efe3cd;
+      }
+      @media (min-width: 700px) {
+        header h1 { font-size: 19px; }
+        .controls button { min-width: 60px; height: 50px; }
+        .controls button.main { min-width: 76px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="../" style="display:inline-block;margin:4px 0 6px;font-size:.88rem;color:#47703a;text-decoration:underline">← スタートガイドに戻る</a>
+      <h1>Kannawayが選ばれる7つの理由</h1>
+    </header>
+
+    <div class="stage" id="stage">
+      <div class="book" id="book">
+        <div class="page-frame" id="frame">
+          <div class="zoom-wrap" id="zoomWrap">
+            <img class="page-img" id="pageImg" src="assets/pages/pg01.jpg" alt="Kannawayが選ばれる7つの理由 1ページ目" draggable="false" />
+          </div>
+          <div class="shade" id="shade"></div>
+          <div class="tapzone next" id="tapNext" aria-hidden="true"></div>
+          <div class="tapzone prev" id="tapPrev" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="end-mark" id="endMark">― おわり ―</div>
+
+    <nav class="controls" aria-label="ページ操作">
+      <button type="button" id="btnLast" aria-label="最後のページへ">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6l-7 6 7 6"/><line x1="5" y1="5" x2="5" y2="19"/></svg>
+      </button>
+      <button type="button" id="btnNext" class="main" aria-label="次のページへ（左へめくる）">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="page-num" id="pageNum">1 / 8</div>
+      <button type="button" id="btnPrev" class="main" aria-label="前のページへ（右へめくる）">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <button type="button" id="btnFirst" aria-label="最初のページへ">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6l7 6-7 6"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+      </button>
+    </nav>
+
+    <script>
+      (function () {
+        var TOTAL = 8;
+        var page = 1;
+        var animating = false;
+
+        var frame = document.getElementById('frame');
+        var book = document.getElementById('book');
+        var zoomWrap = document.getElementById('zoomWrap');
+        var pageImg = document.getElementById('pageImg');
+        var shade = document.getElementById('shade');
+        var pageNum = document.getElementById('pageNum');
+        var endMark = document.getElementById('endMark');
+        var btnNext = document.getElementById('btnNext');
+        var btnPrev = document.getElementById('btnPrev');
+        var btnFirst = document.getElementById('btnFirst');
+        var btnLast = document.getElementById('btnLast');
+
+        function src(n) {
+          return 'assets/pages/pg' + (n < 10 ? '0' + n : '' + n) + '.jpg';
+        }
+        function preload(n) {
+          if (n < 1 || n > TOTAL) return;
+          var i = new Image();
+          i.src = src(n);
+        }
+
+        /* ---------- zoom state ---------- */
+        var scale = 1, tx = 0, ty = 0;
+        function applyZoom() {
+          zoomWrap.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')';
+          frame.classList.toggle('zoomed', scale > 1.02);
+          document.body.classList.toggle('zoomed', scale > 1.02);
+        }
+        function resetZoom() { scale = 1; tx = 0; ty = 0; applyZoom(); }
+        function clampPan() {
+          var r = frame.getBoundingClientRect();
+          var mx = (r.width * (scale - 1)) / 2;
+          var my = (r.height * (scale - 1)) / 2;
+          tx = Math.max(-mx, Math.min(mx, tx));
+          ty = Math.max(-my, Math.min(my, ty));
+        }
+
+        /* ---------- rendering ---------- */
+        function render() {
+          pageImg.src = src(page);
+          pageImg.alt = 'Kannawayが選ばれる7つの理由 ' + page + 'ページ目';
+          pageNum.textContent = page + ' / ' + TOTAL;
+          btnNext.disabled = page >= TOTAL;
+          btnLast.disabled = page >= TOTAL;
+          btnPrev.disabled = page <= 1;
+          btnFirst.disabled = page <= 1;
+          endMark.classList.toggle('show', page === TOTAL);
+          preload(page + 1);
+          preload(page + 2);
+          preload(page - 1);
+        }
+
+        function makeSheet(frontSrc, backIsPaper) {
+          var sheet = document.createElement('div');
+          sheet.className = 'sheet';
+          var front = document.createElement('div');
+          front.className = 'face front';
+          var img = document.createElement('img');
+          img.src = frontSrc;
+          img.alt = '';
+          img.draggable = false;
+          front.appendChild(img);
+          var gloss = document.createElement('div');
+          gloss.className = 'gloss';
+          front.appendChild(gloss);
+          var back = document.createElement('div');
+          back.className = 'face back';
+          var gloss2 = document.createElement('div');
+          gloss2.className = 'gloss';
+          back.appendChild(gloss2);
+          sheet.appendChild(front);
+          sheet.appendChild(back);
+          return sheet;
+        }
+
+        var TURN_MS = 620;
+
+        function goNext() {
+          if (animating || page >= TOTAL) return;
+          animating = true;
+          resetZoom();
+          var oldSrc = src(page);
+          page += 1;
+          render(); // new page sits underneath
+          var sheet = makeSheet(oldSrc, true);
+          book.appendChild(sheet);
+          var anim = sheet.animate(
+            [
+              { transform: 'rotateY(0deg)' },
+              { transform: 'rotateY(-178deg)' }
+            ],
+            { duration: TURN_MS, easing: 'cubic-bezier(.3,.15,.3,1)', fill: 'forwards' }
+          );
+          shade.animate(
+            [{ opacity: 0 }, { opacity: 0.34, offset: 0.45 }, { opacity: 0 }],
+            { duration: TURN_MS, easing: 'ease-in-out' }
+          );
+          anim.onfinish = function () {
+            sheet.remove();
+            animating = false;
+          };
+        }
+
+        function goPrev() {
+          if (animating || page <= 1) return;
+          animating = true;
+          resetZoom();
+          var newSrc = src(page - 1);
+          var sheet = makeSheet(newSrc, true);
+          sheet.style.transform = 'rotateY(-178deg)';
+          book.appendChild(sheet);
+          var anim = sheet.animate(
+            [
+              { transform: 'rotateY(-178deg)' },
+              { transform: 'rotateY(0deg)' }
+            ],
+            { duration: TURN_MS, easing: 'cubic-bezier(.3,.15,.3,1)', fill: 'forwards' }
+          );
+          shade.animate(
+            [{ opacity: 0 }, { opacity: 0.3, offset: 0.55 }, { opacity: 0 }],
+            { duration: TURN_MS, easing: 'ease-in-out' }
+          );
+          anim.onfinish = function () {
+            page -= 1;
+            render();
+            sheet.remove();
+            animating = false;
+          };
+        }
+
+        function goTo(n) {
+          if (animating) return;
+          n = Math.max(1, Math.min(TOTAL, n));
+          if (n === page) return;
+          if (n > page) {
+            // flip forward quickly through a single turn
+            animating = true;
+            resetZoom();
+            var oldSrc = src(page);
+            page = n;
+            render();
+            var sheet = makeSheet(oldSrc, true);
+            book.appendChild(sheet);
+            var anim = sheet.animate(
+              [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-178deg)' }],
+              { duration: 480, easing: 'cubic-bezier(.3,.15,.3,1)', fill: 'forwards' }
+            );
+            anim.onfinish = function () { sheet.remove(); animating = false; };
+          } else {
+            animating = true;
+            resetZoom();
+            var sheet2 = makeSheet(src(n), true);
+            sheet2.style.transform = 'rotateY(-178deg)';
+            book.appendChild(sheet2);
+            var anim2 = sheet2.animate(
+              [{ transform: 'rotateY(-178deg)' }, { transform: 'rotateY(0deg)' }],
+              { duration: 480, easing: 'cubic-bezier(.3,.15,.3,1)', fill: 'forwards' }
+            );
+            anim2.onfinish = function () {
+              page = n;
+              render();
+              sheet2.remove();
+              animating = false;
+            };
+          }
+        }
+
+        btnNext.addEventListener('click', goNext);
+        btnPrev.addEventListener('click', goPrev);
+        btnFirst.addEventListener('click', function () { goTo(1); });
+        btnLast.addEventListener('click', function () { goTo(TOTAL); });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowLeft') goNext();
+          else if (e.key === 'ArrowRight') goPrev();
+          else if (e.key === 'Home') goTo(1);
+          else if (e.key === 'End') goTo(TOTAL);
+        });
+
+        /* ---------- touch / pointer: swipe, pinch, double-tap ---------- */
+        var pointers = new Map();
+        var dragStart = null;
+        var pinchStart = null;
+        var lastTapTime = 0;
+        var lastTapX = 0, lastTapY = 0;
+
+        function pointerDist() {
+          var pts = Array.from(pointers.values());
+          var dx = pts[0].x - pts[1].x;
+          var dy = pts[0].y - pts[1].y;
+          return Math.sqrt(dx * dx + dy * dy);
+        }
+
+        frame.addEventListener('pointerdown', function (e) {
+          frame.setPointerCapture(e.pointerId);
+          pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (pointers.size === 1) {
+            dragStart = { x: e.clientX, y: e.clientY, tx: tx, ty: ty, moved: false };
+          } else if (pointers.size === 2) {
+            pinchStart = { d: pointerDist(), scale: scale };
+            dragStart = null;
+          }
+        });
+
+        frame.addEventListener('pointermove', function (e) {
+          if (!pointers.has(e.pointerId)) return;
+          var prev = pointers.get(e.pointerId);
+          pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (pinchStart && pointers.size === 2) {
+            var d = pointerDist();
+            scale = Math.max(1, Math.min(4, pinchStart.scale * (d / pinchStart.d)));
+            clampPan();
+            applyZoom();
+          } else if (dragStart && scale > 1.02) {
+            tx = dragStart.tx + (e.clientX - dragStart.x);
+            ty = dragStart.ty + (e.clientY - dragStart.y);
+            clampPan();
+            applyZoom();
+            if (Math.abs(e.clientX - dragStart.x) + Math.abs(e.clientY - dragStart.y) > 8) dragStart.moved = true;
+          } else if (dragStart) {
+            if (Math.abs(e.clientX - dragStart.x) + Math.abs(e.clientY - dragStart.y) > 8) dragStart.moved = true;
+          }
+          void prev;
+        });
+
+        function pointerEnd(e) {
+          var wasPinch = !!pinchStart;
+          pointers.delete(e.pointerId);
+          if (pointers.size < 2) pinchStart = null;
+          if (pointers.size > 0) return;
+
+          if (wasPinch) { dragStart = null; return; }
+          if (!dragStart) return;
+
+          var dx = e.clientX - dragStart.x;
+          var dy = e.clientY - dragStart.y;
+          var adx = Math.abs(dx), ady = Math.abs(dy);
+          var startInfo = dragStart;
+          dragStart = null;
+
+          // swipe: leftward = next, rightward = prev (right-bound book)
+          if (scale <= 1.02 && adx > 48 && adx > ady * 1.4) {
+            if (dx < 0) goNext(); else goPrev();
+            return;
+          }
+
+          // tap: edge zones turn the page (only when not zoomed), center double-tap zooms
+          if (!startInfo.moved && adx < 10 && ady < 10) {
+            var rect = frame.getBoundingClientRect();
+            var relX = (e.clientX - rect.left) / rect.width;
+            if (scale <= 1.02 && relX <= 0.2) { goNext(); lastTapTime = 0; return; }
+            if (scale <= 1.02 && relX >= 0.8) { goPrev(); lastTapTime = 0; return; }
+            var now = Date.now();
+            if (now - lastTapTime < 320 && Math.abs(e.clientX - lastTapX) < 40 && Math.abs(e.clientY - lastTapY) < 40) {
+              // double tap: toggle zoom
+              if (scale > 1.02) {
+                resetZoom();
+              } else {
+                scale = 2.2;
+                var r = frame.getBoundingClientRect();
+                tx = (r.width / 2 - (e.clientX - r.left)) * 0.55;
+                ty = (r.height / 2 - (e.clientY - r.top)) * 0.55;
+                clampPan();
+                applyZoom();
+              }
+              lastTapTime = 0;
+            } else {
+              lastTapTime = now;
+              lastTapX = e.clientX;
+              lastTapY = e.clientY;
+            }
+          }
+        }
+        frame.addEventListener('pointerup', pointerEnd);
+        frame.addEventListener('pointercancel', function (e) {
+          pointers.delete(e.pointerId);
+          if (pointers.size < 2) pinchStart = null;
+          dragStart = null;
+        });
+
+        // Prevent double-tap zoom delay / page scroll gestures on the frame
+        frame.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
+        frame.addEventListener('dblclick', function (e) { e.preventDefault(); });
+
+        render();
+      })();
+    </script>
+  </body>
+</html>
