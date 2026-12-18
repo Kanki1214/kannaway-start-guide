@@ -568,6 +568,13 @@ white-space: nowrap;
 .notice-date { display: inline-block; background: var(--gold); color: #fff; font-size: 12px; font-weight: 800; line-height: 1.6; padding: 1px 10px; border-radius: 999px; letter-spacing: .05em; }
 .notice-item p { margin: 8px 0 2px; font-size: 14.5px; line-height: 1.8; }
 
+/* ===== 更新表示・NEWバッジ ===== */
+/* 更新日は .updated-pill の中の日付1か所だけを書き換える */
+.updated-pill { margin: 18px auto 0; text-align: center; }
+.updated-pill span { display: inline-block; background: #fff; border: 1.5px solid var(--gold); color: #b5852a; font-size: 12.5px; font-weight: 800; line-height: 1.6; padding: 2px 14px; border-radius: 999px; letter-spacing: .04em; }
+.new-badge { display: inline-block; vertical-align: middle; margin-left: 8px; background: #d3382c; color: #fff; font-size: 10.5px; font-weight: 900; line-height: 1.5; padding: 1px 8px 2px; border-radius: 999px; letter-spacing: .08em; box-shadow: 0 2px 6px rgba(211, 56, 44, .35); }
+.new-badge.solo { display: block; width: fit-content; margin: 0 auto 8px; }
+
 /* ===== おすすめ動画集 ===== */
 .vlist { list-style: none; margin: 14px 0 0; padding: 6px 14px; background: #fff; border: 1px solid var(--green-soft); border-radius: 14px; text-align: left; }
 .vintro { padding: 0 16px; }
@@ -679,9 +686,12 @@ body:not(.gate-locked) .gate{display:none}
 
 <p style="margin:18px auto 0;background:var(--gold-soft);border:1px solid var(--gold);border-radius:14px;padding:12px 16px;font-size:.85rem;line-height:1.8;color:var(--ink);text-align:center"><span class="h-line">🌿 このLPは、人から人へ、</span><span class="h-line">手渡しでつないでいくものです。</span><br /><span class="h-line">グループLINEなどへの</span><span class="h-line">貼り付けはご遠慮いただき、</span><span class="h-line">ご紹介者様から直接受け取り、</span><span class="h-line">新しい仲間の方へも</span><span class="h-line">直接お渡しください。</span></p>
 
+<!-- 更新日はこのピルの中の日付1か所だけを書き換える -->
+<p class="updated-pill"><span>🆕 2026.12.19 更新しました</span></p>
+
 <!-- ===== 私からのお知らせ ===== -->
 <section class="notice-board" id="news">
-<h2>📢 私からのお知らせ</h2>
+<h2>📢 私からのお知らせ<span class="new-badge" data-new="2026-12-19">NEW</span></h2>
 <div class="notice-list">
 <!-- お知らせは新しいものをこの下に、上から追加していく -->
 <article class="notice-item">
@@ -835,6 +845,7 @@ body:not(.gate-locked) .gate{display:none}
 <a class="btn" href="https://youtu.be/OhzPfl2_O74" target="_blank" rel="noopener">▶ 収録動画を見る（YouTube） <span class="btn-ext">↗</span></a>
 
 <div class="quote">
+<span class="new-badge solo" data-new="2026-12-19">NEW</span>
 <p>水曜日のZoomの後半は、<br />体験シェア会です🌿</p>
 <p>体験談の数＝宝の数。<br />自分の体感も、誰かの体感も、<br />聞けば聞くほど、<br />宝物が増えていきます✨</p>
 <p>「こんな変化があったよ」<br />そんな生の声を聞けるのは、ここだけ。</p>
@@ -843,7 +854,7 @@ body:not(.gate-locked) .gate{display:none}
 
 <!-- ===== 毎週水曜Zoomお話会 ===== -->
 <section class="zoom-box">
-<h2><span class="h-line">🌿 毎週水曜日 21:00〜開催</span><span class="h-line">『CBDと麻の素晴らしさ』</span></h2>
+<h2><span class="h-line">🌿 毎週水曜日 21:00〜開催</span><span class="h-line">『CBDと麻の素晴らしさ』<span class="new-badge" data-new="2026-12-19">NEW</span></span></h2>
 <p><span class="h-line">予防医学のスペシャリスト</span><span class="h-line">吉澤社長が、CBDについて</span><span class="h-line">分かりやすく説明いたします。</span><span class="h-line">説明後に質問タイムも</span><span class="h-line">準備しております。</span><span class="h-line">どなたでも参加できますので、</span><span class="h-line">お気軽にご参加ください。</span></p>
 <a class="zoom-btn" href="https://us06web.zoom.us/j/85180121962?pwd=Lsr3xvk0lpLRly8ta41GYRPQWjKI7S.1" target="_blank" rel="noopener">▶ Zoomで参加する</a>
 <p class="zoom-meta">ミーティング ID：851 8012 1962<br />パスコード：369</p>
@@ -994,7 +1005,7 @@ body:not(.gate-locked) .gate{display:none}
 </div>
 <p class="vintro"><span class="h-line">キャナウェイのことを</span><span class="h-line">もっと知りたい方へ。</span><span class="h-line">まず見てほしい動画を</span><span class="h-line">集めました。</span></p>
 <div class="mv-group">
-<h3 class="mv-cat">会社・ブランド紹介</h3>
+<h3 class="mv-cat">会社・ブランド紹介<span class="new-badge" data-new="2026-12-19">NEW</span></h3>
 <div class="mv-item">
 <p class="mv-name">Kannaway公式 会社紹介ビデオ</p>
 <span class="mv-note">CEOブレイク・シュローダー／タイタス博士出演・日本語字幕つき</span>
@@ -1185,6 +1196,23 @@ btn.disabled=false;btn.textContent="開く";
 error.textContent="確認できませんでした。もう一度お試しください。";
 });
 });
+})();
+</script>
+<script>
+/* NEWバッジ: data-new の日付から7日を過ぎたら自動で隠す */
+(function(){
+try{
+var badges=document.querySelectorAll(".new-badge[data-new]");
+var now=new Date();
+var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+for(var i=0;i<badges.length;i++){
+var m=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(badges[i].getAttribute("data-new")||"");
+if(!m){continue;}
+var d=new Date(+m[1],+m[2]-1,+m[3]);
+var diff=Math.round((today-d)/86400000);
+if(isFinite(diff)&&diff>7){badges[i].style.display="none";}
+}
+}catch(e){}
 })();
 </script>
 </body>
