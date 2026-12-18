@@ -559,6 +559,17 @@ white-space: nowrap;
 .toc a { display: inline-block; padding: 5px 11px; border: 1px solid var(--green); border-radius: 999px; background: #fff; color: var(--green-deep); font-size: 12px; font-weight: 700; line-height: 1.5; text-decoration: none; }
 .toc a:active { background: var(--green-soft); }
 
+/* ===== おすすめ動画集 ===== */
+.vlist { list-style: none; margin: 14px 0 0; padding: 6px 14px; background: #fff; border: 1px solid var(--green-soft); border-radius: 14px; text-align: left; }
+.vlist li { padding: 10px 2px; border-bottom: 1px dashed var(--green-soft); }
+.vlist li:last-child { border-bottom: none; }
+.vlist a { display: flex; gap: 10px; align-items: flex-start; text-decoration: none; color: var(--ink); }
+.vnum { flex: 0 0 auto; width: 24px; height: 24px; margin-top: 3px; border-radius: 50%; background: var(--green); color: #fff; font-size: 13px; font-weight: 800; line-height: 24px; text-align: center; }
+.vbody { flex: 1; }
+.vtitle { display: block; font-weight: 700; color: var(--green-deep); line-height: 1.6; text-decoration: underline; }
+.vnote { display: block; font-size: 12.5px; color: var(--ink-soft); line-height: 1.5; }
+.varrow { flex: 0 0 auto; color: var(--green); font-weight: 700; margin-top: 2px; }
+
 /* ===== トップに戻るボタン ===== */
 .topbtn { position: fixed; right: 14px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: rgba(93, 138, 78, 0.92); color: #fff; text-decoration: none; font-size: 15px; line-height: 1.1; box-shadow: 0 4px 14px rgba(74, 63, 42, 0.25); }
 .topbtn small { font-size: 9px; font-weight: 700; }
@@ -633,6 +644,7 @@ body:not(.gate-locked) .gate{display:none}
 <a href="#step5">⑤ 報酬プラン</a>
 <a href="#step6">⑥ スマートシップ</a>
 <a href="#seminar">📅 セミナー日程</a>
+<a href="#videos">🎬 おすすめ動画</a>
 <a href="#keita">🎬 神吉けい太さんの動画</a>
 </nav>
 
@@ -923,6 +935,25 @@ body:not(.gate-locked) .gate{display:none}
 </table>
 </div>
 <p class="cal-note" style="text-align:left;font-weight:400;font-size:.88rem;line-height:1.9">このカレンダーには、主なセミナーの日程を載せています。<br />数名規模の小さな集まりや、限られた方だけが対象のセミナーについては、こちらでは把握しきれないものもあります。<br />また、急きょ決まるセミナーもあり、最新の情報をすべて載せきれないこともあります。<br />できる限り更新していきますが、気になるセミナーがあるときは、ご紹介者様にもご確認ください。</p>
+</section>
+
+<!-- ===== おすすめ動画集 ===== -->
+<section class="step" id="videos">
+<div class="step-head">
+<div class="badge badge-intro" aria-hidden="true">🎬</div>
+<h2><span class="h-nowrap">おすすめ動画集</span></h2>
+</div>
+<p><span class="h-line">キャナウェイのことを</span><span class="h-line">もっと知りたい方へ。</span><span class="h-line">まず見てほしい動画を</span><span class="h-line">集めました。</span></p>
+<ul class="vlist">
+<li><a href="https://youtu.be/OVn5W5tgcZg" target="_blank" rel="noopener"><span class="vnum">1</span><span class="vbody"><span class="vtitle">【期間限定公開】池川明先生CBDお話会</span><span class="vnote">YouTube（チャンネル：M.T）</span></span><span class="varrow">›</span></a></li>
+<li><a href="https://youtu.be/oylk7eKlnek" target="_blank" rel="noopener"><span class="vnum">2</span><span class="vbody"><span class="vtitle">自閉症とおしっことCBDの秘密　あゆさん</span><span class="vnote">YouTube（2025.03.05）</span></span><span class="varrow">›</span></a></li>
+<li><a href="https://youtu.be/4L4Z4WaCbwE" target="_blank" rel="noopener"><span class="vnum">3</span><span class="vbody"><span class="vtitle">15分〜20分で【８割】が体感する「ミニ体験・ミラクル体験　伝授会」</span><span class="vnote">YouTube</span></span><span class="varrow">›</span></a></li>
+<li><a href="https://youtu.be/fIAp4syRjzs" target="_blank" rel="noopener"><span class="vnum">4</span><span class="vbody"><span class="vtitle">神事にも暮らしにも欠かせなかった"大麻"は、なぜ日本から消えたのか｜小田真嘉×井戸理恵子</span><span class="vnote">YouTube（チャンネル：LIMIT BREAKER）</span></span><span class="varrow">›</span></a></li>
+<li><a href="https://www.instagram.com/reel/Dc7F41NkyyB/" target="_blank" rel="noopener"><span class="vnum">5</span><span class="vbody"><span class="vtitle">大麻草と日本の暮らし、からだの仕組み</span><span class="vnote">Instagramリール（Instagramで開きます）</span></span><span class="varrow">›</span></a></li>
+<li><a href="https://youtu.be/OhzPfl2_O74" target="_blank" rel="noopener"><span class="vnum">6</span><span class="vbody"><span class="vtitle">製品完全攻略法</span><span class="vnote">YouTube（2024.10.01）</span></span><span class="varrow">›</span></a></li>
+<li><a href="https://youtu.be/7DUMiuKm-3o" target="_blank" rel="noopener"><span class="vnum">7</span><span class="vbody"><span class="vtitle">ユダヤ人の教育</span><span class="vnote">YouTube（約4分）</span></span><span class="varrow">›</span></a></li>
+<li><a href="https://youtu.be/m1aHMgEIJMo" target="_blank" rel="noopener"><span class="vnum">8</span><span class="vbody"><span class="vtitle">最短最速でエリアディレクター（最低月収30万円）になる方法</span><span class="vnote">YouTube（ZOOM動画）</span></span><span class="varrow">›</span></a></li>
+</ul>
 </section>
 
 <!-- ===== 最後に：神吉けい太さんの動画 ===== -->
