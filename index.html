@@ -559,6 +559,15 @@ white-space: nowrap;
 .toc a { display: inline-block; padding: 5px 11px; border: 1px solid var(--green); border-radius: 999px; background: #fff; color: var(--green-deep); font-size: 12px; font-weight: 700; line-height: 1.5; text-decoration: none; }
 .toc a:active { background: var(--green-soft); }
 
+/* ===== 私からのお知らせ ===== */
+.notice-board { margin-top: 22px; background: var(--card); border: 2.5px solid var(--gold); border-radius: var(--radius); box-shadow: 0 6px 18px rgba(190, 150, 40, .20); overflow: hidden; }
+.notice-board h2 { margin: 0; padding: 12px 16px; background: linear-gradient(145deg, #d9b45f, var(--gold)); color: #fff; font-size: 18px; font-weight: 900; line-height: 1.5; text-align: center; letter-spacing: .04em; text-shadow: 0 1px 2px rgba(122, 96, 44, .35); }
+.notice-list { padding: 6px 18px 10px; }
+.notice-item { padding: 12px 0 10px; border-bottom: 1px dashed var(--gold); }
+.notice-item:last-child { border-bottom: none; }
+.notice-date { display: inline-block; background: var(--gold); color: #fff; font-size: 12px; font-weight: 800; line-height: 1.6; padding: 1px 10px; border-radius: 999px; letter-spacing: .05em; }
+.notice-item p { margin: 8px 0 2px; font-size: 14.5px; line-height: 1.8; }
+
 /* ===== おすすめ動画集 ===== */
 .vlist { list-style: none; margin: 14px 0 0; padding: 6px 14px; background: #fff; border: 1px solid var(--green-soft); border-radius: 14px; text-align: left; }
 .vintro { padding: 0 16px; }
@@ -656,6 +665,7 @@ body:not(.gate-locked) .gate{display:none}
 </header>
 
 <nav class="toc" aria-label="目次">
+<a href="#news">📢 お知らせ</a>
 <a href="#step1">① 公式LINE</a>
 <a href="#step2">② グループLINE</a>
 <a href="#step3">③ 製品</a>
@@ -668,6 +678,18 @@ body:not(.gate-locked) .gate{display:none}
 </nav>
 
 <p style="margin:18px auto 0;background:var(--gold-soft);border:1px solid var(--gold);border-radius:14px;padding:12px 16px;font-size:.85rem;line-height:1.8;color:var(--ink);text-align:center"><span class="h-line">🌿 このLPは、人から人へ、</span><span class="h-line">手渡しでつないでいくものです。</span><br /><span class="h-line">グループLINEなどへの</span><span class="h-line">貼り付けはご遠慮いただき、</span><span class="h-line">ご紹介者様から直接受け取り、</span><span class="h-line">新しい仲間の方へも</span><span class="h-line">直接お渡しください。</span></p>
+
+<!-- ===== 私からのお知らせ ===== -->
+<section class="notice-board" id="news">
+<h2>📢 私からのお知らせ</h2>
+<div class="notice-list">
+<!-- お知らせは新しいものをこの下に、上から追加していく -->
+<article class="notice-item">
+<span class="notice-date">2026.12.19</span>
+<p><span class="h-line">おすすめ動画集に、</span><span class="h-line">動画がたくさん増えました🎬</span><span class="h-line">会社のこと、CBDのしくみ、</span><span class="h-line">体験談の動画が、</span><span class="h-line">そのままページで見られます。</span><span class="h-line">パスワードは</span><span class="h-line">毎月変わるようになりました。</span><span class="h-line">来月のパスワードは、</span><span class="h-line">ご紹介者様にご確認ください😊</span></p>
+</article>
+</div>
+</section>
 
 <!-- ===== Flow ===== -->
 <nav class="flow" aria-label="スタートの流れ">
