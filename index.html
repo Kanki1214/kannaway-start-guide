@@ -571,6 +571,15 @@ white-space: nowrap;
 .vnote { display: block; font-size: 12.5px; color: var(--ink-soft); line-height: 1.5; }
 .varrow { flex: 0 0 auto; color: var(--green); font-weight: 700; margin-top: 2px; }
 
+/* ===== カテゴリ別・そのまま見られる動画 ===== */
+.mv-group { margin: 16px 0 0; padding: 14px 14px 16px; background: #fff; border: 1px solid var(--green-soft); border-radius: 14px; text-align: left; }
+.mv-cat { font-size: .98rem; font-weight: 900; color: var(--green-deep); line-height: 1.6; border-left: 5px solid var(--green); padding-left: 9px; }
+.mv-item { margin-top: 16px; }
+.mv-item .mv-name { margin: 0; font-weight: 700; color: var(--ink); line-height: 1.65; }
+.mv-note { display: block; margin-top: 2px; font-size: 12.5px; color: var(--ink-soft); line-height: 1.5; }
+.mv-item video { margin-top: 8px; }
+.mv-item video.v-vertical { width: 64%; margin-left: auto; margin-right: auto; }
+
 /* ===== 毎週水曜Zoomお話会 ===== */
 .zoom-box { margin: 18px 0 0; background: linear-gradient(180deg, #fdf7e1, #fbeecb); border: 2.5px solid var(--gold); border-radius: 18px; padding: 18px 16px 16px; text-align: center; box-shadow: 0 6px 18px rgba(190, 150, 40, .20); }
 .zoom-box h2 { font-size: 1.08rem; font-weight: 900; color: var(--green-deep); line-height: 1.55; }
@@ -961,6 +970,47 @@ body:not(.gate-locked) .gate{display:none}
 <h2><span class="h-nowrap">おすすめ動画集</span></h2>
 </div>
 <p class="vintro"><span class="h-line">キャナウェイのことを</span><span class="h-line">もっと知りたい方へ。</span><span class="h-line">まず見てほしい動画を</span><span class="h-line">集めました。</span></p>
+<div class="mv-group">
+<h3 class="mv-cat">会社・ブランド紹介</h3>
+<div class="mv-item">
+<p class="mv-name">Kannaway公式 会社紹介ビデオ</p>
+<span class="mv-note">CEOブレイク・シュローダー／タイタス博士出演・日本語字幕つき</span>
+<video controls playsinline preload="none" src="assets/movie-company.mp4" poster="assets/movie-company-poster.jpg"></video>
+</div>
+</div>
+<div class="mv-group">
+<h3 class="mv-cat">CBDの基礎知識・体のしくみ</h3>
+<div class="mv-item">
+<p class="mv-name"><span class="h-line">ヘンプの歴史と</span><span class="h-line">エンドカンナビノイドシステム</span><span class="h-line">（日本語吹替版）</span></p>
+<video controls playsinline preload="none" src="assets/movie-hemp-history-jp.mp4" poster="assets/movie-hemp-history-jp-poster.jpg"></video>
+</div>
+<div class="mv-item">
+<p class="mv-name"><span class="h-line">ヘンプの歴史と</span><span class="h-line">エンドカンナビノイドシステム</span><span class="h-line">（英語版・日本語字幕つき）</span></p>
+<video controls playsinline preload="none" src="assets/movie-hemp-history-en.mp4" poster="assets/movie-hemp-history-en-poster.jpg"></video>
+</div>
+</div>
+<div class="mv-group">
+<h3 class="mv-cat">専門家の解説</h3>
+<div class="mv-item">
+<p class="mv-name">日本の医学博士CBDに迫る</p>
+<video controls playsinline preload="none" src="assets/movie-doctor-cbd.mp4" poster="assets/movie-doctor-cbd-poster.jpg"></video>
+</div>
+</div>
+<div class="mv-group">
+<h3 class="mv-cat">体験談・ドキュメンタリー</h3>
+<div class="mv-item">
+<p class="mv-name">体験談（北海道・帯広市の男性）</p>
+<video class="v-vertical" controls playsinline preload="none" src="assets/movie-story-obihiro.mp4" poster="assets/movie-story-obihiro-poster.jpg"></video>
+</div>
+<div class="mv-item">
+<p class="mv-name"><span class="h-line">パーキンソン病のラリーさん</span><span class="h-line">（海外ドキュメンタリー）</span></p>
+<video controls playsinline preload="none" src="assets/movie-story-larry.mp4" poster="assets/movie-story-larry-poster.jpg"></video>
+</div>
+<div class="mv-item">
+<p class="mv-name"><span class="h-line">CNN『WEED』</span><span class="h-line">シャーロットちゃんの物語</span><span class="h-line">（日本語字幕つき）</span></p>
+<video controls playsinline preload="none" src="assets/movie-story-charlotte.mp4" poster="assets/movie-story-charlotte-poster.jpg"></video>
+</div>
+</div>
 <ul class="vlist">
 <li><a href="https://youtu.be/OVn5W5tgcZg" target="_blank" rel="noopener"><span class="vnum">1</span><span class="vbody"><span class="vtitle">【期間限定公開】池川明先生CBDお話会</span><span class="vnote">産婦人科医でもあり、胎内記憶の権威でいらっしゃる池川明先生が「CBDお話会」をZOOMで開催されました。</span><span class="vnote">YouTube（チャンネル：M.T）</span></span><span class="varrow">›</span></a></li>
 <li><a href="https://youtu.be/wGx04iemtZQ" target="_blank" rel="noopener"><span class="vnum">2</span><span class="vbody"><span class="vtitle">シニア世代へのCBDの有用性</span><span class="vnote">YouTube（トランプ大統領 公式Xの投稿 Trump Truth Social Posts On X／2025.09.29）</span><span class="vnote">※再生スピードを「0.7」くらいにすると字幕が読みやすいです</span></span><span class="varrow">›</span></a></li>
