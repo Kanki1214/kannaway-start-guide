@@ -931,6 +931,7 @@ body:not(.gate-locked) .gate{display:none}
 
 <!-- ===== ステップ④ スピ面 ===== -->
 <section class="step" id="step4">
+<button type="button" class="done-bar" aria-expanded="true">✅ ④ スピ面（済み）タップで開く</button>
 <div class="step-head">
 <div class="badge" aria-hidden="true"><span class="badge-label">STEP</span><span class="badge-num">4</span></div>
 <h2 class="title-long"><span class="h-line">スピリチュアルな面からみた</span><span class="h-line">製品の使い方</span></h2>
@@ -949,6 +950,7 @@ body:not(.gate-locked) .gate{display:none}
 </div>
 <p><span class="caution">※キャナウェイ会員のみ視聴可能</span></p>
 <a class="btn" href="https://youtu.be/ZDlp6kSOp2s?si=X2ygWGjti3l1l0qv" target="_blank" rel="noopener"><span><span class="h-line">▶ シェア会のアーカイブを</span><span class="h-line">見る（YouTube）</span></span> <span class="btn-ext">↗</span></a>
+<button type="button" class="done-btn">✅ 見た！</button>
 </section>
 
 <!-- ===== ステップ⑤ 報酬プラン ===== -->
@@ -1255,7 +1257,7 @@ if(b){b.classList.add("show");}
 /* 済んだステップを畳む: 状態は端末の localStorage に保存（キーは sg-done-<id>） */
 (function(){
 try {
-var ids = ["intro", "step1", "step2", "movie3", "refs", "catalog"];
+var ids = ["intro", "step1", "step2", "movie3", "refs", "catalog", "step4"];
 function load(id) {
 try { return !!(window.localStorage && localStorage.getItem("sg-done-" + id) === "1"); } catch (e) { return false; }
 }
