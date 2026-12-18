@@ -147,6 +147,7 @@ font-size: 16px;
 color: var(--green-deep);
 text-align: center;
 }
+.papers a { overflow-wrap: anywhere; }
 .flow ol {
 list-style: none;
 margin: 0;
@@ -232,6 +233,7 @@ min-width: 0;
 .h-nowrap { white-space: nowrap;}
 @media (max-width: 560px) {
 .wrap { padding: 0 12px 40px;}
+.flow { padding: 20px 16px 14px; }
 .step { padding: 24px 16px 26px;}
 .step-head { gap: 10px;}
 .badge { width: 46px; height: 46px;}
@@ -277,7 +279,7 @@ box-shadow: 0 4px 12px rgba(93, 138, 78, 0.35);
 .howto {
 background: var(--green-soft);
 border-radius: 14px;
-padding: 16px 18px 8px;
+padding: 16px 16px 8px;
 margin-top: 16px;
 }
 .howto h3 {
@@ -328,7 +330,7 @@ font-weight: 700;
 background: var(--gold-soft);
 border: 1.5px dashed var(--gold);
 border-radius: 14px;
-padding: 16px 18px;
+padding: 16px;
 margin-top: 16px;
 }
 .login-box h3 {
@@ -355,7 +357,7 @@ line-height: 1.7;
 background: #fdf0ec;
 border: 1.5px solid #f0c4b4;
 border-radius: 14px;
-padding: 18px 18px;
+padding: 18px 16px;
 margin-top: 16px;
 text-align: center;
 }
@@ -404,7 +406,7 @@ margin-bottom: 4px;
 
 .quote {
 margin-top: 20px;
-padding: 18px 18px 10px;
+padding: 18px 16px 10px;
 border-radius: 14px;
 background: linear-gradient(160deg, #fdf3e3, #fdeef3);
 text-align: center;
@@ -420,7 +422,7 @@ letter-spacing: 0.01em;
 background: var(--gold-soft);
 border: 1.5px dashed var(--gold);
 border-radius: 14px;
-padding: 16px 18px;
+padding: 16px;
 margin-top: 16px;
 text-align: center;
 }
@@ -467,8 +469,8 @@ margin-top: 4px;
 }
 
 .video-place {
-margin: 12px 2px 0;
-text-align: right;
+margin: 12px 0 0;
+text-align: left;
 color: var(--ink-soft);
 font-size: 13.5px;
 line-height: 1.6;
@@ -562,7 +564,7 @@ white-space: nowrap;
 /* ===== ちょすからのお知らせ ===== */
 .notice-board { margin-top: 22px; background: var(--card); border: 2.5px solid var(--gold); border-radius: var(--radius); box-shadow: 0 6px 18px rgba(190, 150, 40, .20); overflow: hidden; }
 .notice-board h2 { margin: 0; padding: 12px 16px; background: linear-gradient(145deg, #d9b45f, var(--gold)); color: #fff; font-size: 18px; font-weight: 900; line-height: 1.5; text-align: center; letter-spacing: .04em; text-shadow: 0 1px 2px rgba(122, 96, 44, .35); }
-.notice-list { padding: 6px 18px 10px; }
+.notice-list { padding: 6px 16px 10px; }
 .notice-item { padding: 12px 0 10px; border-bottom: 1px dashed var(--gold); }
 .notice-item:last-child { border-bottom: none; }
 .notice-date { display: inline-block; background: var(--gold); color: #fff; font-size: 12px; font-weight: 800; line-height: 1.6; padding: 1px 10px; border-radius: 999px; letter-spacing: .05em; }
@@ -578,19 +580,19 @@ white-space: nowrap;
 .today-badge.show { display: inline-block; }
 
 /* ===== おすすめ動画集 ===== */
-.vlist { list-style: none; margin: 14px 0 0; padding: 6px 14px; background: #fff; border: 1px solid var(--green-soft); border-radius: 14px; text-align: left; }
+.vlist { list-style: none; margin: 14px 0 0; padding: 6px 16px; background: #fff; border: 1px solid var(--green-soft); border-radius: 14px; text-align: left; }
 .vintro { padding: 0 16px; }
 .vlist li { padding: 10px 2px; border-bottom: 1px dashed var(--green-soft); }
 .vlist li:last-child { border-bottom: none; }
 .vlist a { display: flex; gap: 10px; align-items: flex-start; text-decoration: none; color: var(--ink); }
 .vnum { flex: 0 0 auto; width: 24px; height: 24px; margin-top: 3px; border-radius: 50%; background: var(--green); color: #fff; font-size: 13px; font-weight: 800; line-height: 24px; text-align: center; }
-.vbody { flex: 1; }
+.vbody { flex: 1; min-width: 0; }
 .vtitle { display: block; font-weight: 700; color: var(--green-deep); line-height: 1.6; text-decoration: underline; }
 .vnote { display: block; font-size: 12.5px; color: var(--ink-soft); line-height: 1.5; }
 .varrow { flex: 0 0 auto; color: var(--green); font-weight: 700; margin-top: 2px; }
 
 /* ===== カテゴリ別・そのまま見られる動画 ===== */
-.mv-group { margin: 16px 0 0; padding: 14px 14px 16px; background: #fff; border: 1px solid var(--green-soft); border-radius: 14px; text-align: left; }
+.mv-group { margin: 16px 0 0; padding: 14px 16px 16px; background: #fff; border: 1px solid var(--green-soft); border-radius: 14px; text-align: left; }
 .mv-cat { font-size: .98rem; font-weight: 900; color: var(--green-deep); line-height: 1.6; border-left: 5px solid var(--green); padding-left: 9px; }
 .mv-item { margin-top: 16px; }
 .mv-item .mv-name { margin: 0; font-weight: 700; color: var(--ink); line-height: 1.65; }
@@ -600,6 +602,7 @@ white-space: nowrap;
 
 /* ===== 毎週水曜Zoomお話会 ===== */
 .zoom-box { margin: 18px 0 0; background: linear-gradient(180deg, #fdf7e1, #fbeecb); border: 2.5px solid var(--gold); border-radius: 18px; padding: 18px 16px 16px; text-align: center; box-shadow: 0 6px 18px rgba(190, 150, 40, .20); }
+.zoom-box h2 .h-line { white-space: normal; }
 .zoom-box h2 { font-size: 1.08rem; font-weight: 900; color: var(--green-deep); line-height: 1.55; }
 .zoom-box p { margin-top: 10px; font-size: .9rem; line-height: 1.8; color: var(--ink); }
 .zoom-btn { display: block; margin: 14px auto 0; max-width: 320px; background: #2d8cff; color: #fff; font-weight: 900; font-size: 1rem; text-decoration: none; border-radius: 999px; padding: 13px 20px; box-shadow: 0 4px 12px rgba(45, 140, 255, .35); }
@@ -667,7 +670,7 @@ body:not(.gate-locked) .gate{display:none}
 <div class="guide guide-center">
 <div class="bubble bubble-center">
 <span class="bubble-who">ちょす</span>
-<span class="h-line">こんにちは、ちょすだよ！</span><span class="h-line">ぼくが順番に案内するから、</span><span class="h-line">一緒に進めていこうね🌿</span>
+<span class="h-line">こんにちは、ちょすだよ！</span><span class="h-line">私が順番に案内するから、</span><span class="h-line">一緒に進めていこうね🌿</span>
 </div>
 </div>
 <p class="hero-welcome"><span class="h-line">キャナウェイへようこそ😊</span><span class="h-line">ご登録ありがとうございます。</span><span class="h-line">最初にやっていただくことを、</span><span class="h-line">順番にご案内しますね。</span></p>
@@ -878,23 +881,23 @@ body:not(.gate-locked) .gate{display:none}
 <div style="margin-top:22px;background:var(--green-soft);border:1px solid var(--green);border-radius:18px;padding:18px 16px;text-align:center">
 <p style="font-weight:900;color:var(--green-deep);font-size:1.02rem"><span class="h-line">キャナウェイの製品、</span><span class="h-line">どんなのがあるの？</span></p>
 <p style="margin-top:8px;font-size:.9rem;line-height:1.8"><span class="h-line">キャナウェイの製品たちだよ。</span><span class="h-line">気になる製品があったら、</span><span class="h-line">ご紹介者様に聞いてみてね。</span></p>
-<a href="assets/products-catalog-1.jpg" target="_blank" rel="noopener"><img src="assets/products-catalog-1.jpg" alt="キャナウェイ製品カタログ1（ピュアゴールド2000mg・1000mg・ソフトジェル、ピュアCBDリキッド500mg、アクティブ3ヘンプオイル、HEMP+Vape）" loading="lazy" style="display:block;width:100%;height:auto;margin:12px auto 0;border-radius:10px;box-shadow:0 6px 18px rgba(74,63,42,.22)" /></a>
-<a href="assets/products-catalog-2.jpg" target="_blank" rel="noopener"><img src="assets/products-catalog-2.jpg" alt="キャナウェイ製品カタログ2（サルヴェ500mg、ロールオン、ハイドロラックスボディクリーム、クレンザー、保湿剤、美容液）" loading="lazy" style="display:block;width:100%;height:auto;margin:12px auto 0;border-radius:10px;box-shadow:0 6px 18px rgba(74,63,42,.22)" /></a>
+<a href="assets/products-catalog-1-v2.jpg" target="_blank" rel="noopener"><img src="assets/products-catalog-1-v2.jpg" alt="キャナウェイ製品カタログ1（ピュアゴールド2000mg・1000mg・ソフトジェル、ピュアCBDリキッド500mg、アクティブ3ヘンプオイル、HEMP+Vape）" loading="lazy" style="display:block;width:100%;height:auto;margin:12px auto 0;border-radius:10px;box-shadow:0 6px 18px rgba(74,63,42,.22)" /></a>
+<a href="assets/products-catalog-2-v2.jpg" target="_blank" rel="noopener"><img src="assets/products-catalog-2-v2.jpg" alt="キャナウェイ製品カタログ2（サルヴェ500mg、ロールオン、ハイドロラックスボディクリーム、クレンザー、保湿剤、美容液）" loading="lazy" style="display:block;width:100%;height:auto;margin:12px auto 0;border-radius:10px;box-shadow:0 6px 18px rgba(74,63,42,.22)" /></a>
 <p style="margin-top:6px;font-size:.78rem;color:var(--ink-soft)">タップすると大きく見れるよ</p>
 
-<p style="margin-top:10px;font-size:.8rem;line-height:1.8;text-align:left">ほかの製品：トラベルサルヴェ（10個入り）<b style="color:#d3382c">32</b>／プレミアムフォーカス（10本<b style="color:#d3382c">40</b>・20本<b style="color:#d3382c">80</b>・40本<b style="color:#d3382c">110</b>・50本<b style="color:#d3382c">120</b>・200本<b style="color:#d3382c">200</b>）</p>
+<p style="margin-top:10px;font-size:.8rem;line-height:1.8">ほかの製品：トラベルサルヴェ（10個入り）<b style="color:#d3382c">32</b>／プレミアムフォーカス（10本<b style="color:#d3382c">40</b>・20本<b style="color:#d3382c">80</b>・40本<b style="color:#d3382c">110</b>・50本<b style="color:#d3382c">120</b>・200本<b style="color:#d3382c">200</b>）</p>
 </div>
 
 <div style="margin-top:22px;background:var(--green-soft);border:1px solid var(--green);border-radius:18px;padding:18px 16px;text-align:center">
 <p style="font-weight:900;color:var(--green-deep);font-size:1.02rem"><span class="h-line">📚 もっと知りたい方へ ―</span><span class="h-line">タイタス博士おすすめの</span><span class="h-line">参考資料</span></p>
 <p style="margin-top:8px;font-size:.9rem;line-height:1.8"><span class="h-line">製品開発の中心人物タイタス博士は、</span><span class="h-line">ポル・グレースの参考文献ライブラリーが</span><span class="h-line">『CBDが何に良いか』を示す</span><span class="h-line">最高の情報源だと言っています。</span><span class="h-line">もっと深く知りたい方は、</span><span class="h-line">こちらもどうぞ。</span></p>
 <a class="btn" href="https://www.porgrace.org/english/" target="_blank" rel="noopener">ポル・グレース（参考文献ライブラリー） <span class="btn-ext">↗</span></a>
-<p style="margin-top:8px;font-size:.82rem;line-height:1.8;text-align:left"><span class="h-line">Google検索でこのサイトを開き、</span><span class="h-line">『ENGLISH→日本語』を選ぶと</span><span class="h-line">日本語で読めます。</span><span class="h-line">サイト内の『カンナビノイド療法が</span><span class="h-line">有効な病気』から、各種の症例が</span><span class="h-line">見られます。</span></p>
-<a class="btn" href="https://www.pdr.net/full-prescribing-information/hl/?druglabelid=24362" target="_blank" rel="noopener" style="margin-top:12px"><span class="h-line">PDR（アメリカの医学参考書）</span><span class="h-line">ピュアゴールド掲載ページ</span> <span class="btn-ext">↗</span></a>
-<p style="margin-top:12px;font-size:.88rem;line-height:1.8;text-align:left"><span class="h-line">CBDについて学べる『MM411』という</span><span class="h-line">コースもあり、CBDとキャナウェイの</span><span class="h-line">製品について学ぶことができます。</span></p>
+<p style="margin-top:8px;font-size:.82rem;line-height:1.8"><span class="h-line">Google検索でこのサイトを開き、</span><span class="h-line">『ENGLISH→日本語』を選ぶと</span><span class="h-line">日本語で読めます。</span><span class="h-line">サイト内の『カンナビノイド療法が</span><span class="h-line">有効な病気』から、各種の症例が</span><span class="h-line">見られます。</span></p>
+<a class="btn" href="https://www.pdr.net/full-prescribing-information/hl/?druglabelid=24362" target="_blank" rel="noopener" style="margin-top:12px"><span><span class="h-line">PDR（アメリカの医学参考書）</span><span class="h-line">ピュアゴールド掲載ページ</span></span> <span class="btn-ext">↗</span></a>
+<p style="margin-top:12px;font-size:.88rem;line-height:1.8"><span class="h-line">CBDについて学べる『MM411』という</span><span class="h-line">コースもあり、CBDとキャナウェイの</span><span class="h-line">製品について学ぶことができます。</span></p>
 <p style="margin-top:16px;font-weight:900;color:var(--green-deep);font-size:.95rem">ポル・グレース掲載の研究論文</p>
-<ul style="list-style:none;margin:8px 0 0;padding:10px 14px;background:#fff;border:1px solid var(--green-soft);border-radius:10px;font-size:.84rem;line-height:1.7;text-align:left"><li style="padding:8px 2px;border-bottom:1px dashed var(--green-soft)"><a href="papers/paper1.html" style="color:var(--green-deep);text-decoration:underline"><b>癌</b> ― がん管理におけるカンナビジオール（CBD）（2022年・Cancers）</a></li><li style="padding:8px 2px;border-bottom:1px dashed var(--green-soft)"><a href="papers/paper2.html" style="color:var(--green-deep);text-decoration:underline"><b>うつ</b> ― うつ病とシナプス可塑性におけるカンナビジオールの推定効果（2021年・The Neuroscience of Depression）</a></li><li style="padding:8px 2px;border-bottom:1px dashed var(--green-soft)"><a href="papers/paper3.html" style="color:var(--green-deep);text-decoration:underline"><b>自閉症スペクトラム障害</b> ― 小児および青少年における医療大麻：スコーピングレビュー（2021年・Child: Care, Health and Development）</a></li><li style="padding:8px 2px;border-bottom:1px dashed var(--green-soft)"><a href="papers/paper4.html" style="color:var(--green-deep);text-decoration:underline"><b>痛み</b> ― 疼痛治療のためのカンナビジオール（2020年・International Journal of Molecular Sciences）</a></li><li style="padding:8px 2px;border-bottom:none"><a href="papers/paper5.html" style="color:var(--green-deep);text-decoration:underline"><b>不安と睡眠</b> ― 不安と睡眠におけるカンナビジオール：大規模事例シリーズ（2019年・The Permanente Journal）</a></li></ul>
-<p style="margin-top:12px;font-size:.76rem;color:var(--ink-soft);text-align:left">出典：Por Grace ホームページ https://www.porgrace.org/english/</p>
+<ul class="papers" style="list-style:none;margin:8px 0 0;padding:10px 16px;background:#fff;border:1px solid var(--green-soft);border-radius:10px;font-size:.84rem;line-height:1.7;text-align:left"><li style="padding:8px 2px;border-bottom:1px dashed var(--green-soft)"><a href="papers/paper1.html" style="color:var(--green-deep);text-decoration:underline"><b>癌</b> ― がん管理におけるカンナビジオール（CBD）（2022年・Cancers）</a></li><li style="padding:8px 2px;border-bottom:1px dashed var(--green-soft)"><a href="papers/paper2.html" style="color:var(--green-deep);text-decoration:underline"><b>うつ</b> ― うつ病とシナプス可塑性におけるカンナビジオールの推定効果（2021年・The Neuroscience of Depression）</a></li><li style="padding:8px 2px;border-bottom:1px dashed var(--green-soft)"><a href="papers/paper3.html" style="color:var(--green-deep);text-decoration:underline"><b>自閉症スペクトラム障害</b> ― 小児および青少年における医療大麻：スコーピングレビュー（2021年・Child: Care, Health and Development）</a></li><li style="padding:8px 2px;border-bottom:1px dashed var(--green-soft)"><a href="papers/paper4.html" style="color:var(--green-deep);text-decoration:underline"><b>痛み</b> ― 疼痛治療のためのカンナビジオール（2020年・International Journal of Molecular Sciences）</a></li><li style="padding:8px 2px;border-bottom:none"><a href="papers/paper5.html" style="color:var(--green-deep);text-decoration:underline"><b>不安と睡眠</b> ― 不安と睡眠におけるカンナビジオール：大規模事例シリーズ（2019年・The Permanente Journal）</a></li></ul>
+<p style="margin-top:12px;font-size:.76rem;color:var(--ink-soft)">出典：Por Grace ホームページ https://www.porgrace.org/english/</p>
 </div>
 </section>
 
@@ -1017,11 +1020,7 @@ body:not(.gate-locked) .gate{display:none}
 <div class="mv-group">
 <h3 class="mv-cat">CBDの基礎知識・体のしくみ</h3>
 <div class="mv-item">
-<p class="mv-name"><span class="h-line">ヘンプの歴史と</span><span class="h-line">エンドカンナビノイドシステム</span><span class="h-line">（日本語吹替版）</span></p>
-<video controls playsinline preload="none" src="assets/movie-hemp-history-jp.mp4" poster="assets/movie-hemp-history-jp-poster.jpg"></video>
-</div>
-<div class="mv-item">
-<p class="mv-name"><span class="h-line">ヘンプの歴史と</span><span class="h-line">エンドカンナビノイドシステム</span><span class="h-line">（英語版・日本語字幕つき）</span></p>
+<p class="mv-name"><span class="h-line">ヘンプの歴史と</span><span class="h-line">エンドカンナビノイドシステム</span><span class="h-line">（日本語字幕つき）</span></p>
 <video controls playsinline preload="none" src="assets/movie-hemp-history-en.mp4" poster="assets/movie-hemp-history-en-poster.jpg"></video>
 </div>
 </div>
@@ -1035,10 +1034,6 @@ body:not(.gate-locked) .gate{display:none}
 <div class="mv-group">
 <h3 class="mv-cat">体験談・ドキュメンタリー</h3>
 <div class="mv-item">
-<p class="mv-name">体験談（北海道・帯広市の男性）</p>
-<video class="v-vertical" controls playsinline preload="none" src="assets/movie-story-obihiro.mp4" poster="assets/movie-story-obihiro-poster.jpg"></video>
-</div>
-<div class="mv-item">
 <p class="mv-name"><span class="h-line">パーキンソン病のラリーさん</span><span class="h-line">（海外ドキュメンタリー）</span></p>
 <video controls playsinline preload="none" src="assets/movie-story-larry.mp4" poster="assets/movie-story-larry-poster.jpg"></video>
 </div>
@@ -1048,9 +1043,9 @@ body:not(.gate-locked) .gate{display:none}
 </div>
 </div>
 <ul class="vlist">
-<li><a href="https://youtu.be/OVn5W5tgcZg" target="_blank" rel="noopener"><span class="vnum">1</span><span class="vbody"><span class="vtitle">【期間限定公開】池川明先生CBDお話会</span><span class="vnote">産婦人科医でもあり、胎内記憶の権威でいらっしゃる池川明先生が「CBDお話会」をZOOMで開催されました。</span><span class="vnote">YouTube（チャンネル：M.T）</span></span><span class="varrow">›</span></a></li>
-<li><a href="https://youtu.be/8Qh70xFtuCM" target="_blank" rel="noopener"><span class="vnum">2</span><span class="vbody"><span class="vtitle"><span class="h-line">CBDオイルの光と影</span><span class="h-line">知識があなたを守る鍵</span><span class="h-line">精神科医 飯塚浩さん・</span><span class="h-line">吉野純子・吉野敏明 対談</span><span class="h-line">〜後編〜</span></span><span class="vnote">YouTube（チャンネル：吉野敏明チャンネル〜日本の病を治す〜）</span></span><span class="varrow">›</span></a></li>
-<li><a href="https://youtu.be/wGx04iemtZQ" target="_blank" rel="noopener"><span class="vnum">3</span><span class="vbody"><span class="vtitle">シニア世代へのCBDの有用性</span><span class="vnote">YouTube（トランプ大統領 公式Xの投稿 Trump Truth Social Posts On X／2025.09.29）</span><span class="vnote">※再生スピードを「0.7」くらいにすると字幕が読みやすいです</span></span><span class="varrow">›</span></a></li>
+<li><a href="https://youtu.be/wGx04iemtZQ" target="_blank" rel="noopener"><span class="vnum">1</span><span class="vbody"><span class="vtitle">シニア世代へのCBDの有用性</span><span class="vnote">YouTube（トランプ大統領 公式Xの投稿 Trump Truth Social Posts On X／2025.09.29）</span><span class="vnote">※再生スピードを「0.7」くらいにすると字幕が読みやすいです</span></span><span class="varrow">›</span></a></li>
+<li><a href="https://youtu.be/OVn5W5tgcZg" target="_blank" rel="noopener"><span class="vnum">2</span><span class="vbody"><span class="vtitle">【期間限定公開】池川明先生CBDお話会</span><span class="vnote">産婦人科医でもあり、胎内記憶の権威でいらっしゃる池川明先生が「CBDお話会」をZOOMで開催されました。</span><span class="vnote">YouTube（チャンネル：M.T）</span></span><span class="varrow">›</span></a></li>
+<li><a href="https://youtu.be/8Qh70xFtuCM" target="_blank" rel="noopener"><span class="vnum">3</span><span class="vbody"><span class="vtitle"><span class="h-line">CBDオイルの光と影</span><span class="h-line">知識があなたを守る鍵</span><span class="h-line">精神科医 飯塚浩さん・</span><span class="h-line">吉野純子・吉野敏明 対談</span><span class="h-line">〜後編〜</span></span><span class="vnote">YouTube（チャンネル：吉野敏明チャンネル〜日本の病を治す〜）</span></span><span class="varrow">›</span></a></li>
 <li><a href="https://youtu.be/oylk7eKlnek" target="_blank" rel="noopener"><span class="vnum">4</span><span class="vbody"><span class="vtitle">自閉症とおしっことCBDの秘密　あゆさん</span><span class="vnote">YouTube（2025.03.05）</span></span><span class="varrow">›</span></a></li>
 <li><a href="https://youtu.be/4YtzJnfRS_8" target="_blank" rel="noopener"><span class="vnum">5</span><span class="vbody"><span class="vtitle">箱開け会（ビッグパック）ナースあやみ氏</span><span class="vnote">YouTube</span></span><span class="varrow">›</span></a></li>
 <li><a href="https://youtu.be/4L4Z4WaCbwE" target="_blank" rel="noopener"><span class="vnum">6</span><span class="vbody"><span class="vtitle">15分〜20分で【８割】が体感する「ミニ体験・ミラクル体験　伝授会」</span><span class="vnote">YouTube</span></span><span class="varrow">›</span></a></li>
