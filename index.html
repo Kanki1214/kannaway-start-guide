@@ -621,6 +621,8 @@ white-space: nowrap;
 .step.is-done { padding: 12px 14px; }
 .step.is-done > *:not(.done-bar) { display: none !important; }
 .step.is-done .done-bar { display: block; }
+.done-block.is-done > *:not(.done-bar) { display: none !important; }
+.done-block.is-done .done-bar { display: block; }
 
 /* ===== password gate ===== */
 body.gate-locked{overflow:hidden}
@@ -845,6 +847,8 @@ body:not(.gate-locked) .gate{display:none}
 <div class="badge" aria-hidden="true"><span class="badge-label">STEP</span><span class="badge-num">3</span></div>
 <h2><span class="h-nowrap">製品について知りましょう</span></h2>
 </div>
+<div class="done-block" id="movie3">
+<button type="button" class="done-bar" aria-expanded="true">✅ 製品完全攻略法の動画（済み）タップで開く</button>
 <div class="guide">
 <img class="guide-img" src="assets/chosu-surprise.png" alt="驚くちょす" />
 <div class="bubble">
@@ -862,6 +866,8 @@ body:not(.gate-locked) .gate{display:none}
 <p><span class="meta-k">再生時間</span>1時間7分</p>
 </div>
 <a class="btn" href="https://youtu.be/OhzPfl2_O74" target="_blank" rel="noopener">▶ 収録動画を見る（YouTube） <span class="btn-ext">↗</span></a>
+<button type="button" class="done-btn">✅ 見た！</button>
+</div>
 
 <div class="quote">
 <span class="new-badge solo" data-new="2026-12-19">NEW</span>
@@ -892,7 +898,9 @@ body:not(.gate-locked) .gate{display:none}
 <a class="btn" href="7reasons/">📖 めくって読む <span class="btn-ext">›</span></a>
 </div>
 
-<div style="margin-top:22px;background:var(--green-soft);border:1px solid var(--green);border-radius:18px;padding:18px 16px;text-align:center">
+<div class="done-block" id="catalog" style="margin-top:22px">
+<button type="button" class="done-bar" aria-expanded="true">✅ 製品カタログ（済み）タップで開く</button>
+<div style="background:var(--green-soft);border:1px solid var(--green);border-radius:18px;padding:18px 16px;text-align:center">
 <p style="font-weight:900;color:var(--green-deep);font-size:1.02rem"><span class="h-line">キャナウェイの製品、</span><span class="h-line">どんなのがあるの？</span></p>
 <p style="margin-top:8px;font-size:.9rem;line-height:1.8"><span class="h-line">キャナウェイの製品たちだよ。</span><span class="h-line">気になる製品があったら、</span><span class="h-line">ご紹介者様に聞いてみてね。</span></p>
 <a href="assets/products-catalog-1-v3.jpg" target="_blank" rel="noopener"><img src="assets/products-catalog-1-v3.jpg" alt="キャナウェイ製品カタログ1（ピュアゴールド2000mg・1000mg・ソフトジェル、ピュアCBDリキッド500mg、アクティブ3ヘンプオイル、HEMP+Vape）" loading="lazy" style="display:block;width:100%;height:auto;margin:12px auto 0;border-radius:10px;box-shadow:0 6px 18px rgba(74,63,42,.22)" /></a>
@@ -900,9 +908,13 @@ body:not(.gate-locked) .gate{display:none}
 <p style="margin-top:6px;font-size:.78rem;color:var(--ink-soft)">タップすると大きく見れるよ</p>
 
 <p style="margin-top:10px;font-size:.8rem;line-height:1.8">ほかの製品：トラベルサルヴェ（10個入り）<b style="color:#d3382c">32</b>／プレミアムフォーカス（10本<b style="color:#d3382c">40</b>・20本<b style="color:#d3382c">80</b>・40本<b style="color:#d3382c">110</b>・50本<b style="color:#d3382c">120</b>・200本<b style="color:#d3382c">200</b>）</p>
+<button type="button" class="done-btn">✅ わかった！</button>
+</div>
 </div>
 
-<div style="margin-top:22px;background:var(--green-soft);border:1px solid var(--green);border-radius:18px;padding:18px 16px;text-align:center">
+<div class="done-block" id="refs" style="margin-top:22px">
+<button type="button" class="done-bar" aria-expanded="true">📚 参考資料（タップで開く）</button>
+<div style="background:var(--green-soft);border:1px solid var(--green);border-radius:18px;padding:18px 16px;text-align:center">
 <p style="font-weight:900;color:var(--green-deep);font-size:1.02rem"><span class="h-line">📚 もっと知りたい方へ ―</span><span class="h-line">タイタス博士おすすめの</span><span class="h-line">参考資料</span></p>
 <p style="margin-top:8px;font-size:.9rem;line-height:1.8"><span class="h-line">製品開発の中心人物タイタス博士は、</span><span class="h-line">ポル・グレースの参考文献ライブラリーが</span><span class="h-line">『CBDが何に良いか』を示す</span><span class="h-line">最高の情報源だと言っています。</span><span class="h-line">もっと深く知りたい方は、</span><span class="h-line">こちらもどうぞ。</span></p>
 <a class="btn" href="https://www.porgrace.org/english/" target="_blank" rel="noopener">ポル・グレース（参考文献ライブラリー） <span class="btn-ext">↗</span></a>
@@ -912,6 +924,8 @@ body:not(.gate-locked) .gate{display:none}
 <p style="margin-top:16px;font-weight:900;color:var(--green-deep);font-size:.95rem">ポル・グレース掲載の研究論文</p>
 <ul class="papers" style="list-style:none;margin:8px 0 0;padding:10px 16px;background:#fff;border:1px solid var(--green-soft);border-radius:10px;font-size:.84rem;line-height:1.7;text-align:left"><li style="padding:8px 2px;border-bottom:1px dashed var(--green-soft)"><a href="papers/paper1.html" style="color:var(--green-deep);text-decoration:underline"><b>癌</b> ― がん管理におけるカンナビジオール（CBD）（2022年・Cancers）</a></li><li style="padding:8px 2px;border-bottom:1px dashed var(--green-soft)"><a href="papers/paper2.html" style="color:var(--green-deep);text-decoration:underline"><b>うつ</b> ― うつ病とシナプス可塑性におけるカンナビジオールの推定効果（2021年・The Neuroscience of Depression）</a></li><li style="padding:8px 2px;border-bottom:1px dashed var(--green-soft)"><a href="papers/paper3.html" style="color:var(--green-deep);text-decoration:underline"><b>自閉症スペクトラム障害</b> ― 小児および青少年における医療大麻：スコーピングレビュー（2021年・Child: Care, Health and Development）</a></li><li style="padding:8px 2px;border-bottom:1px dashed var(--green-soft)"><a href="papers/paper4.html" style="color:var(--green-deep);text-decoration:underline"><b>痛み</b> ― 疼痛治療のためのカンナビジオール（2020年・International Journal of Molecular Sciences）</a></li><li style="padding:8px 2px;border-bottom:none"><a href="papers/paper5.html" style="color:var(--green-deep);text-decoration:underline"><b>不安と睡眠</b> ― 不安と睡眠におけるカンナビジオール：大規模事例シリーズ（2019年・The Permanente Journal）</a></li></ul>
 <p style="margin-top:12px;font-size:.76rem;color:var(--ink-soft)">出典：Por Grace ホームページ https://www.porgrace.org/english/</p>
+<button type="button" class="done-btn">畳む（次から細く表示）</button>
+</div>
 </div>
 </section>
 
@@ -1241,7 +1255,7 @@ if(b){b.classList.add("show");}
 /* 済んだステップを畳む: 状態は端末の localStorage に保存（キーは sg-done-<id>） */
 (function(){
 try {
-var ids = ["intro", "step1", "step2"];
+var ids = ["intro", "step1", "step2", "movie3", "refs", "catalog"];
 function load(id) {
 try { return !!(window.localStorage && localStorage.getItem("sg-done-" + id) === "1"); } catch (e) { return false; }
 }
