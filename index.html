@@ -550,6 +550,10 @@ white-space: nowrap;
 }
 .cal-note { margin: 18px 0 0; text-align: center; font-weight: 700; }
 
+/* ===== カレンダー 今日の印 ===== */
+.cal td.today .d { display: inline-block; min-width: 27px; height: 27px; line-height: 24px; border: 2px solid #d3382c; border-radius: 50%; color: #d3382c; font-weight: 800; }
+.cal td .today-label { display: block; font-size: 9.5px; font-weight: 800; color: #d3382c; line-height: 1.3; margin-top: 1px; }
+
 /* ===== 目次チップ ===== */
 .toc { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 16px 0 0; }
 .toc a { display: inline-block; padding: 5px 11px; border: 1px solid var(--green); border-radius: 999px; background: #fff; color: var(--green-deep); font-size: 12px; font-weight: 700; line-height: 1.5; text-decoration: none; }
@@ -629,7 +633,7 @@ body:not(.gate-locked) .gate{display:none}
 <a href="#step5">⑤ 報酬プラン</a>
 <a href="#step6">⑥ スマートシップ</a>
 <a href="#seminar">📅 セミナー日程</a>
-<a href="#keita">🎬 けいたさんの動画</a>
+<a href="#keita">🎬 神吉けい太さんの動画</a>
 </nav>
 
 <p style="margin:18px auto 0;background:var(--gold-soft);border:1px solid var(--gold);border-radius:14px;padding:12px 16px;font-size:.85rem;line-height:1.8;color:var(--ink);text-align:center"><span class="h-line">🌿 このLPは、人から人へ、</span><span class="h-line">手渡しでつないでいくものです。</span><br /><span class="h-line">グループLINEなどへの</span><span class="h-line">貼り付けはご遠慮いただき、</span><span class="h-line">ご紹介者様から直接受け取り、</span><span class="h-line">新しい仲間の方へも</span><span class="h-line">直接お渡しください。</span></p>
@@ -645,7 +649,7 @@ body:not(.gate-locked) .gate{display:none}
 <li><a href="#step4"><span class="flow-num">4</span><span><span class="h-line">スピリチュアルな面からみた</span><span class="h-line">製品の使い方</span></span><span class="flow-arrow">›</span></a></li>
 <li><a href="#step5"><span class="flow-num">5</span>報酬プランを知りましょう<span class="flow-arrow">›</span></a></li>
 <li><a href="#step6"><span class="flow-num">6</span>スマートシップについて<span class="flow-arrow">›</span></a></li>
-<li><a href="#keita"><span class="flow-num">♥</span>最後に、けいたさんの動画<span class="flow-arrow">›</span></a></li>
+<li><a href="#keita"><span class="flow-num">♥</span>最後に、神吉けい太さんの動画<span class="flow-arrow">›</span></a></li>
 </ol>
 </nav>
 
@@ -885,53 +889,53 @@ body:not(.gate-locked) .gate{display:none}
 <h3 class="cal-title">2027年 1月</h3>
 <table class="cal">
 <tr><th class="sun">日</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th class="sat">土</th></tr>
-<tr><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td><span class="d">1</span></td><td><span class="d">2</span></td></tr>
-<tr><td><span class="d">3</span></td><td><span class="d">4</span></td><td><span class="d">5</span></td><td><span class="d">6</span></td><td><span class="d">7</span></td><td><span class="d">8</span></td><td><span class="d">9</span></td></tr>
-<tr><td><span class="d">10</span></td><td><span class="d">11</span></td><td><span class="d">12</span></td><td><span class="d">13</span></td><td><span class="d">14</span></td><td><span class="d">15</span></td><td class="ev"><span class="d">16</span><span class="area">名古屋</span></td></tr>
-<tr><td class="ev"><span class="d">17</span><span class="area">大阪</span></td><td><span class="d">18</span></td><td><span class="d">19</span></td><td><span class="d">20</span></td><td><span class="d">21</span></td><td><span class="d">22</span></td><td><span class="d">23</span></td></tr>
-<tr><td class="ev"><span class="d">24</span><span class="area">渋谷</span></td><td><span class="d">25</span></td><td><span class="d">26</span></td><td><span class="d">27</span></td><td><span class="d">28</span></td><td><span class="d">29</span></td><td><span class="d">30</span></td></tr>
-<tr><td><span class="d">31</span></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+<tr><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td data-date="2027-01-01"><span class="d">1</span></td><td data-date="2027-01-02"><span class="d">2</span></td></tr>
+<tr><td data-date="2027-01-03"><span class="d">3</span></td><td data-date="2027-01-04"><span class="d">4</span></td><td data-date="2027-01-05"><span class="d">5</span></td><td data-date="2027-01-06"><span class="d">6</span></td><td data-date="2027-01-07"><span class="d">7</span></td><td data-date="2027-01-08"><span class="d">8</span></td><td data-date="2027-01-09"><span class="d">9</span></td></tr>
+<tr><td data-date="2027-01-10"><span class="d">10</span></td><td data-date="2027-01-11"><span class="d">11</span></td><td data-date="2027-01-12"><span class="d">12</span></td><td data-date="2027-01-13"><span class="d">13</span></td><td data-date="2027-01-14"><span class="d">14</span></td><td data-date="2027-01-15"><span class="d">15</span></td><td class="ev" data-date="2027-01-16"><span class="d">16</span><span class="area">名古屋</span></td></tr>
+<tr><td class="ev" data-date="2027-01-17"><span class="d">17</span><span class="area">大阪</span></td><td data-date="2027-01-18"><span class="d">18</span></td><td data-date="2027-01-19"><span class="d">19</span></td><td data-date="2027-01-20"><span class="d">20</span></td><td data-date="2027-01-21"><span class="d">21</span></td><td data-date="2027-01-22"><span class="d">22</span></td><td data-date="2027-01-23"><span class="d">23</span></td></tr>
+<tr><td class="ev" data-date="2027-01-24"><span class="d">24</span><span class="area">渋谷</span></td><td data-date="2027-01-25"><span class="d">25</span></td><td data-date="2027-01-26"><span class="d">26</span></td><td data-date="2027-01-27"><span class="d">27</span></td><td data-date="2027-01-28"><span class="d">28</span></td><td data-date="2027-01-29"><span class="d">29</span></td><td data-date="2027-01-30"><span class="d">30</span></td></tr>
+<tr><td data-date="2027-01-31"><span class="d">31</span></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
 </table>
 </div>
 <div class="cal-month">
 <h3 class="cal-title">2月</h3>
 <table class="cal">
 <tr><th class="sun">日</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th class="sat">土</th></tr>
-<tr><td class="empty"></td><td><span class="d">1</span></td><td><span class="d">2</span></td><td><span class="d">3</span></td><td><span class="d">4</span></td><td><span class="d">5</span></td><td class="ev"><span class="d">6</span><span class="area">大阪</span></td></tr>
-<tr><td class="ev"><span class="d">7</span><span class="area">名古屋</span></td><td><span class="d">8</span></td><td><span class="d">9</span></td><td><span class="d">10</span></td><td><span class="d">11</span></td><td><span class="d">12</span></td><td class="ev"><span class="d">13</span><span class="area">渋谷</span></td></tr>
-<tr><td><span class="d">14</span></td><td><span class="d">15</span></td><td><span class="d">16</span></td><td><span class="d">17</span></td><td><span class="d">18</span></td><td><span class="d">19</span></td><td><span class="d">20</span></td></tr>
-<tr><td class="ev"><span class="d">21</span><span class="area">岡山</span></td><td><span class="d">22</span></td><td><span class="d">23</span></td><td><span class="d">24</span></td><td><span class="d">25</span></td><td><span class="d">26</span></td><td><span class="d">27</span></td></tr>
-<tr><td><span class="d">28</span></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+<tr><td class="empty"></td><td data-date="2027-02-01"><span class="d">1</span></td><td data-date="2027-02-02"><span class="d">2</span></td><td data-date="2027-02-03"><span class="d">3</span></td><td data-date="2027-02-04"><span class="d">4</span></td><td data-date="2027-02-05"><span class="d">5</span></td><td class="ev" data-date="2027-02-06"><span class="d">6</span><span class="area">大阪</span></td></tr>
+<tr><td class="ev" data-date="2027-02-07"><span class="d">7</span><span class="area">名古屋</span></td><td data-date="2027-02-08"><span class="d">8</span></td><td data-date="2027-02-09"><span class="d">9</span></td><td data-date="2027-02-10"><span class="d">10</span></td><td data-date="2027-02-11"><span class="d">11</span></td><td data-date="2027-02-12"><span class="d">12</span></td><td class="ev" data-date="2027-02-13"><span class="d">13</span><span class="area">渋谷</span></td></tr>
+<tr><td data-date="2027-02-14"><span class="d">14</span></td><td data-date="2027-02-15"><span class="d">15</span></td><td data-date="2027-02-16"><span class="d">16</span></td><td data-date="2027-02-17"><span class="d">17</span></td><td data-date="2027-02-18"><span class="d">18</span></td><td data-date="2027-02-19"><span class="d">19</span></td><td data-date="2027-02-20"><span class="d">20</span></td></tr>
+<tr><td class="ev" data-date="2027-02-21"><span class="d">21</span><span class="area">岡山</span></td><td data-date="2027-02-22"><span class="d">22</span></td><td data-date="2027-02-23"><span class="d">23</span></td><td data-date="2027-02-24"><span class="d">24</span></td><td data-date="2027-02-25"><span class="d">25</span></td><td data-date="2027-02-26"><span class="d">26</span></td><td data-date="2027-02-27"><span class="d">27</span></td></tr>
+<tr><td data-date="2027-02-28"><span class="d">28</span></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
 </table>
 </div>
 <div class="cal-month">
 <h3 class="cal-title">3月</h3>
 <table class="cal">
 <tr><th class="sun">日</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th class="sat">土</th></tr>
-<tr><td class="empty"></td><td><span class="d">1</span></td><td><span class="d">2</span></td><td><span class="d">3</span></td><td><span class="d">4</span></td><td><span class="d">5</span></td><td class="ev"><span class="d">6</span><span class="area">名古屋</span></td></tr>
-<tr><td class="ev"><span class="d">7</span><span class="area">大阪</span></td><td><span class="d">8</span></td><td><span class="d">9</span></td><td><span class="d">10</span></td><td><span class="d">11</span></td><td><span class="d">12</span></td><td><span class="d">13</span></td></tr>
-<tr><td class="ev"><span class="d">14</span><span class="area">渋谷</span></td><td><span class="d">15</span></td><td><span class="d">16</span></td><td><span class="d">17</span></td><td><span class="d">18</span></td><td><span class="d">19</span></td><td><span class="d">20</span></td></tr>
-<tr><td><span class="d">21</span></td><td><span class="d">22</span></td><td><span class="d">23</span></td><td><span class="d">24</span></td><td><span class="d">25</span></td><td><span class="d">26</span></td><td><span class="d">27</span></td></tr>
-<tr><td><span class="d">28</span></td><td><span class="d">29</span></td><td><span class="d">30</span></td><td><span class="d">31</span></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+<tr><td class="empty"></td><td data-date="2027-03-01"><span class="d">1</span></td><td data-date="2027-03-02"><span class="d">2</span></td><td data-date="2027-03-03"><span class="d">3</span></td><td data-date="2027-03-04"><span class="d">4</span></td><td data-date="2027-03-05"><span class="d">5</span></td><td class="ev" data-date="2027-03-06"><span class="d">6</span><span class="area">名古屋</span></td></tr>
+<tr><td class="ev" data-date="2027-03-07"><span class="d">7</span><span class="area">大阪</span></td><td data-date="2027-03-08"><span class="d">8</span></td><td data-date="2027-03-09"><span class="d">9</span></td><td data-date="2027-03-10"><span class="d">10</span></td><td data-date="2027-03-11"><span class="d">11</span></td><td data-date="2027-03-12"><span class="d">12</span></td><td data-date="2027-03-13"><span class="d">13</span></td></tr>
+<tr><td class="ev" data-date="2027-03-14"><span class="d">14</span><span class="area">渋谷</span></td><td data-date="2027-03-15"><span class="d">15</span></td><td data-date="2027-03-16"><span class="d">16</span></td><td data-date="2027-03-17"><span class="d">17</span></td><td data-date="2027-03-18"><span class="d">18</span></td><td data-date="2027-03-19"><span class="d">19</span></td><td data-date="2027-03-20"><span class="d">20</span></td></tr>
+<tr><td data-date="2027-03-21"><span class="d">21</span></td><td data-date="2027-03-22"><span class="d">22</span></td><td data-date="2027-03-23"><span class="d">23</span></td><td data-date="2027-03-24"><span class="d">24</span></td><td data-date="2027-03-25"><span class="d">25</span></td><td data-date="2027-03-26"><span class="d">26</span></td><td data-date="2027-03-27"><span class="d">27</span></td></tr>
+<tr><td data-date="2027-03-28"><span class="d">28</span></td><td data-date="2027-03-29"><span class="d">29</span></td><td data-date="2027-03-30"><span class="d">30</span></td><td data-date="2027-03-31"><span class="d">31</span></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
 </table>
 </div>
-<p class="cal-note">詳しくはご紹介者様にお聞きください。</p>
+<p class="cal-note" style="text-align:left;font-weight:400;font-size:.88rem;line-height:1.9">このカレンダーには、主なセミナーの日程を載せています。<br />数名規模の小さな集まりや、限られた方だけが対象のセミナーについては、こちらでは把握しきれないものもあります。<br />また、急きょ決まるセミナーもあり、最新の情報をすべて載せきれないこともあります。<br />できる限り更新していきますが、気になるセミナーがあるときは、ご紹介者様にもご確認ください。</p>
 </section>
 
-<!-- ===== 最後に：けいたさんの動画 ===== -->
+<!-- ===== 最後に：神吉けい太さんの動画 ===== -->
 <section class="step" id="keita">
 <div class="step-head">
 <div class="badge badge-final" aria-hidden="true">♥</div>
-<h2 class="title-long"><span class="h-line">最後に、けいたさんの動画を</span><span class="h-line">ご覧ください</span></h2>
+<h2 class="title-long"><span class="h-line">最後に、神吉けい太さんの</span><span class="h-line">動画をご覧ください</span></h2>
 </div>
 <div class="guide">
 <img class="guide-img" src="assets/chosu-heart.png" alt="ハートを持つちょす" />
 <div class="bubble">
 <span class="bubble-who">ちょす</span>
-<span class="h-line">最後まで見てくれて</span><span class="h-line">ありがとう！けいたさんの</span><span class="h-line">動画もぜひ見てね💓</span>
+<span class="h-line">最後まで見てくれて</span><span class="h-line">ありがとう！</span><span class="h-line">神吉けい太さんの</span><span class="h-line">動画もぜひ見てね💓</span>
 </div>
 </div>
-<p><span class="h-line">けいたさんがタイタス博士と</span><span class="h-line">1時間半の対談をした際の、</span><span class="h-line">ほんの一部をご紹介しています</span><span class="h-line">（日本語字幕つき）。</span><span class="h-line">3分弱の動画ですが、</span><span class="h-line">最後は必見ですよ✨</span></p>
+<p><span class="h-line">神吉けい太さんがタイタス博士と</span><span class="h-line">1時間半の対談をした際の、</span><span class="h-line">ほんの一部をご紹介しています</span><span class="h-line">（日本語字幕つき）。</span><span class="h-line">3分弱の動画ですが、</span><span class="h-line">最後は必見ですよ✨</span></p>
 <p class="video-place">2026.11.28<br />エクシブ浜名湖にて</p>
 <video controls playsinline preload="metadata" src="assets/keita-titus-v2.mp4" poster="assets/keita-poster.jpg"></video>
 </section>
@@ -941,6 +945,26 @@ body:not(.gate-locked) .gate{display:none}
 </footer>
 <a class="topbtn" href="#" aria-label="トップに戻る">↑<small>トップ</small></a>
 </div>
+
+<script>
+(function () {
+try {
+var now = new Date();
+function pad(n) { return ("0" + n).slice(-2); }
+var today = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+var cell = document.querySelector('.cal td[data-date="' + today + '"]');
+if (cell) {
+cell.classList.add("today");
+var label = document.createElement("span");
+label.className = "today-label";
+label.textContent = "今日";
+var d = cell.querySelector(".d");
+if (d && d.nextSibling) { cell.insertBefore(label, d.nextSibling); } else { cell.appendChild(label); }
+}
+} catch (e) { /* no-op */ }
+})();
+</script>
+
 
 <script>
 (function () {
