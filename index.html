@@ -644,6 +644,7 @@ body:not(.gate-locked) .gate{display:none}
 .gate-note{margin-top:14px;font-size:.8rem;color:var(--ink-soft);line-height:1.7}
 .gate-credit{margin-top:10px;font-size:.72rem;color:var(--ink-soft)}
 .gate-credit a{color:inherit}
+.gate-new{display:block;width:fit-content;max-width:100%;margin:14px auto 0;background:#d3382c;color:#fff;font-size:.88rem;font-weight:900;line-height:1.6;padding:8px 18px;border-radius:999px;box-shadow:0 2px 8px rgba(211,56,44,.35);box-sizing:border-box}
 </style>
 </head>
 <body class="gate-locked">
@@ -654,6 +655,7 @@ body:not(.gate-locked) .gate{display:none}
 <p class="gate-sub">〜 はじめてのオリエンテーション 〜</p>
 <h2 class="gate-title" id="gate-title">パスワードを入力してください</h2>
 <p class="gate-lead">このページは、パスワードを知っている方だけが開けるようになっています。</p>
+<p class="gate-new" data-new="2026-12-20">🆕 12月23日から、毎週水曜日に新しい動画が追加されます🎬</p>
 <p style="margin:14px 0 0;background:var(--gold-soft);border:1px solid var(--gold);border-radius:14px;padding:10px 12px;font-size:.78rem;line-height:1.8;color:var(--ink);text-align:center"><span class="h-line">🌿 このLPは、人から人へ、</span><span class="h-line">手渡しでつないでいくものです。</span><br /><span class="h-line">グループLINEなどへの</span><span class="h-line">貼り付けはご遠慮いただき、</span><span class="h-line">ご紹介者様から直接受け取り、</span><span class="h-line">新しい仲間の方へも</span><span class="h-line">直接お渡しください。</span><span style="display:block;margin-top:14px"><span class="h-line">このLPには、</span><span class="h-line">大切なものばかりを詰め込んだ宝箱です。</span><span class="h-line">会員の方専用のページですので、</span><span class="h-line">会員でない方へLPごとお渡しするのは、</span><span class="h-line">お控えくださいますようお願いいたします。</span><span class="h-line">どうか大事にしていただけたら嬉しいです💓</span></span></p>
 <form class="gate-form" id="gate-form" novalidate>
 <label for="gate-pw">パスワード（半角英数字）</label>
@@ -1203,7 +1205,7 @@ error.textContent="確認できませんでした。もう一度お試しくだ�
 /* NEWバッジ: data-new の日付から7日を過ぎたら自動で隠す */
 (function(){
 try{
-var badges=document.querySelectorAll(".new-badge[data-new]");
+var badges=document.querySelectorAll(".new-badge[data-new],.gate-new[data-new]");
 var now=new Date();
 var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 for(var i=0;i<badges.length;i++){
