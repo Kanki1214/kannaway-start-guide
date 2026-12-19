@@ -665,6 +665,11 @@ body:not(.gate-locked) .gate{display:none}
 .gate-credit a{color:inherit}
 .gate-new{display:block;width:fit-content;max-width:100%;margin:14px auto 0;background:#d3382c;color:#fff;font-size:.88rem;font-weight:900;line-height:1.6;padding:8px 18px;border-radius:999px;box-shadow:0 2px 8px rgba(211,56,44,.35);box-sizing:border-box}
 .gate-new.done{background:linear-gradient(135deg,#c39a3b,#b5852a);box-shadow:0 2px 8px rgba(181,133,42,.4)}
+.gate-home{margin-top:16px;border:1.5px solid var(--gold);border-radius:16px;background:var(--gold-soft);padding:14px 16px;text-align:left;box-sizing:border-box}
+.gate-home h3{font-size:.92rem;font-weight:900;color:var(--green-deep);text-align:center;line-height:1.6;margin:0 0 6px}
+.gate-home h4{font-size:.82rem;font-weight:900;color:var(--ink);margin:10px 0 2px}
+.gate-home ol{margin:0;padding-left:1.4em;font-size:.82rem;line-height:1.8;color:var(--ink)}
+.gate-home-note{margin-top:10px;font-size:.76rem;line-height:1.7;color:var(--ink-soft)}
 </style>
 </head>
 <body class="gate-locked">
@@ -684,6 +689,22 @@ body:not(.gate-locked) .gate{display:none}
 <button type="submit" class="gate-btn" id="gate-btn">開く</button>
 </form>
 <p class="gate-note">パスワードがわからないときは、ご紹介者様にご確認ください。<br />パスワードは変更になることもありますので、入れなくなったらご紹介者様にご連絡ください。</p>
+<div class="gate-home">
+<h3>📱 ホーム画面に追加すると、<br />アプリみたいにすぐ開けます</h3>
+<h4>iPhone（Safari）の方</h4>
+<ol>
+<li>画面下の共有ボタン（□に↑のマーク）をタップ</li>
+<li>「ホーム画面に追加」をタップ</li>
+<li>右上の「追加」をタップ</li>
+</ol>
+<h4>Android（Chrome）の方</h4>
+<ol>
+<li>画面右上の「︙」メニューをタップ</li>
+<li>「ホーム画面に追加」をタップ</li>
+<li>「追加」をタップ</li>
+</ol>
+<p class="gate-home-note">LINEの中で開いている方は、右上のメニューから「ブラウザで開く」（Safariで開く）を選んでからやってみてください。</p>
+</div>
 <p class="gate-credit">制作者：<a href="https://kanki1214.github.io/kanki-card/" target="_blank" rel="noopener">神吉弘子（HIROKO KANKI）</a></p>
 </div>
 </div>
