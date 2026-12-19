@@ -670,6 +670,11 @@ body:not(.gate-locked) .gate{display:none}
 .gate-home h4{font-size:.82rem;font-weight:900;color:var(--ink);margin:10px 0 2px}
 .gate-home ol{margin:0;padding-left:1.4em;font-size:.82rem;line-height:1.8;color:var(--ink)}
 .gate-home-note{margin-top:10px;font-size:.76rem;line-height:1.7;color:var(--ink-soft)}
+.gate-home-bar{display:none;width:100%;border:none;background:transparent;color:var(--green-deep);font:inherit;font-size:.85rem;font-weight:900;text-align:center;line-height:1.5;padding:2px 4px;cursor:pointer;box-sizing:border-box}
+.gate-home.is-collapsible .gate-home-bar{display:block}
+.gate-home.is-collapsible:not(.is-open){padding-top:8px;padding-bottom:8px}
+.gate-home.is-collapsible:not(.is-open) .gate-home-body{display:none}
+.gate-home-close{display:block;margin:12px auto 2px;border:none;border-radius:999px;background:var(--green-soft);color:var(--green-deep);font:inherit;font-size:.82rem;font-weight:800;padding:8px 22px;cursor:pointer}
 </style>
 </head>
 <body class="gate-locked">
@@ -689,7 +694,9 @@ body:not(.gate-locked) .gate{display:none}
 <button type="submit" class="gate-btn" id="gate-btn">開く</button>
 </form>
 <p class="gate-note">パスワードがわからないときは、ご紹介者様にご確認ください。<br />パスワードは変更になることもありますので、入れなくなったらご紹介者様にご連絡ください。</p>
-<div class="gate-home">
+<div class="gate-home" id="gatehome">
+<button type="button" class="gate-home-bar" id="gatehome-bar" aria-expanded="false">📱 ホーム画面への追加方法（タップで開く）</button>
+<div class="gate-home-body" id="gatehome-body">
 <h3>📱 ホーム画面に追加すると、<br />アプリみたいにすぐ開けます</h3>
 <h4>iPhone（Safari）の方</h4>
 <ol>
@@ -704,6 +711,8 @@ body:not(.gate-locked) .gate{display:none}
 <li>「追加」をタップ</li>
 </ol>
 <p class="gate-home-note">LINEの中で開いている方は、右上のメニューから「ブラウザで開く」（Safariで開く）を選んでからやってみてください。</p>
+<button type="button" class="gate-home-close" id="gatehome-close">畳む</button>
+</div>
 </div>
 <p class="gate-credit">制作者：<a href="https://kanki1214.github.io/kanki-card/" target="_blank" rel="noopener">神吉弘子（HIROKO KANKI）</a></p>
 </div>
@@ -1366,6 +1375,28 @@ if (btn) { btn.addEventListener("click", function () { apply(true); save(id, tru
 if (bar) { bar.addEventListener("click", function () { apply(false); save(id, false, ver); }); }
 });
 } catch (e) { /* 失敗時は畳まず通常表示 */ }
+})();
+</script>
+<script>
+/* ゲートの「ホーム画面への追加方法」ボックス: 初期状態は細いバーだけに畳む（Kankiの希望）。
+   JavaScriptが効かない環境ではバー自体を出さず、手順をそのまま表示する。 */
+(function(){
+try {
+var box = document.getElementById("gatehome");
+if (!box) { return; }
+var bar = document.getElementById("gatehome-bar");
+var closeBtn = document.getElementById("gatehome-close");
+box.classList.add("is-collapsible");
+function setOpen(open) {
+box.classList.toggle("is-open", open);
+if (bar) {
+bar.setAttribute("aria-expanded", open ? "true" : "false");
+bar.textContent = open ? "📱 ホーム画面への追加方法（タップで畳む）" : "📱 ホーム画面への追加方法（タップで開く）";
+}
+}
+if (bar) { bar.addEventListener("click", function () { setOpen(!box.classList.contains("is-open")); }); }
+if (closeBtn) { closeBtn.addEventListener("click", function () { setOpen(false); }); }
+} catch (e) { /* 失敗時は手順をそのまま表示 */ }
 })();
 </script>
 </body>
