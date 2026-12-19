@@ -871,10 +871,14 @@ body:not(.gate-locked) .gate{display:none}
 <a class="btn" href="https://youtu.be/OhzPfl2_O74" target="_blank" rel="noopener">▶ 収録動画を見る（YouTube） <span class="btn-ext">↗</span></a>
 <button type="button" class="done-btn">✅ 見た！</button>
 </div>
-<div style="margin-top:22px;background:var(--green-soft);border:1px solid var(--green);border-radius:18px;padding:18px 16px;text-align:center">
+<div class="done-block" id="hakokai" data-ver="1" style="margin-top:22px">
+<button type="button" class="done-bar" aria-expanded="true">✅ 箱開け会（済み）タップで開く</button>
+<div style="background:var(--green-soft);border:1px solid var(--green);border-radius:18px;padding:18px 16px;text-align:center">
 <p style="font-weight:900;color:var(--green-deep);font-size:1.02rem"><span class="h-line">📦 箱開け会（ビッグパック）</span><span class="h-line">ナースあやみ氏</span> <span class="new-badge" data-new="2026-12-19">NEW</span></p>
 <p style="margin-top:8px;font-size:.9rem;line-height:1.8"><span class="h-line">ビッグパックの中身を、</span><span class="h-line">全部見せてくれる動画だよ。</span></p>
 <a class="btn" href="https://youtu.be/4YtzJnfRS_8" target="_blank" rel="noopener">▶ 動画を見る（YouTube・約56分） <span class="btn-ext">↗</span></a>
+<button type="button" class="done-btn">✅ 見た！</button>
+</div>
 </div>
 
 <div class="quote">
@@ -1237,7 +1241,7 @@ if(b){b.classList.add("show");}
    旧形式の保存値（"1" / "0"）はバージョンなしとして扱い、開いた状態に戻す。 */
 (function(){
 try {
-var ids = ["intro", "step1", "step2", "movie3", "refs", "catalog", "step4", "step5", "step6", "videos"];
+var ids = ["intro", "step1", "step2", "movie3", "hakokai", "refs", "catalog", "step4", "step5", "step6", "videos"];
 function load(id, ver) {
 try {
 if (!window.localStorage) { return false; }
