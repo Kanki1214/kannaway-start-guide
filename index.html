@@ -753,7 +753,7 @@ body:not(.gate-locked) .gate{display:none}
 <p style="margin:18px auto 0;background:var(--gold-soft);border:1px solid var(--gold);border-radius:14px;padding:12px 16px;font-size:.85rem;line-height:1.8;color:var(--ink);text-align:center"><span class="h-line">🌿 このLPは、人から人へ、</span><span class="h-line">手渡しでつないでいくものです。</span><br /><span class="h-line">グループLINEなどへの</span><span class="h-line">貼り付けはご遠慮いただき、</span><span class="h-line">ご紹介者様から直接受け取り、</span><span class="h-line">新しい仲間の方へも</span><span class="h-line">直接お渡しください。</span></p>
 
 <!-- 更新日はこのピルの中の日付1か所だけを書き換える -->
-<p class="updated-pill"><span>🆕 2026.12.24 更新しました</span></p>
+<p class="updated-pill"><span>🆕 2026.12.22 更新しました</span></p>
 
 <!-- ===== ちょすからのお知らせ ===== -->
 <section class="notice-board" id="news">
@@ -761,7 +761,11 @@ body:not(.gate-locked) .gate{display:none}
 <div class="notice-list">
 <!-- お知らせは新しいものをこの下に、上から追加していく -->
 <article class="notice-item">
-<span class="notice-date">2026.12.24</span>
+<span class="notice-date">2026.12.22</span>
+<p><span class="h-line">2月21日（日）の</span><span class="h-line">岡山セミナーの詳細が</span><span class="h-line">決まりました🍑</span><span class="h-line">カレンダーの日付をタップして</span><span class="h-line">ご覧ください😊</span></p>
+</article>
+<article class="notice-item">
+<span class="notice-date">2026.12.22</span>
 <p><span class="h-line">おすすめ動画は、</span><span class="h-line">これから少しずつ</span><span class="h-line">追加していきます🎬</span><span class="h-line">新しい動画には🆕がつきます。</span><span class="h-line">楽しみにしていてくださいね😊</span></p>
 </article>
 <article class="notice-item">
@@ -1188,7 +1192,7 @@ var SEMINAR_DETAILS = {
 "2027-02-06": { area: "大阪", detail: "" },
 "2027-02-07": { area: "名古屋", detail: "" },
 "2027-02-13": { area: "渋谷", detail: "" },
-"2027-02-21": { area: "岡山", detail: "" },
+"2027-02-21": { area: "岡山", detail: "キャナウェイジャパン🇯🇵\nロバート社長参加‼️\nCBDについて正しく学べるセミナーです\n\n受付 11:30〜11:50\n12:00スタート／15:00終了予定\n\n会場：岡山市勤労者福祉センター 大会議室\n岡山市北区春日町5-6\n※初めての会場です。お気をつけください❣️\n駐車場30台（乗り合わせのご協力をお願いします）\n\n参加費：一般の方 1,000円\nキャナウェイ会員様 2,000円\n新年初の岡山セミナーは、100名の大規模なセミナーになります😊\n\n参加希望の方は、必ずフォームからお申し込みください（新規の方も）\nhttps://tiny.cc/hume101" },
 "2027-03-06": { area: "名古屋", detail: "" },
 "2027-03-07": { area: "大阪", detail: "" },
 "2027-03-14": { area: "渋谷", detail: "" }
@@ -1213,7 +1217,21 @@ var parts = key.split("-");
 var y = parseInt(parts[0], 10), m = parseInt(parts[1], 10), d = parseInt(parts[2], 10);
 var dow = DOW[new Date(y, m - 1, d).getDay()];
 panel.querySelector(".cal-detail-title").textContent = m + "月" + d + "日（" + dow + "）" + info.area + "セミナー";
-panel.querySelector(".cal-detail-body").textContent = info.detail ? info.detail : "詳しくはご紹介者様にご確認ください。";
+var bodyEl = panel.querySelector(".cal-detail-body");
+var detailText = info.detail ? info.detail : "詳しくはご紹介者様にご確認ください。";
+bodyEl.textContent = "";
+detailText.split(/(https?:\/\/[^\s]+)/).forEach(function (part) {
+if (/^https?:\/\//.test(part)) {
+var a = document.createElement("a");
+a.href = part;
+a.textContent = part;
+a.target = "_blank";
+a.rel = "noopener";
+bodyEl.appendChild(a);
+} else {
+bodyEl.appendChild(document.createTextNode(part));
+}
+});
 panel.setAttribute("data-open", key);
 panel.hidden = false;
 });
