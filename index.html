@@ -666,6 +666,12 @@ body:not(.gate-locked) .gate{display:none}
 .gate-credit a{color:inherit}
 .gate-new{display:block;width:fit-content;max-width:100%;margin:14px auto 0;background:#d3382c;color:#fff;font-size:.88rem;font-weight:900;line-height:1.6;padding:8px 18px;border-radius:999px;box-shadow:0 2px 8px rgba(211,56,44,.35);box-sizing:border-box}
 .gate-new.done{background:linear-gradient(135deg,#c39a3b,#b5852a);box-shadow:0 2px 8px rgba(181,133,42,.4)}
+.gate-agree{display:flex;align-items:center;gap:10px;margin-top:14px;background:#fff;border:1.5px solid var(--gold);border-radius:14px;padding:13px 14px;font-size:.95rem;font-weight:700;color:var(--ink);cursor:pointer;text-align:left;box-sizing:border-box}
+.gate-agree input{width:22px;height:22px;flex:0 0 auto;accent-color:#5b7553;cursor:pointer}
+.gate-notice-fold{display:none;width:100%;margin-top:14px;background:var(--gold-soft);border:1px solid var(--gold);border-radius:999px;padding:9px 14px;font:inherit;font-size:.82rem;font-weight:700;color:var(--green-deep);cursor:pointer;box-sizing:border-box}
+.gate-pw-area{display:none}
+.gate-pw-area.is-open{display:block}
+
 .gate-home{margin-top:16px;border:1.5px solid var(--gold);border-radius:16px;background:var(--gold-soft);padding:14px 16px;text-align:left;box-sizing:border-box}
 .gate-home h3{font-size:.92rem;font-weight:900;color:var(--green-deep);text-align:center;line-height:1.6;margin:0 0 6px}
 .gate-home h4{font-size:.82rem;font-weight:900;color:var(--ink);margin:10px 0 2px}
@@ -687,7 +693,10 @@ body:not(.gate-locked) .gate{display:none}
 <h2 class="gate-title" id="gate-title">パスワードを入力してください</h2>
 <p class="gate-lead">このページは、パスワードを知っている方だけが開けるようになっています。</p>
 <p class="gate-new" data-new="2026-12-20">🆕 新しい動画が近日追加されます🎬</p>
-<p style="margin:14px 0 0;background:var(--gold-soft);border:1px solid var(--gold);border-radius:14px;padding:10px 12px;font-size:.78rem;line-height:1.8;color:var(--ink);text-align:center"><span class="h-line">🌿 このLPは、人から人へ、</span><span class="h-line">手渡しでつないでいくものです。</span><br /><span class="h-line">グループLINEなどへの</span><span class="h-line">貼り付けはご遠慮いただき、</span><span class="h-line">ご紹介者様から直接受け取り、</span><span class="h-line">新しい仲間の方へも</span><span class="h-line">直接お渡しください。</span><span style="display:block;margin-top:14px"><span class="h-line">このLPには、</span><span class="h-line">大切なものばかりを詰め込んだ宝箱です。</span><span class="h-line">会員の方専用のページですので、</span><span class="h-line">会員でない方へLPごとお渡しするのは、</span><span class="h-line">お控えくださいますようお願いいたします。</span><span class="h-line">どうか大事にしていただけたら嬉しいです💓</span></span></p>
+<p id="gate-notice" style="margin:14px 0 0;background:var(--gold-soft);border:1px solid var(--gold);border-radius:14px;padding:10px 12px;font-size:.78rem;line-height:1.8;color:var(--ink);text-align:center"><span class="h-line">🌿 このLPは、人から人へ、</span><span class="h-line">手渡しでつないでいくものです。</span><br /><span class="h-line">グループLINEなどへの</span><span class="h-line">貼り付けはご遠慮いただき、</span><span class="h-line">ご紹介者様から直接受け取り、</span><span class="h-line">新しい仲間の方へも</span><span class="h-line">直接お渡しください。</span><span style="display:block;margin-top:14px"><span class="h-line">このLPには、</span><span class="h-line">大切なものばかりを詰め込んだ宝箱です。</span><span class="h-line">会員の方専用のページですので、</span><span class="h-line">会員でない方へLPごとお渡しするのは、</span><span class="h-line">お控えくださいますようお願いいたします。</span><span class="h-line">どうか大事にしていただけたら嬉しいです💓</span></span><span style="display:block;margin-top:14px;border-top:1px dashed var(--gold);padding-top:12px"><span class="h-line">このLPが、グループ外に出た事が</span><span class="h-line">分かった時点で、</span><span class="h-line">どなたも入れないような設定を</span><span class="h-line">設けております。</span></span></p>
+<button type="button" class="gate-notice-fold" id="gate-notice-fold">✓ お約束に同意しました（タップで読み直す）</button>
+<label class="gate-agree" id="gate-agree"><input type="checkbox" id="gate-agree-check" /><span>上記の内容を読み、同意します</span></label>
+<div class="gate-pw-area" id="gate-pw-area">
 <form class="gate-form" id="gate-form" novalidate>
 <label for="gate-pw">パスワード（半角英数字）</label>
 <input id="gate-pw" name="gate-pw" type="password" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="パスワード" />
@@ -695,6 +704,7 @@ body:not(.gate-locked) .gate{display:none}
 <button type="submit" class="gate-btn" id="gate-btn">開く</button>
 </form>
 <p class="gate-note">パスワードがわからないときは、ご紹介者様にご確認ください。<br />パスワードは変更になることもありますので、入れなくなったらご紹介者様にご連絡ください。</p>
+</div>
 <div class="gate-home" id="gatehome">
 <button type="button" class="gate-home-bar" id="gatehome-bar" aria-expanded="false">📱 ホーム画面への追加方法（タップで開く）</button>
 <div class="gate-home-body" id="gatehome-body">
@@ -1332,6 +1342,34 @@ btn.disabled=false;btn.textContent="開く";
 error.textContent="確認できませんでした。もう一度お試しください。";
 });
 });
+})();
+</script>
+<script>
+(function(){
+var check=document.getElementById("gate-agree-check");
+var area=document.getElementById("gate-pw-area");
+var notice=document.getElementById("gate-notice");
+var fold=document.getElementById("gate-notice-fold");
+var agreeBox=document.getElementById("gate-agree");
+if(!check||!area){return;}
+function apply(){
+if(check.checked){
+area.classList.add("is-open");
+if(notice){notice.style.display="none";}
+if(agreeBox){agreeBox.style.display="none";}
+if(fold){fold.style.display="block";}
+var pw=document.getElementById("gate-pw");
+if(pw){setTimeout(function(){pw.focus({preventScroll:true});},60);}
+}else{
+area.classList.remove("is-open");
+if(notice){notice.style.display="";}
+if(agreeBox){agreeBox.style.display="";}
+if(fold){fold.style.display="none";}
+}
+}
+check.addEventListener("change",apply);
+if(fold){fold.addEventListener("click",function(){check.checked=false;apply();if(notice){notice.scrollIntoView({block:"center",behavior:"smooth"});}});}
+apply();
 })();
 </script>
 <script>
