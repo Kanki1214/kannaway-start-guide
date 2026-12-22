@@ -1545,11 +1545,9 @@ vl.textContent=msg;}
 /* クイズ */
 var QUIZ=[["CBDの正式名称は？", ["カンナビジオール", "カフェイン", "コラーゲン"], 0, "CBDは「カンナビジオール」の略だよ"], ["CBDに、THCのような「ハイになる」作用はある？", ["ある", "ない"], 1, "CBDに精神を高揚させる作用はないとされているよ"], ["私たちの体にある、CBDと関わる仕組みの名前は？", ["エンドカンナビノイドシステム", "リンパシステム", "消化システム"], 0, "エンドカンナビノイドシステム（ECS）だよ"], ["キャナウェイの製品の原料になる植物は？", ["ヘンプ（産業用大麻）", "ホップ", "ラベンダー"], 0, "ヘンプが原料だよ"], ["ヘンプは昔から日本で何に使われてきた？", ["神社のしめ縄や麻の布", "ガラス", "プラスチック"], 0, "しめ縄や麻布など、暮らしと神事に使われてきたよ"], ["CBDオイルの一般的な使い方は？", ["舌の下に垂らす", "目にさす", "髪につける"], 0, "舌下に垂らして、しばらく含む使い方が一般的だよ"], ["スマートシップって何？", ["毎月の定期購入", "船の名前", "割引クーポン"], 0, "毎月自動で届く定期購入のことだよ"], ["BVって何の単位？", ["製品についているポイント", "重さの単位", "お金の単位"], 0, "製品ごとのポイントだよ"], ["毎週水曜日21時のZoomお話会のテーマは？", ["CBDと麻の素晴らしさ", "料理教室", "英会話"], 0, "『CBDと麻の素晴らしさ』だよ"], ["世界保健機関（WHO）はCBDについて何と報告している？", ["依存性や乱用の可能性は示されていない", "とても危険である", "何も言っていない"], 0, "WHOは、CBDに依存性や乱用の可能性は示されていないと報告しているよ"]];
 var qq=document.getElementById('quiz-q'), qc=document.getElementById('quiz-choices'), qr=document.getElementById('quiz-result');
-var quizAC=null;
-function quizTone(freq,t0,dur,type,vol){if(!quizAC)return; var o=quizAC.createOscillator(), g=quizAC.createGain(); o.type=type; o.frequency.value=freq; g.gain.setValueAtTime(0.0001,t0); g.gain.exponentialRampToValueAtTime(vol,t0+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t0+dur); o.connect(g); g.connect(quizAC.destination); o.start(t0); o.stop(t0+dur+0.05);}
-function quizSound(ok){try{var AC=window.AudioContext||window.webkitAudioContext; if(!AC)return; if(!quizAC){quizAC=new AC();} if(quizAC.state==='suspended'){quizAC.resume();} var t=quizAC.currentTime+0.01;
-if(ok){quizTone(1318,t,0.15,'triangle',0.12); quizTone(1046,t+0.16,0.22,'triangle',0.12);}
-else{quizTone(160,t,0.15,'square',0.05); quizTone(160,t+0.23,0.15,'square',0.05);}}catch(e){}}
+var quizAudioOk=new Audio('assets/quiz-correct.mp3'), quizAudioNg=new Audio('assets/quiz-wrong.mp3');
+quizAudioOk.preload='auto'; quizAudioNg.preload='auto';
+function quizSound(ok){try{var a=ok?quizAudioOk:quizAudioNg; a.currentTime=0; var p=a.play(); if(p&&p.catch)p.catch(function(){});}catch(e){}}
 if(qq&&qc&&qr){var q=QUIZ[doy%QUIZ.length]; qq.textContent="Q. "+q[0];
 q[1].forEach(function(c,i){var b=document.createElement('button');b.type='button';b.textContent=c;
 b.style.cssText='display:block;width:100%;margin:6px 0;background:var(--green-soft);color:var(--ink);border:1.5px solid var(--green);border-radius:999px;padding:9px 12px;font-size:.92rem;font-weight:700;cursor:pointer';
