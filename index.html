@@ -757,8 +757,6 @@ body{font-size:17.5px;font-weight:600}
 </div>
 </div>
 <p class="hero-welcome"><span class="h-line">キャナウェイへようこそ😊</span><span class="h-line">ご登録ありがとうございます。</span></p>
-<p style="margin:12px auto 0"><button type="button" id="greet-btn" style="background:var(--green);color:#fff;border:none;border-radius:999px;padding:11px 22px;font-size:.95rem;font-weight:800;cursor:pointer">🔊 ちょすの声を聞く</button></p>
-<audio id="greet-audio" preload="none"></audio>
 <p id="season-label" style="margin:10px auto 0;font-size:.95rem;font-weight:700;color:var(--green-deep)"></p>
 </header>
 
@@ -1682,11 +1680,6 @@ function checkBottom(){if(shown||!reward)return; var sc=window.scrollY+window.in
 if(sc>hh-140){shown=true; reward.style.display='block'; reward.style.animation='sgpop .6s ease';}}
 window.addEventListener('scroll',checkBottom,{passive:true}); checkBottom();
 
-/* 声の挨拶 */
-var gbtn=document.getElementById('greet-btn'), ga=document.getElementById('greet-audio');
-if(gbtn&&ga){ga.src=(now.getHours()>=5&&now.getHours()<17)?'assets/greet-morning.mp3':'assets/greet-evening.mp3';
-gbtn.addEventListener('click',function(){ga.currentTime=0; ga.play(); gbtn.textContent='🔊 再生中…';
-ga.onended=function(){gbtn.textContent='🔊 ちょすの声を聞く';};});}
 })();
 </script>
 <script data-goatcounter="https://kannaway-start-guide.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
