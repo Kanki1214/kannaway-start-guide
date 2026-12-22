@@ -1659,7 +1659,7 @@ hat.style.cssText='position:absolute;top:24px;left:calc(50% + 30px);font-size:32
 heroImg.parentElement.appendChild(hat);}
 /* 訪問カレンダー */
 var days=[]; try{days=JSON.parse(ls("sg-visit-days")||"[]");}catch(e){days=[];}
-if(days.indexOf(todayKey)<0){days.push(todayKey); if(days.length>93){days=days.slice(days.length-93);} lsSet("sg-visit-days",JSON.stringify(days));}
+if(days.indexOf(todayKey)<0){days.push(todayKey); if(days.length>400){days=days.slice(days.length-400);} lsSet("sg-visit-days",JSON.stringify(days));}
 var vc=document.getElementById('visit-cal');
 if(vc){var y=now.getFullYear(), mo=now.getMonth(); var first=new Date(y,mo,1).getDay(); var lastD=new Date(y,mo+1,0).getDate();
 var html="<p style='font-weight:800;margin:0 0 6px'>🗓️ あなたの訪問カレンダー（"+(mo+1)+"月）</p><table style='width:100%;border-collapse:collapse;font-size:.8rem;text-align:center'><tr><th>日</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th>土</th></tr><tr>";
