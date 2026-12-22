@@ -803,7 +803,6 @@ body{font-size:17.5px;font-weight:600}
 <p style="font-weight:800;margin:0 0 6px">🌸 あなたの花</p>
 <div id="flower-art" style="margin:2px 0 4px"></div>
 <p id="flower-line" style="margin:0;font-size:.95rem;line-height:1.8"></p>
-<p id="hidden-line" style="margin:8px 0 0;font-size:.85rem;line-height:1.7;color:var(--ink-soft)"></p>
 </div>
 
 <!-- ===== ちょすからのお知らせ ===== -->
@@ -1590,20 +1589,6 @@ gr.innerHTML="今日のおすすめは…<br /><a href='"+g[1]+"' style='display
 var CHALLENGES={"1": "新しい年の目標を、ひとつ書いてみよう", "2": "感謝を3人に伝えてみよう", "3": "自分の体験を、ひとつ誰かに話してみよう", "4": "新しい仲間を、水曜Zoomに誘ってみよう", "5": "製品の好きなところを、3つ挙げてみよう", "6": "スマートシップの中身を、見直してみよう", "7": "朝の深呼吸を、1週間続けてみよう", "8": "家族に、健康の話をしてみよう", "9": "セミナーに1回、参加してみよう", "10": "ご紹介者さんに、近況を伝えてみよう", "11": "今年の体験を、振り返ってみよう", "12": "大切な人に「ありがとう」を手渡ししよう"};
 var cl=document.getElementById('challenge-line');
 if(cl){cl.textContent=CHALLENGES[String(now.getMonth()+1)]||"";}
-/* 隠れちょす */
-var hl=document.getElementById('hidden-line');
-var foundKey="sg-found-"+todayKey;
-var targets=["step1","step2","step3","step4","step5","videos","seminar","news"];
-var host=document.getElementById(targets[doy%targets.length]);
-if(ls(foundKey)==="1"){if(hl)hl.textContent="今日の隠れちょすは、もう見つけたよ🎉 明日は別の場所に隠れるね";}
-else if(host){var img=document.createElement('img');img.src='assets/chosu-smile.png';img.alt='隠れちょす';
-img.style.cssText='width:42px;height:42px;object-fit:contain;cursor:pointer;display:block;margin:10px 0 0 auto';
-img.addEventListener('click',function(){lsSet(foundKey,"1");img.style.display='none';
-var p=document.createElement('p');p.style.cssText='text-align:right;font-size:.9rem;color:var(--green-deep);font-weight:800;margin:6px 0 0';
-p.textContent='🎉 見つけてくれてありがとう！';host.appendChild(p);
-if(hl)hl.textContent="今日の隠れちょすは、もう見つけたよ🎉 明日は別の場所に隠れるね";});
-host.appendChild(img);
-if(hl)hl.textContent="今日もページのどこかに、小さなちょすが隠れているよ。探してみてね👀";}
 })();
 </script>
 <script data-goatcounter="https://kannaway-start-guide.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
