@@ -783,10 +783,6 @@ body{font-size:17.5px;font-weight:600}
 <p id="visit-line" style="margin:4px 0;font-size:.92rem;line-height:1.7"></p>
 <p id="streak-line" style="margin:2px 0;font-size:.92rem;line-height:1.7"></p>
 <hr style="border:none;border-top:1px dashed var(--gold);margin:10px 0" />
-<p style="font-weight:800;margin:0 0 6px">🔮 今日の運勢おみくじ</p>
-<button type="button" id="omikuji-btn" style="background:var(--green);color:#fff;border:none;border-radius:999px;padding:10px 22px;font-size:.95rem;font-weight:800;cursor:pointer">おみくじを引く</button>
-<p id="omikuji-result" style="margin:8px 0 0;font-size:.95rem;line-height:1.8"></p>
-<hr style="border:none;border-top:1px dashed var(--gold);margin:10px 0" />
 <p style="font-weight:800;margin:0 0 6px">🧠 日替わりクイズ</p>
 <p id="quiz-q" style="margin:0 0 8px;font-size:.95rem;line-height:1.8"></p>
 <div id="quiz-choices"></div>
@@ -1530,10 +1526,6 @@ else if(v===10||v===20||v===30||v===50||v===100){msg="🎉 "+v+"回目の訪問�
 else if(v<5){msg="また来てくれて嬉しいな（"+v+"回目）🌿";}
 else{msg="今日は"+v+"回目の訪問だよ。いつもありがとう😊";}
 vl.textContent=msg;}
-/* おみくじ */
-var FORTUNES=[["大吉", "今日は最高の一日！思い切って一歩を踏み出してみて"], ["中吉", "いい流れが来ているよ。笑顔で過ごそうね"], ["小吉", "小さな幸せが見つかる日。周りをよく見てみてね"], ["吉", "穏やかで良い一日。感謝を言葉にしてみてね"], ["末吉", "ゆっくり進めば大丈夫。焦らないでね"], ["大吉", "ご縁が広がる日。気になる人に声をかけてみてね"], ["中吉", "体をいたわるといい日。深呼吸を3回してみて"]];
-var ob=document.getElementById('omikuji-btn'), orr=document.getElementById('omikuji-result');
-if(ob&&orr){ob.addEventListener('click',function(){var f=FORTUNES[doy%FORTUNES.length];orr.innerHTML="今日の運勢は <b style='font-size:1.15rem;color:var(--green-deep)'>"+f[0]+"</b> です。<br />"+f[1];});}
 /* クイズ */
 var QUIZ=[["CBDの正式名称は？", ["カンナビジオール", "カフェイン", "コラーゲン"], 0, "CBDは「カンナビジオール」の略だよ"], ["CBDに、THCのような「ハイになる」作用はある？", ["ある", "ない"], 1, "CBDに精神を高揚させる作用はないとされているよ"], ["私たちの体にある、CBDと関わる仕組みの名前は？", ["エンドカンナビノイドシステム", "リンパシステム", "消化システム"], 0, "エンドカンナビノイドシステム（ECS）だよ"], ["キャナウェイの製品の原料になる植物は？", ["ヘンプ（産業用大麻）", "ホップ", "ラベンダー"], 0, "ヘンプが原料だよ"], ["ヘンプは昔から日本で何に使われてきた？", ["神社のしめ縄や麻の布", "ガラス", "プラスチック"], 0, "しめ縄や麻布など、暮らしと神事に使われてきたよ"], ["CBDオイルの一般的な使い方は？", ["舌の下に垂らす", "目にさす", "髪につける"], 0, "舌下に垂らして、しばらく含む使い方が一般的だよ"], ["スマートシップって何？", ["毎月の定期購入", "船の名前", "割引クーポン"], 0, "毎月自動で届く定期購入のことだよ"], ["BVって何の単位？", ["製品についているポイント", "重さの単位", "お金の単位"], 0, "製品ごとのポイントだよ"], ["毎週水曜日21時のZoomお話会のテーマは？", ["CBDと麻の素晴らしさ", "料理教室", "英会話"], 0, "『CBDと麻の素晴らしさ』だよ"], ["世界保健機関（WHO）はCBDについて何と報告している？", ["依存性や乱用の可能性は示されていない", "とても危険である", "何も言っていない"], 0, "WHOは、CBDに依存性や乱用の可能性は示されていないと報告しているよ"]];
 var qq=document.getElementById('quiz-q'), qc=document.getElementById('quiz-choices'), qr=document.getElementById('quiz-result');
