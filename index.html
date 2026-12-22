@@ -1581,8 +1581,16 @@ if(sl&&streak>=2){sl.textContent=(streak===3||streak===7||streak===14||streak===
 /* ガチャ */
 var GACHA=[["おすすめ動画集を見てみよう", "#videos"], ["製品カタログを眺めてみよう", "#step2"], ["漫画『CBDってナニ？』を読んでみよう", "#step2"], ["セミナー日程をチェックしてみよう", "#seminar"], ["報酬プランのLPを見てみよう", "#step4"], ["スマートシップの確認をしてみよう", "#step5"], ["神吉けい太さんの動画を見てみよう", "#keita"], ["グループLINEの案内を見てみよう", "#step1"], ["スピ面のページを見てみよう", "#step3"], ["参考資料をのぞいてみよう", "#step2"]];
 var gb=document.getElementById('gacha-btn'), gr=document.getElementById('gacha-result');
-if(gb&&gr){gb.addEventListener('click',function(){var g=GACHA[doy%GACHA.length];
-gr.innerHTML="今日のおすすめは…<br /><a href='"+g[1]+"' style='display:inline-block;margin-top:6px;background:var(--green);color:#fff;border-radius:999px;padding:9px 20px;font-weight:800;text-decoration:none'>"+g[0]+"</a>";});}
+if(gb&&gr){var gst=document.createElement('style');
+gst.textContent='@keyframes sgpop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}@keyframes sgshake{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}';
+document.head.appendChild(gst);
+gb.addEventListener('click',function(){if(gb.disabled)return; gb.disabled=true; gb.textContent='まわしてるよ…';
+gr.innerHTML="<span style='display:inline-block;font-size:34px;animation:sgshake .18s infinite'>🎁</span><br /><span id='gacha-spin' style='font-weight:800;color:var(--green-deep)'></span>";
+var spin=document.getElementById('gacha-spin'); var n=0;
+var iv=setInterval(function(){var r=GACHA[Math.floor(Math.random()*GACHA.length)]; if(spin)spin.textContent=r[0]; n++;
+if(n>=18){clearInterval(iv); var g=GACHA[doy%GACHA.length];
+gr.innerHTML="🎉 今日のおすすめは…<br /><a href='"+g[1]+"' style='display:inline-block;margin-top:6px;background:var(--green);color:#fff;border-radius:999px;padding:9px 20px;font-weight:800;text-decoration:none;animation:sgpop .45s ease'>"+g[0]+"</a>";
+gb.disabled=false; gb.textContent='ガチャをまわす';}},75);});}
 /* 今月のチャレンジ */
 var CHALLENGES={"1": "新しい年の目標を、ひとつ書いてみよう", "2": "感謝を3人に伝えてみよう", "3": "自分の体験を、ひとつ誰かに話してみよう", "4": "新しい仲間を、水曜Zoomに誘ってみよう", "5": "製品の好きなところを、3つ挙げてみよう", "6": "スマートシップの中身を、見直してみよう", "7": "朝の深呼吸を、1週間続けてみよう", "8": "家族に、健康の話をしてみよう", "9": "セミナーに1回、参加してみよう", "10": "ご紹介者さんに、近況を伝えてみよう", "11": "今年の体験を、振り返ってみよう", "12": "大切な人に「ありがとう」を手渡ししよう"};
 var cl=document.getElementById('challenge-line');
