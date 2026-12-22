@@ -778,6 +778,23 @@ body{font-size:17.5px;font-weight:600}
 <p class="updated-pill"><span>🆕 2026.12.24 更新しました</span></p>
 <div style="margin:12px auto 0;background:var(--card);border:1.5px solid var(--green);border-radius:14px;padding:10px 16px;font-size:.92rem;line-height:1.7;color:var(--ink);text-align:center"><span style="font-weight:800;color:var(--green-deep)">🎁 今日のちょすからのプレゼント</span><br /><span id="daily-text"></span></div>
 <p style="margin:8px auto 0;font-size:.78rem;text-align:center"><a href="https://laponas.com/zayuunomei-meigen/" target="_blank" rel="noopener" style="color:var(--green-deep)">📖 言葉の出典：名言・格言集（ラポナス）</a></p>
+<div id="fun-box" style="margin:16px auto 0;background:var(--card);border:2px solid var(--gold);border-radius:16px;padding:14px 16px;text-align:center">
+<p style="font-weight:900;color:var(--green-deep);font-size:1.02rem;margin:0 0 6px">🎉 開く楽しみコーナー</p>
+<p id="visit-line" style="margin:4px 0;font-size:.92rem;line-height:1.7"></p>
+<hr style="border:none;border-top:1px dashed var(--gold);margin:10px 0" />
+<p style="font-weight:800;margin:0 0 6px">🔮 今日の運勢おみくじ</p>
+<button type="button" id="omikuji-btn" style="background:var(--green);color:#fff;border:none;border-radius:999px;padding:10px 22px;font-size:.95rem;font-weight:800;cursor:pointer">おみくじを引く</button>
+<p id="omikuji-result" style="margin:8px 0 0;font-size:.95rem;line-height:1.8"></p>
+<hr style="border:none;border-top:1px dashed var(--gold);margin:10px 0" />
+<p style="font-weight:800;margin:0 0 6px">🧠 日替わりクイズ</p>
+<p id="quiz-q" style="margin:0 0 8px;font-size:.95rem;line-height:1.8"></p>
+<div id="quiz-choices"></div>
+<p id="quiz-result" style="margin:8px 0 0;font-size:.95rem;line-height:1.8"></p>
+<hr style="border:none;border-top:1px dashed var(--gold);margin:10px 0" />
+<p style="font-weight:800;margin:0 0 6px">🌸 あなたの花</p>
+<p id="flower-line" style="margin:0;font-size:.95rem;line-height:1.8"></p>
+<p id="hidden-line" style="margin:8px 0 0;font-size:.85rem;line-height:1.7;color:var(--ink-soft)"></p>
+</div>
 
 <!-- ===== ちょすからのお知らせ ===== -->
 <section class="notice-board" id="news">
@@ -1481,6 +1498,68 @@ var DAILY=["今日もここに来てくれてありがとう。あなたの笑�
 var now=new Date(); var start=new Date(now.getFullYear(),0,0);
 var doy=Math.floor((now-start)/86400000);
 var d=document.getElementById('daily-text'); if(d) d.textContent=DAILY[doy%DAILY.length];
+})();
+</script>
+<script>
+/* 開く楽しみコーナー（2026-12-22） */
+(function(){
+var now=new Date(); var start=new Date(now.getFullYear(),0,0);
+var doy=Math.floor((now-start)/86400000);
+var todayKey=now.getFullYear()+"-"+(now.getMonth()+1)+"-"+now.getDate();
+function ls(k){try{return window.localStorage?localStorage.getItem(k):null;}catch(e){return null;}}
+function lsSet(k,v){try{if(window.localStorage){localStorage.setItem(k,v);}}catch(e){}}
+/* 記念日 */
+var SPECIALS={"12-24":"🎅 もうすぐクリスマス。素敵な夜を","12-25":"🎄 メリークリスマス！","1-1":"🎍 あけましておめでとうございます","1-2":"🎍 お正月です。今年もよろしくお願いします","1-3":"🎍 お正月です。今年もよろしくお願いします","2-14":"💝 ハッピーバレンタイン","3-3":"🎎 ひな祭りです","5-5":"🎏 こどもの日です","7-7":"🎋 七夕です。願いが届きますように","10-31":"🎃 ハッピーハロウィン","12-31":"🌅 今年もありがとうございました"};
+var sp=SPECIALS[(now.getMonth()+1)+"-"+now.getDate()];
+if(sp){var s=document.getElementById('season-label'); if(s) s.textContent=sp;}
+/* 訪問カウンター */
+var v=parseInt(ls("sg-visits")||"0",10)+1; lsSet("sg-visits",String(v));
+var vl=document.getElementById('visit-line');
+if(vl){var msg;
+if(v===1){msg="はじめまして！来てくれてありがとう😊";}
+else if(v===10||v===20||v===30||v===50||v===100){msg="🎉 "+v+"回目の訪問だよ！いつも本当にありがとう💓";}
+else if(v<5){msg="また来てくれて嬉しいな（"+v+"回目）🌿";}
+else{msg="今日は"+v+"回目の訪問だよ。いつもありがとう😊";}
+vl.textContent=msg;}
+/* おみくじ */
+var FORTUNES=[["大吉", "今日は最高の一日！思い切って一歩を踏み出してみて"], ["中吉", "いい流れが来ているよ。笑顔で過ごそうね"], ["小吉", "小さな幸せが見つかる日。周りをよく見てみてね"], ["吉", "穏やかで良い一日。感謝を言葉にしてみてね"], ["末吉", "ゆっくり進めば大丈夫。焦らないでね"], ["大吉", "ご縁が広がる日。気になる人に声をかけてみてね"], ["中吉", "体をいたわるといい日。深呼吸を3回してみて"]];
+var ob=document.getElementById('omikuji-btn'), orr=document.getElementById('omikuji-result');
+if(ob&&orr){ob.addEventListener('click',function(){var f=FORTUNES[doy%FORTUNES.length];orr.innerHTML="今日の運勢は <b style='font-size:1.15rem;color:var(--green-deep)'>"+f[0]+"</b> です。<br />"+f[1];});}
+/* クイズ */
+var QUIZ=[["CBDの正式名称は？", ["カンナビジオール", "カフェイン", "コラーゲン"], 0, "CBDは「カンナビジオール」の略だよ"], ["CBDに、THCのような「ハイになる」作用はある？", ["ある", "ない"], 1, "CBDに精神を高揚させる作用はないとされているよ"], ["私たちの体にある、CBDと関わる仕組みの名前は？", ["エンドカンナビノイドシステム", "リンパシステム", "消化システム"], 0, "エンドカンナビノイドシステム（ECS）だよ"], ["キャナウェイの製品の原料になる植物は？", ["ヘンプ（産業用大麻）", "ホップ", "ラベンダー"], 0, "ヘンプが原料だよ"], ["ヘンプは昔から日本で何に使われてきた？", ["神社のしめ縄や麻の布", "ガラス", "プラスチック"], 0, "しめ縄や麻布など、暮らしと神事に使われてきたよ"], ["CBDオイルの一般的な使い方は？", ["舌の下に垂らす", "目にさす", "髪につける"], 0, "舌下に垂らして、しばらく含む使い方が一般的だよ"], ["スマートシップって何？", ["毎月の定期購入", "船の名前", "割引クーポン"], 0, "毎月自動で届く定期購入のことだよ"], ["BVって何の単位？", ["製品についているポイント", "重さの単位", "お金の単位"], 0, "製品ごとのポイントだよ"], ["毎週水曜日21時のZoomお話会のテーマは？", ["CBDと麻の素晴らしさ", "料理教室", "英会話"], 0, "『CBDと麻の素晴らしさ』だよ"], ["世界保健機関（WHO）はCBDについて何と報告している？", ["依存性や乱用の可能性は示されていない", "とても危険である", "何も言っていない"], 0, "WHOは、CBDに依存性や乱用の可能性は示されていないと報告しているよ"]];
+var qq=document.getElementById('quiz-q'), qc=document.getElementById('quiz-choices'), qr=document.getElementById('quiz-result');
+if(qq&&qc&&qr){var q=QUIZ[doy%QUIZ.length]; qq.textContent="Q. "+q[0];
+q[1].forEach(function(c,i){var b=document.createElement('button');b.type='button';b.textContent=c;
+b.style.cssText='display:block;width:100%;margin:6px 0;background:var(--green-soft);color:var(--ink);border:1.5px solid var(--green);border-radius:999px;padding:9px 12px;font-size:.92rem;font-weight:700;cursor:pointer';
+b.addEventListener('click',function(){if(i===q[2]){qr.innerHTML="⭕ <b>正解！</b> "+q[3];b.style.background='var(--green)';b.style.color='#fff';}
+else{qr.innerHTML="❌ ざんねん。正解は「"+q[1][q[2]]+"」だよ。"+q[3];}});
+qc.appendChild(b);});}
+/* 花 */
+var FLOWER_IDS=["intro","step1","movie3","hakokai","refs","catalog","step3","step4","step5","videos"];
+var done=0; FLOWER_IDS.forEach(function(id){if(ls("sg-done-"+id)){done++;}});
+var fl=document.getElementById('flower-line');
+if(fl){var stage,note;
+if(done===0){stage="🌱";note="まだ芽が出る前だよ。「できた！」を押すと育っていくよ";}
+else if(done<=2){stage="🌱 芽が出たよ";note="（"+done+"/10）いいスタートだね";}
+else if(done<=4){stage="🌿 育ってきたよ";note="（"+done+"/10）その調子！";}
+else if(done<=6){stage="🌷 つぼみがついたよ";note="（"+done+"/10）あと少しだね";}
+else if(done<=9){stage="🌸 もう少しで満開";note="（"+done+"/10）よくがんばったね";}
+else{stage="🌸🌸 満開です！";note="全部できたね。ありがとう。これからも一緒に進もうね💓";}
+fl.textContent=stage+" "+note;}
+/* 隠れちょす */
+var hl=document.getElementById('hidden-line');
+var foundKey="sg-found-"+todayKey;
+var targets=["step1","step2","step3","step4","step5","videos","seminar","news"];
+var host=document.getElementById(targets[doy%targets.length]);
+if(ls(foundKey)==="1"){if(hl)hl.textContent="今日の隠れちょすは、もう見つけたよ🎉 明日は別の場所に隠れるね";}
+else if(host){var img=document.createElement('img');img.src='assets/chosu-smile.png';img.alt='隠れちょす';
+img.style.cssText='width:42px;height:42px;object-fit:contain;cursor:pointer;display:block;margin:10px 0 0 auto';
+img.addEventListener('click',function(){lsSet(foundKey,"1");img.style.display='none';
+var p=document.createElement('p');p.style.cssText='text-align:right;font-size:.9rem;color:var(--green-deep);font-weight:800;margin:6px 0 0';
+p.textContent='🎉 見つけてくれてありがとう！';host.appendChild(p);
+if(hl)hl.textContent="今日の隠れちょすは、もう見つけたよ🎉 明日は別の場所に隠れるね";});
+host.appendChild(img);
+if(hl)hl.textContent="今日もページのどこかに、小さなちょすが隠れているよ。探してみてね👀";}
 })();
 </script>
 <script data-goatcounter="https://kannaway-start-guide.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
