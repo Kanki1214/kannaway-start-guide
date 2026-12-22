@@ -808,6 +808,9 @@ body{font-size:17.5px;font-weight:600}
 </div>
 <p id="thanks-line" style="margin:8px 0 0;font-size:.95rem;line-height:1.8"></p>
 <p id="watch-line" style="margin:8px 0 0;font-size:.9rem;line-height:1.7"></p>
+<hr style="border:none;border-top:1px dashed var(--gold);margin:10px 0" />
+<p style="font-weight:800;margin:0 0 6px">🎁 訪問の特典</p>
+<div id="perks-area" style="font-size:.93rem;line-height:1.9"></div>
 </div>
 
 <!-- ===== ちょすからのお知らせ ===== -->
@@ -1683,6 +1686,20 @@ function checkBottom(){if(shown||!reward)return; var sc=window.scrollY+window.in
 if(sc>hh-140){shown=true; reward.style.display='block'; reward.style.animation='sgpop .6s ease';}}
 window.addEventListener('scroll',checkBottom,{passive:true}); checkBottom();
 
+
+/* 訪問の特典 */
+var pa=document.getElementById('perks-area');
+function renderPerks(){if(!pa)return; var v=visits; var st=parseInt(ls("sg-streak")||"1",10);
+var h="";
+h+="<p style='margin:2px 0'>🎁 10回訪問：ちょすの壁紙プレゼント "+(v>=10?"<a href='assets/chosu-wallpaper.jpg' download style='background:var(--green);color:#fff;border-radius:999px;padding:5px 14px;font-weight:800;text-decoration:none'>ダウンロード</a>":"（あと"+(10-v)+"回）")+"</p>";
+h+="<p style='margin:2px 0'>🎁 連続7日：特別な声のメッセージ "+(st>=7?"<button type='button' id='reward-voice-btn' style='background:#e58aa5;color:#fff;border:none;border-radius:999px;padding:6px 14px;font-weight:800;cursor:pointer'>🔊 聞く</button><audio id='reward-audio' preload='none' src='assets/reward-voice.mp3'></audio>":"（あと"+(7-st)+"日）")+"</p>";
+h+="<p style='margin:2px 0'>🎁 30回訪問：ちょすからの感謝状 "+(v>=30?"":"（あと"+(30-v)+"回）")+"</p>";
+if(v>=30){h+="<div style='background:#fffdf5;border:3px double var(--gold);border-radius:12px;padding:14px;text-align:center;margin:8px 0'><p style='font-size:1.15rem;font-weight:800;margin:0 0 6px'>🌸 感謝状 🌸</p><p style='margin:0'>あなたは、このページに"+v+"回も<br />来てくださいました。<br />いつも本当にありがとう。<br />これからも、よろしくね。</p><p style='margin:8px 0 0;font-weight:800'>ちょす より</p></div>";}
+h+="<p style='margin:2px 0'>🏆 100回訪問：殿堂入り "+(v>=100?"<b style='color:var(--gold)'>達成！殿堂入りです🎉</b>":"（あと"+(100-v)+"回）")+"</p>";
+pa.innerHTML=h;
+var rvb=document.getElementById('reward-voice-btn'), ra=document.getElementById('reward-audio');
+if(rvb&&ra){rvb.addEventListener('click',function(){ra.currentTime=0; ra.play(); rvb.textContent='🔊 再生中…'; ra.onended=function(){rvb.textContent='🔊 聞く';};});}}
+renderPerks();
 })();
 </script>
 <script data-goatcounter="https://kannaway-start-guide.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
