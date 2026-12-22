@@ -753,7 +753,7 @@ body{font-size:17.5px;font-weight:600}
 <div class="guide guide-center">
 <div class="bubble bubble-center">
 <span class="bubble-who">ちょす</span>
-<span class="h-line">こんにちは、ちょすだよ！</span><span class="h-line">私が順番に案内するから、</span><span class="h-line">一緒に進めていこうね🌿</span>
+<span class="h-line" id="hero-greet">こんにちは、ちょすだよ！</span><span class="h-line">私が順番に案内するから、</span><span class="h-line">一緒に進めていこうね🌿</span>
 </div>
 </div>
 <p class="hero-welcome"><span class="h-line">キャナウェイへようこそ😊</span><span class="h-line">ご登録ありがとうございます。</span></p>
@@ -781,6 +781,7 @@ body{font-size:17.5px;font-weight:600}
 <div id="fun-box" style="margin:16px auto 0;background:var(--card);border:2px solid var(--gold);border-radius:16px;padding:14px 16px;text-align:center">
 <p style="font-weight:900;color:var(--green-deep);font-size:1.02rem;margin:0 0 6px">🎉 開く楽しみコーナー</p>
 <p id="visit-line" style="margin:4px 0;font-size:.92rem;line-height:1.7"></p>
+<p id="streak-line" style="margin:2px 0;font-size:.92rem;line-height:1.7"></p>
 <hr style="border:none;border-top:1px dashed var(--gold);margin:10px 0" />
 <p style="font-weight:800;margin:0 0 6px">🔮 今日の運勢おみくじ</p>
 <button type="button" id="omikuji-btn" style="background:var(--green);color:#fff;border:none;border-radius:999px;padding:10px 22px;font-size:.95rem;font-weight:800;cursor:pointer">おみくじを引く</button>
@@ -790,6 +791,14 @@ body{font-size:17.5px;font-weight:600}
 <p id="quiz-q" style="margin:0 0 8px;font-size:.95rem;line-height:1.8"></p>
 <div id="quiz-choices"></div>
 <p id="quiz-result" style="margin:8px 0 0;font-size:.95rem;line-height:1.8"></p>
+
+<hr style="border:none;border-top:1px dashed var(--gold);margin:10px 0" />
+<p style="font-weight:800;margin:0 0 6px">🎰 今日のおすすめガチャ</p>
+<button type="button" id="gacha-btn" style="background:var(--gold);color:#fff;border:none;border-radius:999px;padding:10px 22px;font-size:.95rem;font-weight:800;cursor:pointer">ガチャをまわす</button>
+<p id="gacha-result" style="margin:8px 0 0;font-size:.95rem;line-height:1.8"></p>
+<hr style="border:none;border-top:1px dashed var(--gold);margin:10px 0" />
+<p style="font-weight:800;margin:0 0 6px">📅 今月のチャレンジ</p>
+<p id="challenge-line" style="margin:0;font-size:.95rem;line-height:1.8"></p>
 <hr style="border:none;border-top:1px dashed var(--gold);margin:10px 0" />
 <p style="font-weight:800;margin:0 0 6px">🌸 あなたの花</p>
 <div id="flower-art" style="margin:2px 0 4px"></div>
@@ -1561,6 +1570,26 @@ else if(done<=6){stage="🌷 つぼみがついたよ";note="（"+done+"/10）�
 else if(done<=9){stage="🌸 もう少しで満開";note="（"+done+"/10）よくがんばったね";}
 else{stage="🌸🌸 満開です！";note="全部できたね。ありがとう。これからも一緒に進もうね💓";}
 fl.textContent=stage+" "+note;}
+
+/* 時間帯の挨拶 */
+var hg=document.getElementById('hero-greet');
+if(hg){var hr=now.getHours(); hg.textContent=(hr>=5&&hr<11)?"おはよう！ちょすだよ":(hr>=17&&hr<23)?"今日もおつかれさま。ちょすだよ":(hr>=23||hr<5)?"こんばんは。ちょすだよ":"こんにちは、ちょすだよ！";}
+/* 連続訪問 */
+var last=ls("sg-last-day"), streak=parseInt(ls("sg-streak")||"0",10);
+var yday=new Date(now.getFullYear(),now.getMonth(),now.getDate()-1);
+var yKey=yday.getFullYear()+"-"+(yday.getMonth()+1)+"-"+yday.getDate();
+if(last!==todayKey){streak=(last===yKey)?streak+1:1; lsSet("sg-streak",String(streak)); lsSet("sg-last-day",todayKey);}
+var sl=document.getElementById('streak-line');
+if(sl&&streak>=2){sl.textContent=(streak===3||streak===7||streak===14||streak===30)?("🎉 "+streak+"日連続で来てくれてるよ。すごい！ありがとう💓"):("🔥 "+streak+"日連続で来てくれてるよ。ありがとう");}
+/* ガチャ */
+var GACHA=[["おすすめ動画集を見てみよう", "#videos"], ["製品カタログを眺めてみよう", "#step2"], ["漫画『CBDってナニ？』を読んでみよう", "#step2"], ["セミナー日程をチェックしてみよう", "#seminar"], ["報酬プランのLPを見てみよう", "#step4"], ["スマートシップの確認をしてみよう", "#step5"], ["神吉けい太さんの動画を見てみよう", "#keita"], ["グループLINEの案内を見てみよう", "#step1"], ["スピ面のページを見てみよう", "#step3"], ["参考資料をのぞいてみよう", "#step2"]];
+var gb=document.getElementById('gacha-btn'), gr=document.getElementById('gacha-result');
+if(gb&&gr){gb.addEventListener('click',function(){var g=GACHA[doy%GACHA.length];
+gr.innerHTML="今日のおすすめは…<br /><a href='"+g[1]+"' style='display:inline-block;margin-top:6px;background:var(--green);color:#fff;border-radius:999px;padding:9px 20px;font-weight:800;text-decoration:none'>"+g[0]+"</a>";});}
+/* 今月のチャレンジ */
+var CHALLENGES={"1": "新しい年の目標を、ひとつ書いてみよう", "2": "感謝を3人に伝えてみよう", "3": "自分の体験を、ひとつ誰かに話してみよう", "4": "新しい仲間を、水曜Zoomに誘ってみよう", "5": "製品の好きなところを、3つ挙げてみよう", "6": "スマートシップの中身を、見直してみよう", "7": "朝の深呼吸を、1週間続けてみよう", "8": "家族に、健康の話をしてみよう", "9": "セミナーに1回、参加してみよう", "10": "ご紹介者さんに、近況を伝えてみよう", "11": "今年の体験を、振り返ってみよう", "12": "大切な人に「ありがとう」を手渡ししよう"};
+var cl=document.getElementById('challenge-line');
+if(cl){cl.textContent=CHALLENGES[String(now.getMonth()+1)]||"";}
 /* 隠れちょす */
 var hl=document.getElementById('hidden-line');
 var foundKey="sg-found-"+todayKey;
