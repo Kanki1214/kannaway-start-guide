@@ -682,6 +682,17 @@ body:not(.gate-locked) .gate{display:none}
 .gate-home.is-collapsible:not(.is-open){padding-top:8px;padding-bottom:8px}
 .gate-home.is-collapsible:not(.is-open) .gate-home-body{display:none}
 .gate-home-close{display:block;margin:12px auto 2px;border:none;border-radius:999px;background:var(--green-soft);color:var(--green-deep);font:inherit;font-size:.82rem;font-weight:800;padding:8px 22px;cursor:pointer}
+
+/* ===== 文字を大きく・太く（2026-12-22） ===== */
+body{font-size:17.5px;font-weight:600}
+.hero h1{font-size:33px}
+.step h2{font-size:20px}
+.step h2.title-long{font-size:18px}
+.step h2.title-intro{font-size:19px}
+#gate-notice{font-size:.92rem !important}
+.gate-agree{font-size:1rem}
+.notice-date{font-size:.85rem}
+.cal-note,.mv-note,.zoom-meta{font-size:.92rem}
 </style>
 </head>
 <body class="gate-locked">
@@ -690,10 +701,8 @@ body:not(.gate-locked) .gate{display:none}
 <img class="gate-chosu" src="assets/chosu-wave.png" alt="手を振るちょす" />
 <h1>キャナウェイ<br />スタートガイド</h1>
 <p class="gate-sub">〜 はじめてのオリエンテーション 〜</p>
-<h2 class="gate-title" id="gate-title">パスワードを入力してください</h2>
-<p class="gate-lead">このページは、パスワードを知っている方だけが開けるようになっています。</p>
 <p class="gate-new" data-new="2026-12-20">🆕 新しい動画が近日追加されます🎬</p>
-<p id="gate-notice" style="margin:14px 0 0;background:var(--gold-soft);border:1px solid var(--gold);border-radius:14px;padding:10px 12px;font-size:.78rem;line-height:1.8;color:var(--ink);text-align:center"><span class="h-line">🌿 このLPは、人から人へ、</span><span class="h-line">手渡しでつないでいくものです。</span><br /><span class="h-line">グループLINEなどへの</span><span class="h-line">貼り付けはご遠慮いただき、</span><span class="h-line">ご紹介者様から直接受け取り、</span><span class="h-line">新しい仲間の方へも</span><span class="h-line">直接お渡しください。</span><span style="display:block;margin-top:14px"><span class="h-line">このLPには、</span><span class="h-line">大切なものばかりを詰め込んだ宝箱です。</span><span class="h-line">会員の方専用のページですので、</span><span class="h-line">会員でない方へLPごとお渡しするのは、</span><span class="h-line">お控えくださいますようお願いいたします。</span><span class="h-line">どうか大事にしていただけたら嬉しいです💓</span></span><span style="display:block;margin-top:14px;border-top:1px dashed var(--gold);padding-top:12px"><span class="h-line">許可なくグループの外部に</span><span class="h-line">出てしまった事が分かった時点で、</span><span class="h-line">このLPと、みなさまとの信頼を守るため、</span><span class="h-line">このページは閉じさせていただきます。</span></span></p>
+<p id="gate-notice" style="margin:14px 0 0;background:var(--gold-soft);border:1px solid var(--gold);border-radius:14px;padding:10px 12px;font-size:.78rem;line-height:1.8;color:var(--ink);text-align:center"><span class="h-line">🌿 このLPは、人から人へ、</span><span class="h-line">手渡しでつないでいくものです。</span><br /><span class="h-line">グループLINEなどへの</span><span class="h-line">貼り付けはご遠慮いただき、</span><span class="h-line">ご紹介者様から直接受け取り、</span><span class="h-line">新しい仲間の方へも</span><span class="h-line">直接お渡しください。</span><span style="display:block;margin-top:14px"><span class="h-line">このLPには、</span><span class="h-line">大切なものばかりを詰め込んだ宝箱です。</span><span class="h-line">会員の方専用のページですので、</span><span class="h-line">会員でない方へLPごとお渡しするのは、</span><span class="h-line">お控えくださいますようお願いいたします。</span><span class="h-line">どうか大事にしていただけたら嬉しいです💓</span></span><span style="display:block;margin-top:14px;background:#fdf1ec;border:1.5px solid #d97757;border-radius:12px;padding:12px 10px;color:#a63d2a;font-weight:700"><span class="h-line">許可なくグループの外部に</span><span class="h-line">出てしまった事が分かった時点で、</span><span class="h-line">このLPと、みなさまとの信頼を守るため、</span><span class="h-line">このページは閉じさせていただきます。</span></span></p>
 <button type="button" class="gate-notice-fold" id="gate-notice-fold">✓ お約束に同意しました（タップで読み直す）</button>
 <label class="gate-agree" id="gate-agree"><input type="checkbox" id="gate-agree-check" /><span>上記の内容を読み、同意します</span></label>
 <div class="gate-pw-area" id="gate-pw-area">
