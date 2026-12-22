@@ -786,6 +786,10 @@ body{font-size:17.5px;font-weight:600}
 <!-- お知らせは新しいものをこの下に、上から追加していく -->
 <article class="notice-item">
 <span class="notice-date">2026.12.24</span>
+<p><span class="h-line">急きょ、12月26日（土）夜に</span><span class="h-line">東京・国立でセミナーが</span><span class="h-line">開催されることになりました✨</span><span class="h-line">ロバート社長も参加されます。</span><span class="h-line">カレンダーの26日をタップして</span><span class="h-line">ご覧ください😊</span></p>
+</article>
+<article class="notice-item">
+<span class="notice-date">2026.12.24</span>
 <p><span class="h-line">2月21日（日）の</span><span class="h-line">岡山セミナーの詳細が</span><span class="h-line">決まりました🍑</span><span class="h-line">カレンダーの日付をタップして</span><span class="h-line">ご覧ください😊</span></p>
 </article>
 <article class="notice-item">
@@ -1067,6 +1071,21 @@ body{font-size:17.5px;font-weight:600}
 </div>
 <p class="cal-guide">セミナーのある日をタップすると、詳細が見れます</p>
 <div class="cal-month">
+<h3 class="cal-title">2026年 12月</h3>
+<table class="cal">
+<tr><th class="sun">日</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th class="sat">土</th></tr>
+<tr><td class="empty"></td><td class="empty"></td><td data-date="2026-12-01"><span class="d">1</span></td><td data-date="2026-12-02"><span class="d">2</span></td><td data-date="2026-12-03"><span class="d">3</span></td><td data-date="2026-12-04"><span class="d">4</span></td><td data-date="2026-12-05"><span class="d">5</span></td></tr>
+<tr><td data-date="2026-12-06"><span class="d">6</span></td><td data-date="2026-12-07"><span class="d">7</span></td><td data-date="2026-12-08"><span class="d">8</span></td><td data-date="2026-12-09"><span class="d">9</span></td><td data-date="2026-12-10"><span class="d">10</span></td><td data-date="2026-12-11"><span class="d">11</span></td><td data-date="2026-12-12"><span class="d">12</span></td></tr>
+<tr><td data-date="2026-12-13"><span class="d">13</span></td><td data-date="2026-12-14"><span class="d">14</span></td><td data-date="2026-12-15"><span class="d">15</span></td><td data-date="2026-12-16"><span class="d">16</span></td><td data-date="2026-12-17"><span class="d">17</span></td><td data-date="2026-12-18"><span class="d">18</span></td><td data-date="2026-12-19"><span class="d">19</span></td></tr>
+<tr><td data-date="2026-12-20"><span class="d">20</span></td><td data-date="2026-12-21"><span class="d">21</span></td><td data-date="2026-12-22"><span class="d">22</span></td><td data-date="2026-12-23"><span class="d">23</span></td><td data-date="2026-12-24"><span class="d">24</span></td><td data-date="2026-12-25"><span class="d">25</span></td><td class="ev" data-date="2026-12-26"><span class="d">26</span><span class="area">国立</span></td></tr>
+<tr><td data-date="2026-12-27"><span class="d">27</span></td><td data-date="2026-12-28"><span class="d">28</span></td><td data-date="2026-12-29"><span class="d">29</span></td><td data-date="2026-12-30"><span class="d">30</span></td><td data-date="2026-12-31"><span class="d">31</span></td><td class="empty"></td><td class="empty"></td></tr>
+</table>
+<div class="cal-detail" hidden>
+<p class="cal-detail-title"></p>
+<p class="cal-detail-body"></p>
+</div>
+</div>
+<div class="cal-month">
 <h3 class="cal-title">2027年 1月</h3>
 <table class="cal">
 <tr><th class="sun">日</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th class="sat">土</th></tr>
@@ -1185,6 +1204,7 @@ if (d && d.nextSibling) { cell.insertBefore(label, d.nextSibling); } else { cell
 try {
 /* セミナー詳細データ（日付キー）。時間・会場・内容が決まったら detail に入れる */
 var SEMINAR_DETAILS = {
+"2026-12-26": { area: "国立", detail: "急きょ開催が決まりました✨ 年内最後の東京セミナーです\nキャナウェイジャパン🇯🇵 ロバート社長参加‼️\n\n18:00開場／18:30スタート／21:00終了予定\n\n会場：ひかりプラザ 501\n国分寺市光町1-46-8\nJR国立駅北口から徒歩約5分\n※初めての会場です。お気をつけください❣️\n※会場は「まなびを深める会＠じゅあん」という団体名で予約されています\n駐車場：地下35台（建物の北側に回ると入口があります）／駐輪場あり\n会場のご案内：https://www.city.kokubunji.tokyo.jp/shisetsu/shikanren/shiyakusyo/1003818.html\n\n参加費：1,000円（新規の方は無料）\n🌟新規の方をお連れになると、ハイドロラックスクリームをプレゼント！もちろん新規の方にもプレゼントです\n⚠️19:30以降に入場の方、または入場してすぐに帰られる方には、プレゼントをお渡しできません" },
 "2027-01-16": { area: "名古屋", detail: "" },
 "2027-01-17": { area: "大阪", detail: "" },
 "2027-01-24": { area: "渋谷", detail: "" },
