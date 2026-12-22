@@ -776,7 +776,7 @@ body{font-size:17.5px;font-weight:600}
 
 <!-- 更新日はこのピルの中の日付1か所だけを書き換える -->
 <p class="updated-pill"><span>🆕 2026.12.24 更新しました</span></p>
-<div style="margin:12px auto 0;background:var(--card);border:1.5px solid var(--green);border-radius:14px;padding:10px 16px;font-size:.92rem;line-height:1.7;color:var(--ink);text-align:center"><span style="font-weight:800;color:var(--green-deep)">💬 今日のちょすの一言</span><br /><span id="daily-text"></span></div>
+<div style="margin:12px auto 0;background:var(--card);border:1.5px solid var(--green);border-radius:14px;padding:10px 16px;font-size:.92rem;line-height:1.7;color:var(--ink);text-align:center"><span style="font-weight:800;color:var(--green-deep)">🎁 今日のちょすからのプレゼント</span><br /><span id="daily-text"></span></div>
 
 <!-- ===== ちょすからのお知らせ ===== -->
 <section class="notice-board" id="news">
@@ -1456,7 +1456,7 @@ r.setProperty('--bg',t[1]);r.setProperty('--bg-soft',t[2]);r.setProperty('--gree
 r.setProperty('--green-deep',t[4]);r.setProperty('--green-soft',t[5]);r.setProperty('--gold',t[6]);
 r.setProperty('--gold-soft',t[7]);
 var s=document.getElementById('season-label'); if(s) s.textContent=t[0];}
-var DAILY=["今日も来てくれて、ありがとう。少しずつで大丈夫だよ🌿", "分からないことがあったら、ご紹介者さんに聞いてみてね", "製品の使い方は、ステップ②にまとめてあるよ", "水曜日の夜は、Zoomお話会があるよ", "新しい動画、増えてるかも。おすすめ動画集を見てみてね", "スマートシップの確認は、ステップ⑤だよ", "あなたのペースで大丈夫。私はいつもここにいるよ"];
+var DAILY=["今日もここに来てくれてありがとう。あなたの笑顔が、誰かの一日を明るくするよ", "大きな一歩じゃなくて大丈夫。今日の小さな一歩が、明日の景色を変えるよ", "体は資本だよ。今日は深呼吸を3回、自分をいたわってね", "感謝は、言葉にしたときに初めて届くよ。今日、誰かに「ありがとう」を言ってみてね", "ご縁は宝物。今日出会う人を、昨日より少しだけ大切にしてみてね", "うまくいかない日もあるよ。そんな日は、温かいものを飲んで、早く寝ようね", "あなたの体験が、誰かの希望になるよ。宝の数は、体験の数だよ", "比べるのは、昨日の自分とだけにしよう。今日のあなたは、昨日より前にいるよ", "笑う門には福来る。今日いちばんの笑顔を、まず自分に向けてね", "健康は、毎日の小さな積み重ね。今日のひと口、今日の一歩を大切にね", "仲間がいるって、心強いね。困ったら一人で抱えず、声をかけてみてね", "できることから、ひとつずつ。それで十分、前に進んでるよ", "言葉には力があるよ。今日は、自分にやさしい言葉をかけてあげてね", "与えることは、巡り巡って自分に返ってくるよ。小さな親切を、ひとつだけ", "休むことも、大事な仕事のうち。今日は自分を甘やかす日でもいいんだよ", "信じる力は、続ける力。あなたのペースで、今日も進んでいこうね", "朝の光を浴びると、心も体も目覚めるよ。今日は少しだけ外を歩いてみてね", "「ありがとう」の反対は「当たり前」。今日は当たり前に感謝してみよう", "誰かのために動いた日は、心が温かくなるね。その温かさが、あなたの力になるよ", "失敗は、挑戦した証拠。胸を張って大丈夫だよ", "水を飲む、よく寝る、笑う。当たり前のことが、体を守ってくれるよ", "今日の出会いは、明日の奇跡の種かもしれないよ。大切に育ててね", "焦らなくて大丈夫。花は、それぞれの季節に咲くものだよ", "あなたの「よかったよ」の一言が、誰かの一歩を後押しするよ", "心が疲れたら、空を見上げてみて。龍もきっと、そばを泳いでいるよ", "続けることは才能だよ。今日も来てくれたあなたは、もう続けてる人だよ", "家族の健康を守れるって、素敵なことだね。あなたの学びが、家族の安心になるよ", "いいなと思ったことは、素直に言葉にしてみて。気持ちは伝えるほど育つよ", "今日という日は、今日だけのもの。丁寧に味わって過ごしてね", "明日のあなたが、今日のあなたに感謝するよ。そんな一日になりますように"];
 var now=new Date(); var start=new Date(now.getFullYear(),0,0);
 var doy=Math.floor((now-start)/86400000);
 var d=document.getElementById('daily-text'); if(d) d.textContent=DAILY[doy%DAILY.length];
