@@ -934,7 +934,7 @@ body{font-size:17.5px;font-weight:600}
 </div>
 
 <div class="quote quote-treasure">
-<span class="new-badge solo" data-new="2026-12-19">NEW</span>
+<span class="new-badge solo" data-new="2026-12-19" data-days="2">NEW</span>
 <p>水曜日のZoomの後半は、<br />体験シェア会です🌿</p>
 <p><span class="treasure-key">体験談の数＝宝の数。</span><br />自分の体感も、誰かの体感も、<br />聞けば聞くほど、<br />宝物が増えていきます✨</p>
 <p>「こんな変化があったよ」<br />そんな生の声を聞けるのは、ここだけ。</p>
@@ -943,7 +943,7 @@ body{font-size:17.5px;font-weight:600}
 
 <!-- ===== 毎週水曜Zoomお話会 ===== -->
 <section class="zoom-box">
-<h2><span class="h-line">🌿 毎週水曜日 21:00〜開催</span><span class="h-line">『CBDと麻の素晴らしさ』<span class="new-badge" data-new="2026-12-19">NEW</span><span class="today-badge" id="zoomTodayBadge">本日開催</span></span></h2>
+<h2><span class="h-line">🌿 毎週水曜日 21:00〜開催</span><span class="h-line">『CBDと麻の素晴らしさ』<span class="new-badge" data-new="2026-12-19" data-days="2">NEW</span><span class="today-badge" id="zoomTodayBadge">本日開催</span></span></h2>
 <p><span class="h-line">予防医学のスペシャリスト</span><span class="h-line">吉澤社長が、CBDについて</span><span class="h-line">分かりやすく説明いたします。</span><span class="h-line">説明後に質問タイムも</span><span class="h-line">準備しております。</span><span class="h-line">どなたでも参加できますので、</span><span class="h-line">お気軽にご参加ください。</span></p>
 <a class="zoom-btn" href="https://us06web.zoom.us/j/85180121962?pwd=Lsr3xvk0lpLRly8ta41GYRPQWjKI7S.1" target="_blank" rel="noopener">▶ Zoomで参加する</a>
 <p class="zoom-meta">ミーティング ID：851 8012 1962<br />パスコード：369</p>
@@ -1370,7 +1370,7 @@ var m=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(badges[i].getAttribute("data-new")||"
 if(!m){continue;}
 var d=new Date(+m[1],+m[2]-1,+m[3]);
 var diff=Math.round((today-d)/86400000);
-if(isFinite(diff)&&diff>7){badges[i].style.display="none";}
+var limit=parseInt(badges[i].getAttribute("data-days")||"7",10);if(isFinite(diff)&&diff>limit){badges[i].style.display="none";}
 }
 }catch(e){}
 })();
