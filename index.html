@@ -757,6 +757,7 @@ body{font-size:17.5px;font-weight:600}
 </div>
 </div>
 <p class="hero-welcome"><span class="h-line">キャナウェイへようこそ😊</span><span class="h-line">ご登録ありがとうございます。</span></p>
+<p id="season-label" style="margin:10px auto 0;font-size:.95rem;font-weight:700;color:var(--green-deep)"></p>
 </header>
 
 <nav class="toc" aria-label="目次">
@@ -775,6 +776,7 @@ body{font-size:17.5px;font-weight:600}
 
 <!-- 更新日はこのピルの中の日付1か所だけを書き換える -->
 <p class="updated-pill"><span>🆕 2026.12.24 更新しました</span></p>
+<div style="margin:12px auto 0;background:var(--card);border:1.5px solid var(--green);border-radius:14px;padding:10px 16px;font-size:.92rem;line-height:1.7;color:var(--ink);text-align:center"><span style="font-weight:800;color:var(--green-deep)">💬 今日のちょすの一言</span><br /><span id="daily-text"></span></div>
 
 <!-- ===== ちょすからのお知らせ ===== -->
 <section class="notice-board" id="news">
@@ -1442,6 +1444,22 @@ bar.textContent = open ? "📱 ホーム画面への追加方法（タップで�
 if (bar) { bar.addEventListener("click", function () { setOpen(!box.classList.contains("is-open")); }); }
 if (closeBtn) { closeBtn.addEventListener("click", function () { setOpen(false); }); }
 } catch (e) { /* 失敗時は手順をそのまま表示 */ }
+})();
+</script>
+<script>
+/* 月ごとのテーマ＆日替わりの一言（2026-12-22） */
+(function(){
+var THEMES={"1": ["🎍 1月：新しい年の始まりです", "#fdf6ec", "#f9ecd4", "#a85751", "#8c3f3a", "#f7e3dd", "#c9a24d", "#f7ecd2"], "2": ["💗 2月：梅の香るころです", "#fdf1f3", "#fbe3ea", "#cf7f9d", "#b05274", "#fbe7ee", "#d3a86a", "#f9efdd"], "3": ["🌸 3月：桜の季節です", "#fdf3f4", "#fce8ec", "#dd93ab", "#c06a89", "#fcebf1", "#d3a86a", "#f9efdd"], "4": ["🌱 4月：新緑の季節です", "#f2f7e8", "#eaf3da", "#79ac66", "#527a40", "#e6f2da", "#c9a24d", "#f7ecd2"], "5": ["💜 5月：藤の花のころです", "#f4f1fa", "#e9e2f5", "#8d7fb8", "#6f5da3", "#ece7f7", "#c9a24d", "#f7ecd2"], "6": ["💠 6月：紫陽花の季節です", "#eef3fa", "#dde8f5", "#6d8fc4", "#4f6ea3", "#e3ecf8", "#b3924d", "#f5eed6"], "7": ["🌊 7月：夏の海のいろです", "#edf7fb", "#dcf0f7", "#4f9db8", "#35758e", "#e0f2f7", "#d9a441", "#f8eed3"], "8": ["🌻 8月：ひまわりの季節です", "#fdf8e6", "#fbefc9", "#79ac66", "#527a40", "#e6f2da", "#dfa51f", "#f9ecc4"], "9": ["🌾 9月：実りの秋のはじまりです", "#faf3ec", "#f5e6d4", "#a97c50", "#87603a", "#f6ecdd", "#c9a24d", "#f7ecd2"], "10": ["🍁 10月：紅葉の季節です", "#fbf0e6", "#f7e2cd", "#c06b3e", "#9c4f27", "#f9e9dc", "#c9a24d", "#f7ecd2"], "11": ["🍂 11月：深まる秋です", "#f7efe4", "#efe0c9", "#96713f", "#75562c", "#f3ead9", "#c9a24d", "#f7ecd2"], "12": ["🎄 12月：冬のあたたかさです", "#f2f7f0", "#e2efe4", "#4f7d5a", "#3a5f43", "#e4f0e6", "#b8452f", "#f9e8e0"]};
+var m=new Date().getMonth()+1, t=THEMES[m];
+if(t){var r=document.documentElement.style;
+r.setProperty('--bg',t[1]);r.setProperty('--bg-soft',t[2]);r.setProperty('--green',t[3]);
+r.setProperty('--green-deep',t[4]);r.setProperty('--green-soft',t[5]);r.setProperty('--gold',t[6]);
+r.setProperty('--gold-soft',t[7]);
+var s=document.getElementById('season-label'); if(s) s.textContent=t[0];}
+var DAILY=["今日も来てくれて、ありがとう。少しずつで大丈夫だよ🌿", "分からないことがあったら、ご紹介者さんに聞いてみてね", "製品の使い方は、ステップ②にまとめてあるよ", "水曜日の夜は、Zoomお話会があるよ", "新しい動画、増えてるかも。おすすめ動画集を見てみてね", "スマートシップの確認は、ステップ⑤だよ", "あなたのペースで大丈夫。私はいつもここにいるよ"];
+var now=new Date(); var start=new Date(now.getFullYear(),0,0);
+var doy=Math.floor((now-start)/86400000);
+var d=document.getElementById('daily-text'); if(d) d.textContent=DAILY[doy%DAILY.length];
 })();
 </script>
 </body>
