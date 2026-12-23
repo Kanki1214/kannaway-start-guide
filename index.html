@@ -1473,7 +1473,16 @@ sec.classList.toggle("is-done", done);
 if (bar) { bar.setAttribute("aria-expanded", done ? "false" : "true"); }
 }
 apply(load(id, ver));
-if (btn) { btn.addEventListener("click", function () { apply(true); save(id, true, ver); }); }
+if (btn) { btn.addEventListener("click", function () {
+apply(true); save(id, true, ver);
+/* 畳んだ直後、そのブロックのバーを画面の上の方に合わせて、読んでいる位置を見失わないようにする（2026-12-23） */
+try {
+requestAnimationFrame(function () { requestAnimationFrame(function () {
+var r = sec.getBoundingClientRect();
+window.scrollTo(0, Math.max(0, window.pageYOffset + r.top - 10));
+}); });
+} catch (e) { /* 位置合わせができなくても畳む動作はそのまま */ }
+}); }
 if (bar) { bar.addEventListener("click", function () { apply(false); save(id, false, ver); }); }
 });
 } catch (e) { /* 失敗時は畳まず通常表示 */ }
