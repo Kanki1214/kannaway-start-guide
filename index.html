@@ -986,16 +986,24 @@ body{font-size:17.5px;font-weight:600}
 <p class="zoom-warn"><span class="h-line">⚠️ フルネーム表示での参加が必須です</span><span class="h-line">（ニックネームやあだ名では入室できません）。</span><span class="h-line">原則お顔出しが基本になります。</span></p>
 </section>
 
-<div style="margin-top:22px;background:var(--green-soft);border:1px solid var(--green);border-radius:18px;padding:18px 16px;text-align:center">
+<div class="done-block" id="manga" data-ver="1" style="margin-top:22px">
+<button type="button" class="done-bar" aria-expanded="true">📖 漫画『CBDってナニ？』（済み）タップで開く</button>
+<div style="background:var(--green-soft);border:1px solid var(--green);border-radius:18px;padding:18px 16px;text-align:center">
 <p style="font-weight:900;color:var(--green-deep);font-size:1.02rem"><span class="h-line">📖 漫画でわかる</span><span class="h-line">『CBDってナニ？』</span></p>
 <p style="margin-top:8px;font-size:.9rem;line-height:1.8"><span class="h-line">CBDのことが、漫画で楽しくわかるよ。</span><span class="h-line">絵本みたいにページをめくって読んでね。</span></p>
 <a class="btn" href="cbd-manga/">📖 めくって読む <span class="btn-ext">›</span></a>
+<button type="button" class="done-btn">✅ 読んだ！</button>
+</div>
 </div>
 
-<div style="margin-top:22px;background:var(--green-soft);border:1px solid var(--green);border-radius:18px;padding:18px 16px;text-align:center">
+<div class="done-block" id="reasons" data-ver="1" style="margin-top:22px">
+<button type="button" class="done-bar" aria-expanded="true">🌿 7つの理由（済み）タップで開く</button>
+<div style="background:var(--green-soft);border:1px solid var(--green);border-radius:18px;padding:18px 16px;text-align:center">
 <p style="font-weight:900;color:var(--green-deep);font-size:1.02rem"><span class="h-line">🌿 Kannawayが選ばれる</span><span class="h-line">7つの理由</span></p>
 <p style="margin-top:8px;font-size:.9rem;line-height:1.8"><span class="h-line">キャナウェイの製品が選ばれる理由を</span><span class="h-line">まとめた冊子だよ。</span><span class="h-line">ページをめくって読んでね。</span></p>
 <a class="btn" href="7reasons/">📖 めくって読む <span class="btn-ext">›</span></a>
+<button type="button" class="done-btn">✅ 読んだ！</button>
+</div>
 </div>
 
 <div class="done-block" id="catalog" data-ver="1" style="margin-top:22px">
@@ -1453,7 +1461,7 @@ if(b){b.classList.add("show");}
    旧形式の保存値（"1" / "0"）はバージョンなしとして扱い、開いた状態に戻す。 */
 (function(){
 try {
-var ids = ["intro", "step1", "step1", "movie3", "hakokai", "refs", "catalog", "step3", "step4", "step5", "videos"];
+var ids = ["intro", "step1", "step1", "movie3", "hakokai", "manga", "reasons", "refs", "catalog", "step3", "step4", "step5", "videos"];
 function load(id, ver) {
 try {
 if (!window.localStorage) { return false; }
