@@ -180,6 +180,9 @@ align-items: center;
 justify-content: center;
 }
 .flow-arrow { margin-left: auto; color: var(--gold); font-size: 13px;}
+.flow a.flow-done { color: var(--ink-soft); }
+.flow a.flow-done .flow-num { background: var(--green); color: #fff; }
+.flow a.flow-done .flow-arrow { color: var(--green); }
 
 /* ---------- Step cards ---------- */
 .step {
@@ -836,12 +839,12 @@ body{font-size:17.5px;font-weight:600}
 <nav class="flow" aria-label="スタートの流れ">
 <h2>🌱 スタートの流れ</h2>
 <ol>
-<li><a href="#intro"><span class="flow-num">!</span>まずはマイページに入りましょう<span class="flow-arrow">›</span></a></li>
-<li><a href="#step1"><span class="flow-num">1</span>グループLINEに参加しましょう<span class="flow-arrow">›</span></a></li>
-<li><a href="#step2"><span class="flow-num">2</span>製品について知りましょう<span class="flow-arrow">›</span></a></li>
-<li><a href="#step3"><span class="flow-num">3</span><span><span class="h-line">スピリチュアルな面からみた</span><span class="h-line">製品の使い方</span></span><span class="flow-arrow">›</span></a></li>
-<li><a href="#step4"><span class="flow-num">4</span>報酬プランを知りましょう<span class="flow-arrow">›</span></a></li>
-<li><a href="#step5"><span class="flow-num">5</span>スマートシップについて<span class="flow-arrow">›</span></a></li>
+<li><a href="#intro" data-flow="intro"><span class="flow-num">!</span>まずはマイページに入りましょう<span class="flow-arrow">›</span></a></li>
+<li><a href="#step1" data-flow="step1"><span class="flow-num">1</span>グループLINEに参加しましょう<span class="flow-arrow">›</span></a></li>
+<li><a href="#step2" data-flow="step2"><span class="flow-num">2</span>製品について知りましょう<span class="flow-arrow">›</span></a></li>
+<li><a href="#step3" data-flow="step3"><span class="flow-num">3</span><span><span class="h-line">スピリチュアルな面からみた</span><span class="h-line">製品の使い方</span></span><span class="flow-arrow">›</span></a></li>
+<li><a href="#step4" data-flow="step4"><span class="flow-num">4</span>報酬プランを知りましょう<span class="flow-arrow">›</span></a></li>
+<li><a href="#step5" data-flow="step5"><span class="flow-num">5</span>スマートシップについて<span class="flow-arrow">›</span></a></li>
 <li><a href="#keita"><span class="flow-num">♥</span>最後に、神吉けい太さんの動画<span class="flow-arrow">›</span></a></li>
 </ol>
 </nav>
@@ -1765,6 +1768,42 @@ if(l2){l2.textContent="私が順番に案内するから、";}
 if(l3){l3.textContent="一緒に進めていこうね🌿";}
 if(w){w.innerHTML="<span class=\"h-line\">キャナウェイへようこそ😊</span><span class=\"h-line\">ご登録ありがとうございます。</span>";}
 document.title="キャナウェイ スタートガイド";
+}
+}
+apply();
+document.addEventListener("click",function(e){
+var c=e.target&&e.target.classList;
+if(c&&(c.contains("done-btn")||c.contains("done-bar"))){setTimeout(apply,80);}
+});
+}catch(e){}
+})();
+</script>
+<script>
+/* スタートの流れ: 畳み終わったステップに✓を付ける（2026-12-23 Kankiの希望） */
+(function(){
+try{
+function ls(k){try{return window.localStorage?localStorage.getItem(k):null;}catch(e){return null;}}
+function isDone(id){
+var sec=document.getElementById(id);
+var ver=sec?parseInt(sec.getAttribute("data-ver")||"1",10):1;
+if(!(ver>0)){ver=1;}
+var m=/^v(\d+)$/.exec(ls("sg-done-"+id)||"");
+return !!m&&parseInt(m[1],10)>=ver;
+}
+var MAP={intro:["intro"],step1:["step1"],step2:["movie3","hakokai","manga","reasons","catalog","refs"],step3:["step3"],step4:["step4"],step5:["step5"]};
+function apply(){
+var links=document.querySelectorAll(".flow a[data-flow]");
+for(var i=0;i<links.length;i++){
+var key=links[i].getAttribute("data-flow");
+var blocks=MAP[key]||[];
+var done=blocks.length>0;
+for(var j=0;j<blocks.length;j++){if(!isDone(blocks[j])){done=false;break;}}
+links[i].classList.toggle("flow-done",done);
+var num=links[i].querySelector(".flow-num");
+if(num){
+if(!num.getAttribute("data-orig")){num.setAttribute("data-orig",num.textContent);}
+num.textContent=done?"\u2713":num.getAttribute("data-orig");
+}
 }
 }
 apply();
