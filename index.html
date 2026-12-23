@@ -831,6 +831,20 @@ body{font-size:17.5px;font-weight:600}
 <button type="button" id="name-edit" style="background:#fff;color:var(--green-deep);border:1.5px solid var(--green);border-radius:999px;padding:7px 16px;font-size:.85rem;font-weight:800;cursor:pointer">変更する</button>
 <button type="button" id="name-clear" style="background:#fff;color:var(--ink-soft);border:1.5px solid var(--gold);border-radius:999px;padding:7px 16px;font-size:.85rem;font-weight:800;cursor:pointer;margin-left:6px">削除する</button>
 </div>
+<div id="birthday-box" style="margin-top:12px">
+<p style="font-weight:800;margin:0 0 6px">🎂 お誕生日<span class="new-badge" data-new="2026-12-24">NEW</span></p>
+<div id="birthday-form">
+<select id="birthday-month" aria-label="お誕生日の月" style="border:1.5px solid var(--green);border-radius:999px;padding:9px 10px;font-size:.95rem;background:#fff;color:var(--ink)"></select> 月
+<select id="birthday-day" aria-label="お誕生日の日" style="border:1.5px solid var(--green);border-radius:999px;padding:9px 10px;font-size:.95rem;background:#fff;color:var(--ink)"></select> 日
+<button type="button" id="birthday-save" style="background:var(--green);color:#fff;border:none;border-radius:999px;padding:10px 18px;font-size:.9rem;font-weight:800;cursor:pointer;margin-left:6px">保存する</button>
+<p style="margin:6px 0 0;font-size:.78rem;line-height:1.6;color:var(--ink-soft)">お誕生日も、このスマホの中だけに保存されます。当日は、ちょすがお祝いするよ🎂</p>
+</div>
+<div id="birthday-saved" style="display:none">
+<p id="birthday-saved-line" style="margin:0 0 6px;font-size:.92rem;line-height:1.7"></p>
+<button type="button" id="birthday-edit" style="background:#fff;color:var(--green-deep);border:1.5px solid var(--green);border-radius:999px;padding:7px 16px;font-size:.85rem;font-weight:800;cursor:pointer">変更する</button>
+<button type="button" id="birthday-clear" style="background:#fff;color:var(--ink-soft);border:1.5px solid var(--gold);border-radius:999px;padding:7px 16px;font-size:.85rem;font-weight:800;cursor:pointer;margin-left:6px">削除する</button>
+</div>
+</div>
 <hr style="border:none;border-top:1px dashed var(--gold);margin:10px 0" />
 <p style="font-weight:800;margin:0 0 4px">🌿 季節の便り<span class="new-badge" data-new="2026-12-24">NEW</span></p>
 <p id="sekki-line" style="margin:0;font-size:.9rem;line-height:1.7;color:var(--green-deep)"></p>
@@ -1663,6 +1677,7 @@ fl.textContent=stage+" "+note;}
 
 /* 時間帯の挨拶（名前入り対応・2026-12-23） */
 function greetText(){var hr=now.getHours(); var nm=cleanName(ls("sg-name")||""); var pre=nm?(nm+"さん、"):"";
+if(isBirthdayToday())return pre+"お誕生日おめでとう🎂";
 if(hr>=5&&hr<11)return pre+"おはよう！ちょすだよ";
 if(hr>=17&&hr<23)return pre+"今日もおつかれさま。ちょすだよ";
 if(hr>=23||hr<5)return pre+"こんばんは。ちょすだよ";
@@ -1750,7 +1765,7 @@ document.body.appendChild(wrap);})();
 /* 季節の被り物 */
 var HATS={1:"🎍",2:"💝",3:"🌸",4:"🌷",5:"🎏",6:"☂️",7:"🌻",8:"🍉",9:"🌕",10:"🎃",11:"🍁",12:"🎅"};
 if(heroImg&&heroImg.parentElement){heroImg.parentElement.style.position='relative';
-var hat=document.createElement('span'); hat.textContent=HATS[now.getMonth()+1]||"";
+var hat=document.createElement('span'); hat.textContent=isBirthdayToday()?"🎂":(HATS[now.getMonth()+1]||"");
 hat.style.cssText='position:absolute;top:24px;left:calc(50% + 30px);font-size:32px;transform:rotate(12deg);pointer-events:none';
 heroImg.parentElement.appendChild(hat);}
 /* 名前で呼ぶ挨拶（2026-12-23） */
@@ -1758,11 +1773,11 @@ function lsDel(k){try{if(window.localStorage){localStorage.removeItem(k);}}catch
 function cleanName(v){v=(v||"").replace(/^\s+|\s+$/g,""); while(v.length>2&&v.slice(-2)==="さん"){v=v.slice(0,-2);} return v;}
 var nameCollapsed=false;
 function refreshNameUI(){var nm=cleanName(ls("sg-name")||"");
-var form=document.getElementById('name-form'), saved=document.getElementById('name-saved'), inp=document.getElementById('name-input'), line=document.getElementById('name-saved-line'), bar=document.getElementById('name-bar'), head=document.getElementById('name-heading');
+var form=document.getElementById('name-form'), saved=document.getElementById('name-saved'), inp=document.getElementById('name-input'), line=document.getElementById('name-saved-line'), bar=document.getElementById('name-bar'), head=document.getElementById('name-heading'), bb=document.getElementById('birthday-box');
 if(nm){if(line)line.textContent="「"+nm+"」さんって呼ぶね💌 トップの挨拶を見てみてね"; if(inp)inp.value=nm;
-if(nameCollapsed){if(bar){bar.style.display='block'; bar.setAttribute('aria-expanded','false');} if(head)head.style.display='none'; if(form)form.style.display='none'; if(saved)saved.style.display='none';}
-else{if(bar)bar.style.display='none'; if(head)head.style.display='block'; if(form)form.style.display='none'; if(saved)saved.style.display='block';}}
-else{nameCollapsed=false; if(bar)bar.style.display='none'; if(head)head.style.display='block'; if(form)form.style.display='block'; if(saved)saved.style.display='none';}}
+if(nameCollapsed){if(bar){bar.style.display='block'; bar.setAttribute('aria-expanded','false');} if(head)head.style.display='none'; if(form)form.style.display='none'; if(saved)saved.style.display='none'; if(bb)bb.style.display='none';}
+else{if(bar)bar.style.display='none'; if(head)head.style.display='block'; if(form)form.style.display='none'; if(saved)saved.style.display='block'; if(bb)bb.style.display='block';}}
+else{nameCollapsed=false; if(bar)bar.style.display='none'; if(head)head.style.display='block'; if(form)form.style.display='block'; if(saved)saved.style.display='none'; if(bb)bb.style.display='block';}}
 var nameBar=document.getElementById('name-bar');
 if(nameBar){nameBar.addEventListener('click',function(){nameCollapsed=!nameCollapsed; refreshNameUI();});}
 var nameSaveBtn=document.getElementById('name-save');
@@ -1773,6 +1788,28 @@ var nameClearBtn=document.getElementById('name-clear');
 if(nameClearBtn){nameClearBtn.addEventListener('click',function(){lsDel("sg-name"); var inp=document.getElementById('name-input'); if(inp)inp.value=""; applyGreet(); refreshNameUI();});}
 nameCollapsed=!!cleanName(ls("sg-name")||"");
 refreshNameUI();
+/* お誕生日のお祝い（2026-12-23） */
+function getBirthday(){var v=ls("sg-birthday")||""; var m=/^(\d{2})-(\d{2})$/.exec(v); if(!m)return null; var mo=parseInt(m[1],10), dy=parseInt(m[2],10); if(mo<1||mo>12||dy<1||dy>31)return null; return {m:mo,d:dy};}
+function isBirthdayToday(){var b=getBirthday(); return !!b&&b.m===(now.getMonth()+1)&&b.d===now.getDate();}
+var bdayPrevLines=null;
+function applyBirthdayHero(){if(!isBirthdayToday())return; var l2=document.getElementById('hero-line2'), l3=document.getElementById('hero-line3'); if(!l2||!l3)return; if(!bdayPrevLines)bdayPrevLines=[l2.textContent,l3.textContent]; l2.textContent="今日は特別な日だね。"; l3.textContent="素敵な一年になりますように💓";}
+function restoreBirthdayHero(){if(bdayPrevLines){var l2=document.getElementById('hero-line2'), l3=document.getElementById('hero-line3'); if(l2)l2.textContent=bdayPrevLines[0]; if(l3)l3.textContent=bdayPrevLines[1]; bdayPrevLines=null;}}
+setTimeout(applyBirthdayHero,0);
+document.addEventListener("click",function(e){var c=e.target&&e.target.classList; if(c&&(c.contains("done-btn")||c.contains("done-bar"))){setTimeout(applyBirthdayHero,160);}});
+var bMonthEl=document.getElementById('birthday-month'), bDayEl=document.getElementById('birthday-day');
+function fillBirthdayDays(mo,keep){if(!bDayEl)return; var max=[31,29,31,30,31,30,31,31,30,31,30,31][mo-1]||31; var cur=keep||bDayEl.value||"1"; bDayEl.innerHTML=""; for(var d=1;d<=max;d++){var o=document.createElement('option'); o.value=String(d); o.textContent=String(d); bDayEl.appendChild(o);} bDayEl.value=String(Math.min(parseInt(cur,10)||1,max));}
+if(bMonthEl){bMonthEl.innerHTML=""; for(var mi=1;mi<=12;mi++){var om=document.createElement('option'); om.value=String(mi); om.textContent=String(mi); bMonthEl.appendChild(om);} bMonthEl.addEventListener('change',function(){fillBirthdayDays(parseInt(bMonthEl.value,10)||1);});}
+fillBirthdayDays(1);
+function refreshBirthdayUI(){var b=getBirthday(); var bf=document.getElementById('birthday-form'), bs=document.getElementById('birthday-saved'), bl=document.getElementById('birthday-saved-line');
+if(b){if(bl)bl.textContent="🎂 お誕生日は"+b.m+"月"+b.d+"日だね。当日はちょすがお祝いするよ"; if(bf)bf.style.display='none'; if(bs)bs.style.display='block'; if(bMonthEl)bMonthEl.value=String(b.m); fillBirthdayDays(b.m,String(b.d)); if(bDayEl)bDayEl.value=String(b.d);}
+else{if(bf)bf.style.display='block'; if(bs)bs.style.display='none';}}
+var bSaveBtn=document.getElementById('birthday-save');
+if(bSaveBtn){bSaveBtn.addEventListener('click',function(){var mo=bMonthEl?parseInt(bMonthEl.value,10):0, dy=bDayEl?parseInt(bDayEl.value,10):0; if(!(mo>=1&&mo<=12&&dy>=1&&dy<=31))return; lsSet("sg-birthday",(mo<10?"0":"")+mo+"-"+(dy<10?"0":"")+dy); refreshBirthdayUI(); applyGreet(); if(isBirthdayToday()){applyBirthdayHero();}else{restoreBirthdayHero();}});}
+var bEditBtn=document.getElementById('birthday-edit');
+if(bEditBtn){bEditBtn.addEventListener('click',function(){var b=getBirthday(); var bf=document.getElementById('birthday-form'), bs=document.getElementById('birthday-saved'); if(bf)bf.style.display='block'; if(bs)bs.style.display='none'; if(b){if(bMonthEl)bMonthEl.value=String(b.m); fillBirthdayDays(b.m,String(b.d)); if(bDayEl)bDayEl.value=String(b.d);}});}
+var bClearBtn=document.getElementById('birthday-clear');
+if(bClearBtn){bClearBtn.addEventListener('click',function(){lsDel("sg-birthday"); refreshBirthdayUI(); applyGreet(); restoreBirthdayHero();});}
+refreshBirthdayUI();
 /* 今日の小さな一歩（2026-12-23） */
 var STEP_TASKS=["お水を一杯、ゆっくり飲もう","大切な人に「ありがとう」を言おう","窓を開けて、深呼吸を3回しよう","今日よかったことを、ひとつ思い出そう","肩と首を、ゆっくり回そう","好きな飲み物を、自分にごちそうしよう","外に出て、空を見上げてみよう","机の上を、ひとつだけ片づけよう","自分の体に「いつもありがとう」と言おう","誰かの良いところを、ひとつ見つけよう","早めにお風呂に入って、温まろう","今日の夕食に、緑の野菜をひとつ足そう","スマホを置いて、5分ぼーっとしよう","寝る前に、明日楽しみなことをひとつ考えよう"];
 var stepDays=[]; try{stepDays=JSON.parse(ls("sg-step-days")||"[]");}catch(e){stepDays=[];}
