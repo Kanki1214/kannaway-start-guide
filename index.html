@@ -1655,6 +1655,7 @@ var dn=document.getElementById('quiz-stamp-done'); if(dn){if(st.length>=QUIZ.len
 function stampQuiz(){var st=getStamps(); if(typeof qidx!=="undefined"&&st.indexOf(qidx)<0){st.push(qidx); lsSet("sg-quiz-stamps",JSON.stringify(st));} renderStamps();}
 renderStamps();
 /* 花 */
+function renderFlower(){
 var FLOWER_IDS=["intro","step1","movie3","hakokai","manga","reasons","catalog","refs","step3","step4","step5","videos"]; /* 畳める全12ブロック（2026-12-23 漫画・7つの理由も含めて統一） */
 var done=0; FLOWER_IDS.forEach(function(id){var sec=document.getElementById(id); var ver=sec?parseInt(sec.getAttribute("data-ver")||"1",10):1; if(!(ver>0)){ver=1;} var m=/^v(\d+)$/.exec(ls("sg-done-"+id)||""); if(m&&parseInt(m[1],10)>=ver){done++;}});
 var blooms=parseInt(ls("sg-blooms")||"0",10); if(!(blooms>=0)){blooms=0;}
@@ -1695,6 +1696,9 @@ else if(blooms===3){stage="🌸🌸 3回目の満開です！";note="今度は�
 else{stage="🌸🌸 "+blooms+"回目の満開です！";note="金色の花が咲いたよ。いつもありがとう💓";}
 if(done<FLOWER_IDS.length&&cycle>=2){note="（"+cycle+"周目）"+note;}
 fl.textContent=stage+" "+note;}
+}
+renderFlower();
+document.addEventListener("click",function(e){var c=e.target&&e.target.classList;if(c&&(c.contains("done-btn")||c.contains("done-bar"))){setTimeout(renderFlower,150);}});
 
 /* 時間帯の挨拶（名前入り対応・2026-12-23） */
 function greetText(){var hr=now.getHours(); var nm=cleanName(ls("sg-name")||""); var pre=nm?(nm+"さん、"):"";
