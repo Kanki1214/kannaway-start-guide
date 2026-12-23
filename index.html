@@ -858,6 +858,10 @@ body{font-size:17.5px;font-weight:600}
 <h2>📢 ちょすからのお知らせ<span class="new-badge" data-new="2026-12-19">NEW</span></h2>
 <div class="notice-list">
 <!-- お知らせは新しいものをこの下に、上から追加していく -->
+<article class="notice-item" data-monthend="1">
+<span class="notice-date">月末のお知らせ</span>
+<p><span class="h-line">もうすぐ月が変わります🌙</span><span class="h-line">パスワードも来月分に変わります。</span><span class="h-line">来月のパスワードをゲットしておかないと、</span><span class="h-line">来月から入れなくなっちゃうので、</span><span class="h-line">ご紹介者様に確認しておいてくださいね😊</span></p>
+</article>
 <article class="notice-item" data-seminar="2026-12-26" data-pub="2026-12-24">
 <span class="notice-date">2026.12.24</span>
 <p><span class="h-line">急きょ、12月26日（土）夜に</span><span class="h-line">東京・国立でセミナーが</span><span class="h-line">開催されることになりました✨</span><span class="h-line">ロバート社長も参加されます。</span><span class="h-line">カレンダーの26日をタップして</span><span class="h-line">ご覧ください😊</span></p>
@@ -869,10 +873,6 @@ body{font-size:17.5px;font-weight:600}
 <article class="notice-item">
 <span class="notice-date">2026.12.24</span>
 <p><span class="h-line">おすすめ動画は、</span><span class="h-line">これから少しずつ</span><span class="h-line">追加していきます🎬</span><span class="h-line">新しい動画には🆕がつきます。</span><span class="h-line">楽しみにしていてくださいね😊</span></p>
-</article>
-<article class="notice-item">
-<span class="notice-date">2026.12.19</span>
-<p><span class="h-line">パスワードは</span><span class="h-line">毎月変わるようになりました。</span><span class="h-line">来月のパスワードは、</span><span class="h-line">ご紹介者様にご確認ください😊</span></p>
 </article>
 </div>
 </section>
@@ -890,6 +890,8 @@ var dPub=Math.round((today-parseD(it.getAttribute('data-pub')))/86400000);
 var show=(dPub>=0&&dPub<=6)||(dSem>=0&&dSem<=5);
 it.style.display=show?'':'none';
 });
+var meItems=document.querySelectorAll('.notice-item[data-monthend]');
+meItems.forEach(function(it){it.style.display=(now.getDate()>=25)?'':'none';});
 }catch(e){}
 })();
 </script>
