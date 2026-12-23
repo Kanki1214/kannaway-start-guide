@@ -705,7 +705,7 @@ body{font-size:17.5px;font-weight:600}
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
 <div class="gate-card">
 <img class="gate-chosu" src="assets/chosu-wave.png" alt="手を振るちょす" />
-<h1>キャナウェイ<br />スタートガイド</h1>
+<h1 id="hero-title">キャナウェイ<br />スタートガイド</h1>
 <p class="gate-sub">〜 はじめてのオリエンテーション 〜</p>
 <p class="gate-new" data-new="2026-12-20">🆕 新しい動画が近日追加されます🎬</p>
 <p id="gate-notice" style="margin:14px 0 0;background:var(--gold-soft);border:1px solid var(--gold);border-radius:14px;padding:10px 12px;font-size:.78rem;line-height:1.8;color:var(--ink);text-align:center"><span class="h-line">🌿 このLPは、人から人へ、</span><span class="h-line">手渡しでつないでいくものです。</span><br /><span class="h-line">グループLINEなどへの</span><span class="h-line">貼り付けはご遠慮いただき、</span><span class="h-line">ご紹介者様から直接受け取り、</span><span class="h-line">新しい仲間の方へも</span><span class="h-line">直接お渡しください。</span><span style="display:block;margin-top:14px"><span class="h-line">このLPは、</span><span class="h-line">大切なものばかりを詰め込んだ宝箱です。</span><span class="h-line">グループ専用のページですので、</span><span class="h-line">グループでない方へ</span><span class="h-line">LPごとお渡しするのは、</span><span class="h-line">お控えくださいますようお願いいたします。</span><span class="h-line">どうか大事にしていただけたら嬉しいです💓</span></span><span style="display:block;margin-top:14px;background:#fdf1ec;border:1.5px solid #d97757;border-radius:12px;padding:12px 10px;color:#a63d2a;font-weight:700"><span class="h-line">許可なくグループの外部に</span><span class="h-line">出てしまった事が分かった時点で、</span><span class="h-line">このLPと、みなさまとの信頼を守るため、</span><span class="h-line">このページは閉じさせていただきます。</span></span></p>
@@ -753,14 +753,14 @@ body{font-size:17.5px;font-weight:600}
 <header class="hero">
 <img class="hero-chosu" src="assets/chosu-wave.png" alt="手を振るちょす" />
 <h1>キャナウェイ<br />スタートガイド</h1>
-<p class="hero-sub">〜 はじめてのオリエンテーション 〜</p>
+<p class="hero-sub" id="hero-sub">〜 はじめてのオリエンテーション 〜</p>
 <div class="guide guide-center">
 <div class="bubble bubble-center">
 <span class="bubble-who">ちょす</span>
-<span class="h-line" id="hero-greet">こんにちは、ちょすだよ！</span><span class="h-line">私が順番に案内するから、</span><span class="h-line">一緒に進めていこうね🌿</span>
+<span class="h-line" id="hero-greet">こんにちは、ちょすだよ！</span><span class="h-line" id="hero-line2">私が順番に案内するから、</span><span class="h-line" id="hero-line3">一緒に進めていこうね🌿</span>
 </div>
 </div>
-<p class="hero-welcome"><span class="h-line">キャナウェイへようこそ😊</span><span class="h-line">ご登録ありがとうございます。</span></p>
+<p class="hero-welcome" id="hero-welcome"><span class="h-line">キャナウェイへようこそ😊</span><span class="h-line">ご登録ありがとうございます。</span></p>
 <p id="season-label" style="margin:10px auto 0;font-size:.95rem;font-weight:700;color:var(--green-deep)"></p>
 </header>
 
@@ -1715,5 +1715,43 @@ window.addEventListener('scroll',checkBottom,{passive:true}); checkBottom();
 })();
 </script>
 <script data-goatcounter="https://kannaway-start-guide.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+/* 全ブロック完了でヒーローの名前が「マイガイド」に変わる（2026-12-23 Kankiの希望） */
+(function(){
+try{
+var IDS=["intro","step1","movie3","hakokai","refs","catalog","step3","step4","step5","videos"];
+function ls(k){try{return window.localStorage?localStorage.getItem(k):null;}catch(e){return null;}}
+function countDone(){var n=0;for(var i=0;i<IDS.length;i++){var id=IDS[i];var sec=document.getElementById(id);var ver=sec?parseInt(sec.getAttribute("data-ver")||"1",10):1;if(!(ver>0)){ver=1;}var m=/^v(\d+)$/.exec(ls("sg-done-"+id)||"");if(m&&parseInt(m[1],10)>=ver){n++;}}return n;}
+function apply(){
+var done=countDone()>=IDS.length;
+var t=document.getElementById("hero-title");
+var sub=document.getElementById("hero-sub");
+var l2=document.getElementById("hero-line2");
+var l3=document.getElementById("hero-line3");
+var w=document.getElementById("hero-welcome");
+if(done){
+if(t){t.innerHTML="キャナウェイ<br />マイガイド";}
+if(sub){sub.textContent="〜 あなたの毎日に寄り添うガイド 〜";}
+if(l2){l2.textContent="全部読んでくれて、ありがとう💓";}
+if(l3){l3.textContent="ここは、あなたのマイガイドだよ🌿";}
+if(w){w.innerHTML="<span class=\"h-line\">いつもありがとうございます😊</span><span class=\"h-line\">これからも一緒に進もうね。</span>";}
+document.title="キャナウェイ マイガイド";
+}else{
+if(t){t.innerHTML="キャナウェイ<br />スタートガイド";}
+if(sub){sub.textContent="〜 はじめてのオリエンテーション 〜";}
+if(l2){l2.textContent="私が順番に案内するから、";}
+if(l3){l3.textContent="一緒に進めていこうね🌿";}
+if(w){w.innerHTML="<span class=\"h-line\">キャナウェイへようこそ😊</span><span class=\"h-line\">ご登録ありがとうございます。</span>";}
+document.title="キャナウェイ スタートガイド";
+}
+}
+apply();
+document.addEventListener("click",function(e){
+var c=e.target&&e.target.classList;
+if(c&&(c.contains("done-btn")||c.contains("done-bar"))){setTimeout(apply,80);}
+});
+}catch(e){}
+})();
+</script>
 </body>
 </html>
