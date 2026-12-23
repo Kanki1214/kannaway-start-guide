@@ -753,8 +753,6 @@ body{font-size:17.5px;font-weight:600}
 <!-- ===== Hero ===== -->
 <header class="hero">
 <img class="hero-chosu" src="assets/chosu-wave.png" alt="手を振るちょす" />
-<p style="margin:6px 0 0;font-size:.8rem;color:var(--ink-soft)">👆 ちょすをタップしてみてね<span class="new-badge" data-new="2026-12-24">NEW</span></p>
-<div id="chosu-pop" style="display:none;margin:10px auto 2px;max-width:330px;background:#fff;border:1.5px solid var(--gold);border-radius:16px;padding:10px 16px;font-size:.95rem;line-height:1.7;box-shadow:var(--shadow)"></div>
 <h1 id="hero-title">キャナウェイ<br />スタートガイド</h1>
 <p class="hero-sub" id="hero-sub">〜 はじめてのオリエンテーション 〜</p>
 <div class="guide guide-center">
@@ -1729,23 +1727,6 @@ gb.disabled=false; gb.textContent='ガチャをまわす';}},75);});}
 var FACES=["assets/chosu-wave.png","assets/chosu-smile.png","assets/chosu-thumb.png","assets/chosu-heart.png","assets/chosu-cheer.png","assets/chosu-surprise.png","assets/chosu-calm.png"];
 var heroImg=document.querySelector('.hero-chosu');
 if(heroImg){heroImg.src=FACES[doy%FACES.length];}
-/* ちょすタップ（2026-12-23） */
-var CHEERS=["今日も来てくれてありがとう💓","あなたの笑顔が、みんなの元気だよ","小さな一歩、えらいね。その調子！","深呼吸して、ふーっと力を抜いてね","今日のあなたも、とっても素敵だよ","困ったら、いつでもここに来てね","ありがとうの気持ち、届いてるよ","無理しないでね。あなたのペースで大丈夫","いいこと、きっとあるよ。楽しみにしててね","仲間がいるから、心強いね","今日もよく来てくれたね。嬉しいな","あなたの体験は、誰かの宝物だよ","笑顔でいこうね。福が寄ってくるよ","私はいつも、ここで待ってるよ🌿"];
-if(heroImg){var cst=document.createElement('style');
-cst.textContent='@keyframes sgbounce{0%{transform:translateY(0)}30%{transform:translateY(-16px)}55%{transform:translateY(0)}75%{transform:translateY(-7px)}100%{transform:translateY(0)}}@keyframes sgfloatup{0%{opacity:0;transform:translateY(6px) scale(.7)}20%{opacity:1}100%{opacity:0;transform:translateY(-64px) scale(1.15)}}@keyframes sgpop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}';
-document.head.appendChild(cst);
-heroImg.style.cursor='pointer';
-if(heroImg.parentElement){heroImg.parentElement.style.position='relative';}
-var popEl=document.getElementById('chosu-pop'), popTimer=null;
-heroImg.addEventListener('click',function(){
-heroImg.style.animation='none'; void heroImg.offsetWidth; heroImg.style.animation='sgbounce .6s ease';
-if(popEl){popEl.textContent="💬 "+CHEERS[doy%CHEERS.length]; popEl.style.display='block'; popEl.style.animation='sgpop .4s ease';
-if(popTimer){clearTimeout(popTimer);} popTimer=setTimeout(function(){popEl.style.display='none';},4200);}
-var host=heroImg.parentElement;
-if(host){for(var hi=0;hi<5;hi++){var hs=document.createElement('span'); hs.textContent='💗';
-hs.style.cssText='position:absolute;top:118px;left:calc(50% + '+(Math.floor(Math.random()*121)-60)+'px);font-size:'+(16+Math.floor(Math.random()*12))+'px;pointer-events:none;z-index:5;animation:sgfloatup 1.6s ease-out forwards';
-host.appendChild(hs); (function(el){setTimeout(function(){if(el.parentNode){el.parentNode.removeChild(el);}},1750);})(hs);}}
-});}
 /* 季節の舞う演出 */
 (function(){var MON=now.getMonth()+1; var conf;
 if(MON===12||MON<=2){conf={c:'#ffffff',bg:'rgba(255,255,255,.9)',petal:false,shadow:true};}
