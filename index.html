@@ -631,8 +631,11 @@ white-space: nowrap;
 .zoom-warn { margin-top: 8px; font-size: .8rem; line-height: 1.7; color: #c0562f; font-weight: 700; }
 
 /* ===== トップに戻るボタン ===== */
-.topbtn { position: fixed; right: 14px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: rgba(93, 138, 78, 0.92); color: #fff; text-decoration: none; font-size: 15px; line-height: 1.1; box-shadow: 0 4px 14px rgba(74, 63, 42, 0.25); }
-.topbtn small { font-size: 9px; font-weight: 700; }
+.topbtn { position: fixed; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 60; display: flex; flex-direction: column; align-items: center; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.topbtn img { width: 62px; height: 62px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 4px 14px rgba(74, 63, 42, 0.28); display: block; background: #fdf6ec; animation: topbtn-bob 3s ease-in-out infinite; }
+.topbtn-label { margin-top: -12px; position: relative; background: var(--green); color: #fff; font-size: 10.5px; font-weight: 800; padding: 3px 11px; border-radius: 999px; box-shadow: 0 3px 8px rgba(74, 63, 42, 0.25); letter-spacing: .02em; }
+@keyframes topbtn-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+.topbtn:active img { transform: scale(.94); }
 
 /* ===== 済んだステップを畳む ===== */
 .done-btn { display: block; width: 100%; margin-top: 18px; min-height: 52px; border: none; border-radius: 999px; background: var(--green); color: #fff; font-size: 16.5px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(93, 138, 78, .35); }
@@ -1209,7 +1212,7 @@ body{font-size:17.5px;font-weight:600}
 <footer>
 <p>制作者：<a href="https://kanki1214.github.io/kanki-card/" target="_blank" rel="noopener">神吉弘子（HIROKO KANKI）</a></p>
 </footer>
-<a class="topbtn" href="#" aria-label="トップに戻る">↑<small>トップ</small></a>
+<a class="topbtn" href="#" aria-label="トップに戻る"><img src="assets/chosu-topbtn.png" alt="" /><span class="topbtn-label">↑ トップへ</span></a>
 </div>
 
 <script>
