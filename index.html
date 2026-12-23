@@ -1775,7 +1775,7 @@ var nameCollapsed=false;
 function refreshNameUI(){var nm=cleanName(ls("sg-name")||"");
 var form=document.getElementById('name-form'), saved=document.getElementById('name-saved'), inp=document.getElementById('name-input'), line=document.getElementById('name-saved-line'), bar=document.getElementById('name-bar'), head=document.getElementById('name-heading'), bb=document.getElementById('birthday-box');
 if(nm){if(line)line.textContent="「"+nm+"」さんって呼ぶね💌 トップの挨拶を見てみてね"; if(inp)inp.value=nm;
-if(nameCollapsed){if(bar){bar.style.display='block'; bar.setAttribute('aria-expanded','false');} if(head)head.style.display='none'; if(form)form.style.display='none'; if(saved)saved.style.display='none'; if(bb)bb.style.display='none';}
+if(nameCollapsed){if(bar){bar.style.display='block'; bar.setAttribute('aria-expanded','false');} if(head)head.style.display='none'; if(form)form.style.display='none'; if(saved)saved.style.display='none'; if(bb)bb.style.display='block';}
 else{if(bar)bar.style.display='none'; if(head)head.style.display='block'; if(form)form.style.display='none'; if(saved)saved.style.display='block'; if(bb)bb.style.display='block';}}
 else{nameCollapsed=false; if(bar)bar.style.display='none'; if(head)head.style.display='block'; if(form)form.style.display='block'; if(saved)saved.style.display='none'; if(bb)bb.style.display='block';}}
 var nameBar=document.getElementById('name-bar');
