@@ -978,8 +978,8 @@ body{font-size:17.5px;font-weight:600}
 </div>
 
 <!-- ===== 毎週水曜Zoomお話会 ===== -->
-<section class="zoom-box">
-<h2><span class="h-line">🌿 毎週水曜日 21:00〜開催</span><span class="h-line">『CBDと麻の素晴らしさ』<span class="new-badge" data-new="2026-12-19" data-days="2">NEW</span><span class="today-badge" id="zoomTodayBadge">本日開催</span></span></h2>
+<section class="zoom-box" id="zoomBox" style="display:none">
+<h2><span class="h-line">🌿 毎週水曜日 21:00〜開催</span><span class="h-line">『CBDと麻の素晴らしさ』<span class="new-badge" id="zoomNewBadge" style="display:none">NEW</span><span class="today-badge" id="zoomTodayBadge">本日開催</span></span></h2>
 <p><span class="h-line">予防医学のスペシャリスト</span><span class="h-line">吉澤社長が、CBDについて</span><span class="h-line">分かりやすく説明いたします。</span><span class="h-line">説明後に質問タイムも</span><span class="h-line">準備しております。</span><span class="h-line">どなたでも参加できますので、</span><span class="h-line">お気軽にご参加ください。</span></p>
 <a class="zoom-btn" href="https://us06web.zoom.us/j/85180121962?pwd=Lsr3xvk0lpLRly8ta41GYRPQWjKI7S.1" target="_blank" rel="noopener">▶ Zoomで参加する</a>
 <p class="zoom-meta">ミーティング ID：851 8012 1962<br />パスコード：369</p>
@@ -1444,12 +1444,21 @@ var limit=parseInt(badges[i].getAttribute("data-days")||"7",10);if(isFinite(diff
 })();
 </script>
 <script>
-/* 本日開催バッジ: Zoomお話会のある水曜日だけ表示する */
+/* Zoomボックスの表示: 毎週火曜〜水曜だけ出す（2026-12-23 Kankiの希望）。火曜はNEWバッジ、水曜は本日開催バッジ */
 (function(){
 try{
-if(new Date().getDay()===3){
+var dow=new Date().getDay();
+if(dow===2||dow===3){
+var box=document.getElementById("zoomBox");
+if(box){box.style.display="";}
+if(dow===2){
+var nb=document.getElementById("zoomNewBadge");
+if(nb){nb.style.display="inline-block";}
+}
+if(dow===3){
 var b=document.getElementById("zoomTodayBadge");
 if(b){b.classList.add("show");}
+}
 }
 }catch(e){}
 })();
