@@ -753,6 +753,8 @@ body{font-size:17.5px;font-weight:600}
 <!-- ===== Hero ===== -->
 <header class="hero">
 <img class="hero-chosu" src="assets/chosu-wave.png" alt="手を振るちょす" />
+<p style="margin:6px 0 0;font-size:.8rem;color:var(--ink-soft)">👆 ちょすをタップしてみてね<span class="new-badge" data-new="2026-12-24">NEW</span></p>
+<div id="chosu-pop" style="display:none;margin:10px auto 2px;max-width:330px;background:#fff;border:1.5px solid var(--gold);border-radius:16px;padding:10px 16px;font-size:.95rem;line-height:1.7;box-shadow:var(--shadow)"></div>
 <h1 id="hero-title">キャナウェイ<br />スタートガイド</h1>
 <p class="hero-sub" id="hero-sub">〜 はじめてのオリエンテーション 〜</p>
 <div class="guide guide-center">
@@ -793,6 +795,10 @@ body{font-size:17.5px;font-weight:600}
 <p id="quiz-q" style="margin:0 0 8px;font-size:.95rem;line-height:1.8"></p>
 <div id="quiz-choices"></div>
 <p id="quiz-result" style="margin:8px 0 0;font-size:.95rem;line-height:1.8"></p>
+<p style="font-weight:800;margin:12px 0 4px">🏅 クイズスタンプ帳<span class="new-badge" data-new="2026-12-24">NEW</span></p>
+<div id="quiz-stamps" style="font-size:1.2rem;letter-spacing:3px;line-height:1.6;color:var(--gold)"></div>
+<p id="quiz-stamp-line" style="margin:2px 0 0;font-size:.9rem;line-height:1.7"></p>
+<p id="quiz-stamp-done" style="display:none;margin:6px 0 0;font-size:.92rem;line-height:1.7;color:var(--green-deep);font-weight:800"></p>
 
 <hr style="border:none;border-top:1px dashed var(--gold);margin:10px 0" />
 <p style="font-weight:800;margin:0 0 6px">🎰 今日のおすすめガチャ</p>
@@ -802,11 +808,31 @@ body{font-size:17.5px;font-weight:600}
 <p style="font-weight:800;margin:0 0 6px">📅 今月のチャレンジ</p>
 <p id="challenge-line" style="margin:0;font-size:.95rem;line-height:1.8"></p>
 <hr style="border:none;border-top:1px dashed var(--gold);margin:10px 0" />
+<p style="font-weight:800;margin:0 0 6px">👣 今日の小さな一歩<span class="new-badge" data-new="2026-12-24">NEW</span></p>
+<p id="step-text" style="margin:0 0 8px;font-size:.95rem;line-height:1.8"></p>
+<button type="button" id="step-btn" style="background:var(--green);color:#fff;border:none;border-radius:999px;padding:10px 26px;font-size:.95rem;font-weight:800;cursor:pointer">できた！</button>
+<p id="step-done-line" style="margin:8px 0 0;font-size:.9rem;line-height:1.7"></p>
+<hr style="border:none;border-top:1px dashed var(--gold);margin:10px 0" />
 <p style="font-weight:800;margin:0 0 6px">🌸 あなたの花</p>
 <div id="flower-art" style="margin:2px 0 4px"></div>
 <p id="flower-line" style="margin:0;font-size:.95rem;line-height:1.8"></p>
 <hr style="border:none;border-top:1px dashed var(--gold);margin:10px 0" />
 <p id="watch-line" style="margin:8px 0 0;font-size:.9rem;line-height:1.7"></p>
+<hr style="border:none;border-top:1px dashed var(--gold);margin:10px 0" />
+<p style="font-weight:800;margin:0 0 6px">💌 名前で呼んでくれる挨拶<span class="new-badge" data-new="2026-12-24">NEW</span></p>
+<div id="name-form">
+<input type="text" id="name-input" placeholder="お名前（例：ひろこ）" maxlength="20" autocomplete="off" style="width:62%;max-width:240px;border:1.5px solid var(--green);border-radius:999px;padding:9px 14px;font-size:.95rem;background:#fff;color:var(--ink)" />
+<button type="button" id="name-save" style="background:var(--green);color:#fff;border:none;border-radius:999px;padding:10px 18px;font-size:.9rem;font-weight:800;cursor:pointer;margin-left:6px">保存する</button>
+<p style="margin:6px 0 0;font-size:.78rem;line-height:1.6;color:var(--ink-soft)">名前はこのスマホの中だけに保存されます</p>
+</div>
+<div id="name-saved" style="display:none">
+<p id="name-saved-line" style="margin:0 0 6px;font-size:.92rem;line-height:1.7"></p>
+<button type="button" id="name-edit" style="background:#fff;color:var(--green-deep);border:1.5px solid var(--green);border-radius:999px;padding:7px 16px;font-size:.85rem;font-weight:800;cursor:pointer">変更する</button>
+<button type="button" id="name-clear" style="background:#fff;color:var(--ink-soft);border:1.5px solid var(--gold);border-radius:999px;padding:7px 16px;font-size:.85rem;font-weight:800;cursor:pointer;margin-left:6px">削除する</button>
+</div>
+<hr style="border:none;border-top:1px dashed var(--gold);margin:10px 0" />
+<p style="font-weight:800;margin:0 0 4px">🌿 季節の便り<span class="new-badge" data-new="2026-12-24">NEW</span></p>
+<p id="sekki-line" style="margin:0;font-size:.9rem;line-height:1.7;color:var(--green-deep)"></p>
 </div>
 
 <!-- ===== ちょすからのお知らせ ===== -->
@@ -1107,6 +1133,7 @@ body{font-size:17.5px;font-weight:600}
 <div class="badge badge-intro" aria-hidden="true">📅</div>
 <h2><span class="h-nowrap">セミナー日程</span><span class="new-badge" data-new="2026-12-20">NEW</span></h2>
 </div>
+<p id="seminar-count" style="margin:2px auto 4px;width:fit-content;max-width:100%;background:var(--gold-soft);border:1.5px solid var(--gold);border-radius:999px;padding:8px 18px;font-size:.92rem;font-weight:800;line-height:1.6;text-align:center"><span id="seminar-count-text"></span><span class="new-badge" data-new="2026-12-24">NEW</span></p>
 <p class="cal-guide">セミナーのある日をタップすると、詳細が見れます</p>
 <div class="cal-month">
 <h3 class="cal-title">2026年 12月</h3>
@@ -1578,12 +1605,19 @@ var qq=document.getElementById('quiz-q'), qc=document.getElementById('quiz-choic
 var quizAudioOk=new Audio('assets/quiz-correct.mp3'), quizAudioNg=new Audio('assets/quiz-wrong.mp3');
 quizAudioOk.preload='auto'; quizAudioNg.preload='auto';
 function quizSound(ok){try{var a=ok?quizAudioOk:quizAudioNg; a.currentTime=0; var p=a.play(); if(p&&p.catch)p.catch(function(){});}catch(e){}}
-if(qq&&qc&&qr){var q=QUIZ[doy%QUIZ.length]; qq.textContent="Q. "+q[0];
+if(qq&&qc&&qr){var qidx=doy%QUIZ.length; var q=QUIZ[qidx]; qq.textContent="Q. "+q[0];
 q[1].forEach(function(c,i){var b=document.createElement('button');b.type='button';b.textContent=c;
 b.style.cssText='display:block;width:100%;margin:6px 0;background:var(--green-soft);color:var(--ink);border:1.5px solid var(--green);border-radius:999px;padding:9px 12px;font-size:.92rem;font-weight:700;cursor:pointer';
-b.addEventListener('click',function(){if(i===q[2]){quizSound(true);qr.innerHTML="⭕ <b>正解！</b> "+q[3];b.style.background='var(--green)';b.style.color='#fff';}
+b.addEventListener('click',function(){if(i===q[2]){quizSound(true);qr.innerHTML="⭕ <b>正解！</b> "+q[3];b.style.background='var(--green)';b.style.color='#fff';stampQuiz();}
 else{quizSound(false);qr.innerHTML="❌ ざんねん。正解は「"+q[1][q[2]]+"」だよ。"+q[3];}});
 qc.appendChild(b);});}
+/* クイズスタンプ帳（2026-12-23） */
+function getStamps(){try{var a=JSON.parse(ls("sg-quiz-stamps")||"[]"); return Array.isArray(a)?a:[];}catch(e){return[];}}
+function renderStamps(){var box=document.getElementById('quiz-stamps'); if(!box)return; var st=getStamps(); var h=""; for(var i=0;i<QUIZ.length;i++){h+=(st.indexOf(i)>=0)?"\uD83C\uDF1F":"\u2606";} box.textContent=h;
+var line=document.getElementById('quiz-stamp-line'); if(line){line.textContent="クイズスタンプ "+st.length+"／"+QUIZ.length;}
+var dn=document.getElementById('quiz-stamp-done'); if(dn){if(st.length>=QUIZ.length){dn.style.display='block'; dn.textContent="\uD83C\uDF89 10問全部正解！すごいね。ちょすから拍手だよ\uD83D\uDC4F\uD83D\uDC93";}else{dn.style.display='none';}}}
+function stampQuiz(){var st=getStamps(); if(typeof qidx!=="undefined"&&st.indexOf(qidx)<0){st.push(qidx); lsSet("sg-quiz-stamps",JSON.stringify(st));} renderStamps();}
+renderStamps();
 /* 花 */
 var FLOWER_IDS=["intro","step1","movie3","hakokai","manga","reasons","catalog","refs","step3","step4","step5","videos"]; /* 畳める全12ブロック（2026-12-23 漫画・7つの理由も含めて統一） */
 var done=0; FLOWER_IDS.forEach(function(id){var sec=document.getElementById(id); var ver=sec?parseInt(sec.getAttribute("data-ver")||"1",10):1; if(!(ver>0)){ver=1;} var m=/^v(\d+)$/.exec(ls("sg-done-"+id)||""); if(m&&parseInt(m[1],10)>=ver){done++;}});
@@ -1626,9 +1660,14 @@ else{stage="🌸🌸 "+blooms+"回目の満開です！";note="金色の花が�
 if(done<FLOWER_IDS.length&&cycle>=2){note="（"+cycle+"周目）"+note;}
 fl.textContent=stage+" "+note;}
 
-/* 時間帯の挨拶 */
-var hg=document.getElementById('hero-greet');
-if(hg){var hr=now.getHours(); hg.textContent=(hr>=5&&hr<11)?"おはよう！ちょすだよ":(hr>=17&&hr<23)?"今日もおつかれさま。ちょすだよ":(hr>=23||hr<5)?"こんばんは。ちょすだよ":"こんにちは、ちょすだよ！";}
+/* 時間帯の挨拶（名前入り対応・2026-12-23） */
+function greetText(){var hr=now.getHours(); var nm=(ls("sg-name")||"").replace(/^\s+|\s+$/g,""); var pre=nm?(nm+"さん、"):"";
+if(hr>=5&&hr<11)return pre+"おはよう！ちょすだよ";
+if(hr>=17&&hr<23)return pre+"今日もおつかれさま。ちょすだよ";
+if(hr>=23||hr<5)return pre+"こんばんは。ちょすだよ";
+return pre+"こんにちは、ちょすだよ！";}
+function applyGreet(){var hg=document.getElementById('hero-greet'); if(hg){hg.textContent=greetText();}}
+applyGreet();
 /* 連続訪問 */
 var last=ls("sg-last-day"), streak=parseInt(ls("sg-streak")||"0",10);
 var yday=new Date(now.getFullYear(),now.getMonth(),now.getDate()-1);
@@ -1674,6 +1713,23 @@ if(cl){cl.textContent=CHALLENGES[String(now.getMonth()+1)]||"";}
 var FACES=["assets/chosu-wave.png","assets/chosu-smile.png","assets/chosu-thumb.png","assets/chosu-heart.png","assets/chosu-cheer.png","assets/chosu-surprise.png","assets/chosu-calm.png"];
 var heroImg=document.querySelector('.hero-chosu');
 if(heroImg){heroImg.src=FACES[doy%FACES.length];}
+/* ちょすタップ（2026-12-23） */
+var CHEERS=["今日も来てくれてありがとう💓","あなたの笑顔が、みんなの元気だよ","小さな一歩、えらいね。その調子！","深呼吸して、ふーっと力を抜いてね","今日のあなたも、とっても素敵だよ","困ったら、いつでもここに来てね","ありがとうの気持ち、届いてるよ","無理しないでね。あなたのペースで大丈夫","いいこと、きっとあるよ。楽しみにしててね","仲間がいるから、心強いね","今日もよく来てくれたね。嬉しいな","あなたの体験は、誰かの宝物だよ","笑顔でいこうね。福が寄ってくるよ","私はいつも、ここで待ってるよ🌿"];
+if(heroImg){var cst=document.createElement('style');
+cst.textContent='@keyframes sgbounce{0%{transform:translateY(0)}30%{transform:translateY(-16px)}55%{transform:translateY(0)}75%{transform:translateY(-7px)}100%{transform:translateY(0)}}@keyframes sgfloatup{0%{opacity:0;transform:translateY(6px) scale(.7)}20%{opacity:1}100%{opacity:0;transform:translateY(-64px) scale(1.15)}}@keyframes sgpop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}';
+document.head.appendChild(cst);
+heroImg.style.cursor='pointer';
+if(heroImg.parentElement){heroImg.parentElement.style.position='relative';}
+var popEl=document.getElementById('chosu-pop'), popTimer=null;
+heroImg.addEventListener('click',function(){
+heroImg.style.animation='none'; void heroImg.offsetWidth; heroImg.style.animation='sgbounce .6s ease';
+if(popEl){popEl.textContent="💬 "+CHEERS[doy%CHEERS.length]; popEl.style.display='block'; popEl.style.animation='sgpop .4s ease';
+if(popTimer){clearTimeout(popTimer);} popTimer=setTimeout(function(){popEl.style.display='none';},4200);}
+var host=heroImg.parentElement;
+if(host){for(var hi=0;hi<5;hi++){var hs=document.createElement('span'); hs.textContent='💗';
+hs.style.cssText='position:absolute;top:118px;left:calc(50% + '+(Math.floor(Math.random()*121)-60)+'px);font-size:'+(16+Math.floor(Math.random()*12))+'px;pointer-events:none;z-index:5;animation:sgfloatup 1.6s ease-out forwards';
+host.appendChild(hs); (function(el){setTimeout(function(){if(el.parentNode){el.parentNode.removeChild(el);}},1750);})(hs);}}
+});}
 /* 季節の舞う演出 */
 (function(){var MON=now.getMonth()+1; var conf;
 if(MON===12||MON<=2){conf={c:'#ffffff',bg:'rgba(255,255,255,.9)',petal:false,shadow:true};}
@@ -1696,17 +1752,61 @@ if(heroImg&&heroImg.parentElement){heroImg.parentElement.style.position='relativ
 var hat=document.createElement('span'); hat.textContent=HATS[now.getMonth()+1]||"";
 hat.style.cssText='position:absolute;top:24px;left:calc(50% + 30px);font-size:32px;transform:rotate(12deg);pointer-events:none';
 heroImg.parentElement.appendChild(hat);}
+/* 名前で呼ぶ挨拶（2026-12-23） */
+function lsDel(k){try{if(window.localStorage){localStorage.removeItem(k);}}catch(e){}}
+function refreshNameUI(){var nm=(ls("sg-name")||"").replace(/^\s+|\s+$/g,"");
+var form=document.getElementById('name-form'), saved=document.getElementById('name-saved'), inp=document.getElementById('name-input'), line=document.getElementById('name-saved-line');
+if(nm){if(form)form.style.display='none'; if(saved)saved.style.display='block'; if(line)line.textContent="「"+nm+"」さんって呼ぶね💌 トップの挨拶を見てみてね"; if(inp)inp.value=nm;}
+else{if(form)form.style.display='block'; if(saved)saved.style.display='none';}}
+var nameSaveBtn=document.getElementById('name-save');
+if(nameSaveBtn){nameSaveBtn.addEventListener('click',function(){var inp=document.getElementById('name-input'); var v=inp?(inp.value||"").replace(/^\s+|\s+$/g,""):""; if(!v)return; lsSet("sg-name",v); applyGreet(); refreshNameUI();});}
+var nameEditBtn=document.getElementById('name-edit');
+if(nameEditBtn){nameEditBtn.addEventListener('click',function(){var form=document.getElementById('name-form'), saved=document.getElementById('name-saved'); if(form)form.style.display='block'; if(saved)saved.style.display='none'; var inp=document.getElementById('name-input'); if(inp){inp.focus();}});}
+var nameClearBtn=document.getElementById('name-clear');
+if(nameClearBtn){nameClearBtn.addEventListener('click',function(){lsDel("sg-name"); var inp=document.getElementById('name-input'); if(inp)inp.value=""; applyGreet(); refreshNameUI();});}
+refreshNameUI();
+/* 今日の小さな一歩（2026-12-23） */
+var STEP_TASKS=["お水を一杯、ゆっくり飲もう","大切な人に「ありがとう」を言おう","窓を開けて、深呼吸を3回しよう","今日よかったことを、ひとつ思い出そう","肩と首を、ゆっくり回そう","好きな飲み物を、自分にごちそうしよう","外に出て、空を見上げてみよう","机の上を、ひとつだけ片づけよう","自分の体に「いつもありがとう」と言おう","誰かの良いところを、ひとつ見つけよう","早めにお風呂に入って、温まろう","今日の夕食に、緑の野菜をひとつ足そう","スマホを置いて、5分ぼーっとしよう","寝る前に、明日楽しみなことをひとつ考えよう"];
+var stepDays=[]; try{stepDays=JSON.parse(ls("sg-step-days")||"[]");}catch(e){stepDays=[];}
+if(!Array.isArray(stepDays)){stepDays=[];}
+var stepTextEl=document.getElementById('step-text'); if(stepTextEl){stepTextEl.textContent="今日のお題："+STEP_TASKS[doy%STEP_TASKS.length];}
+var stepBtn=document.getElementById('step-btn'), stepDoneLine=document.getElementById('step-done-line');
+function paintStep(){var doneToday=stepDays.indexOf(todayKey)>=0;
+if(stepBtn){stepBtn.textContent=doneToday?"⭐ できた！（済み）":"できた！"; stepBtn.style.background=doneToday?"var(--gold)":"var(--green)";}
+if(stepDoneLine){stepDoneLine.textContent=doneToday?"今日の小さな一歩、達成だね⭐ カレンダーにも印がついたよ":"";}}
+if(stepBtn){stepBtn.addEventListener('click',function(){if(stepDays.indexOf(todayKey)<0){stepDays.push(todayKey); if(stepDays.length>400){stepDays=stepDays.slice(stepDays.length-400);} lsSet("sg-step-days",JSON.stringify(stepDays));} paintStep(); renderVisitCal();});}
+paintStep();
+/* 次のセミナーまでのカウントダウン（2026-12-23） */
+var SEMINARS=[["2026-12-26","国立"],["2027-01-16","名古屋"],["2027-01-17","大阪"],["2027-01-24","渋谷"],["2027-02-06","大阪"],["2027-02-07","名古屋"],["2027-02-13","渋谷"],["2027-02-21","岡山"],["2027-03-06","名古屋"],["2027-03-07","大阪"],["2027-03-14","渋谷"]];
+var scText=document.getElementById('seminar-count-text');
+if(scText){var today0=new Date(now.getFullYear(),now.getMonth(),now.getDate()); var foundSem=null;
+for(var si=0;si<SEMINARS.length;si++){var pp=SEMINARS[si][0].split("-"); var sd=new Date(parseInt(pp[0],10),parseInt(pp[1],10)-1,parseInt(pp[2],10)); var diff=Math.round((sd-today0)/86400000); if(diff>=0){foundSem={m:parseInt(pp[1],10),d:parseInt(pp[2],10),area:SEMINARS[si][1],diff:diff}; break;}}
+if(!foundSem){scText.textContent="📅 次の日程は決まり次第お知らせするね";}
+else if(foundSem.diff===0){scText.textContent="📅 次のセミナー（"+foundSem.m+"月"+foundSem.d+"日・"+foundSem.area+"）は、今日だよ！🎉";}
+else{scText.textContent="📅 次のセミナー（"+foundSem.m+"月"+foundSem.d+"日・"+foundSem.area+"）まで、あと"+foundSem.diff+"日だよ";}}
+/* 二十四節気（2026-12-23） */
+var SEKKI=[[1,5,"小寒"],[1,20,"大寒"],[2,4,"立春"],[2,19,"雨水"],[3,5,"啓蟄"],[3,20,"春分"],[4,5,"清明"],[4,20,"穀雨"],[5,5,"立夏"],[5,21,"小満"],[6,5,"芒種"],[6,21,"夏至"],[7,7,"小暑"],[7,23,"大暑"],[8,7,"立秋"],[8,23,"処暑"],[9,7,"白露"],[9,23,"秋分"],[10,8,"寒露"],[10,23,"霜降"],[11,7,"立冬"],[11,22,"小雪"],[12,7,"大雪"],[12,22,"冬至"]];
+var sekkiEl=document.getElementById('sekki-line');
+if(sekkiEl){var yrNow=now.getFullYear(); var t0=new Date(yrNow,now.getMonth(),now.getDate());
+var cand=[]; [yrNow-1,yrNow,yrNow+1].forEach(function(yy){SEKKI.forEach(function(sk){cand.push({date:new Date(yy,sk[0]-1,sk[1]),name:sk[2]});});});
+cand.sort(function(a,b){return a.date-b.date;});
+var curSek=null, nxtSek=null;
+for(var ki=0;ki<cand.length;ki++){if(cand[ki].date<=t0){curSek=cand[ki];}else{nxtSek=cand[ki]; break;}}
+if(curSek&&nxtSek){var dn1=Math.round((t0-curSek.date)/86400000)+1; var dn2=Math.round((nxtSek.date-t0)/86400000);
+sekkiEl.textContent=curSek.name+"から"+dn1+"日目。次の"+nxtSek.name+"まであと"+dn2+"日だよ";}}
 /* 訪問カレンダー */
 var days=[]; try{days=JSON.parse(ls("sg-visit-days")||"[]");}catch(e){days=[];}
 if(days.indexOf(todayKey)<0){days.push(todayKey); if(days.length>400){days=days.slice(days.length-400);} lsSet("sg-visit-days",JSON.stringify(days));}
 var vc=document.getElementById('visit-cal');
-if(vc){var y=now.getFullYear(), mo=now.getMonth(); var first=new Date(y,mo,1).getDay(); var lastD=new Date(y,mo+1,0).getDate();
+function renderVisitCal(){if(!vc)return; var sdList=[]; try{sdList=JSON.parse(ls("sg-step-days")||"[]");}catch(e){sdList=[];} if(!Array.isArray(sdList)){sdList=[];}
+var y=now.getFullYear(), mo=now.getMonth(); var first=new Date(y,mo,1).getDay(); var lastD=new Date(y,mo+1,0).getDate();
 var html="<p style='font-weight:800;margin:0 0 6px'>🗓️ あなたの訪問カレンダー（"+(mo+1)+"月）</p><table style='width:100%;border-collapse:collapse;font-size:.8rem;text-align:center'><tr><th>日</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th>土</th></tr><tr>";
 var cell=0; for(var b=0;b<first;b++){html+="<td></td>"; cell++;}
-for(var dnum=1;dnum<=lastD;dnum++){var key=y+"-"+(mo+1)+"-"+dnum; var vis=days.indexOf(key)>=0; var isToday=(dnum===now.getDate());
-html+="<td style='padding:3px 1px;border-radius:8px;"+(vis?"background:var(--green-soft);font-weight:800":"")+(isToday?";outline:2px solid var(--gold)":"")+"'>"+dnum+(vis?"<br />🌸":"")+"</td>"; cell++;
+for(var dnum=1;dnum<=lastD;dnum++){var key=y+"-"+(mo+1)+"-"+dnum; var vis=days.indexOf(key)>=0; var stp=sdList.indexOf(key)>=0; var isToday=(dnum===now.getDate());
+html+="<td style='padding:3px 1px;border-radius:8px;"+(vis?"background:var(--green-soft);font-weight:800":"")+(isToday?";outline:2px solid var(--gold)":"")+"'>"+dnum+((vis||stp)?"<br />":"")+(vis?"🌸":"")+(stp?"⭐":"")+"</td>"; cell++;
 if(cell%7===0&&dnum<lastD){html+="</tr><tr>";}}
 html+="</tr></table>"; vc.innerHTML=html;}
+renderVisitCal();
 /* 動画みたよスタンプ */
 var items=document.querySelectorAll('#videos .mv-item'); var watched=0;
 function watchedKey(it,idx){var v=it.querySelector('video'); var src=v?(v.getAttribute('src')||''):''; var base=src.split('/').pop(); return "sg-watched-"+(base||idx);}
