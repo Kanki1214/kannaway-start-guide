@@ -785,6 +785,35 @@ body{font-size:17.5px;font-weight:600}
 <p class="updated-pill"><span>🆕 2026.12.24 更新しました</span></p>
 <div style="margin:12px auto 0;background:var(--card);border:1.5px solid var(--green);border-radius:14px;padding:10px 16px;font-size:.92rem;line-height:1.7;color:var(--ink);text-align:center"><span style="font-weight:800;color:var(--green-deep)">🎁 今日のちょすからのプレゼント</span><br /><span id="daily-text"></span><p id="gift-voice-wrap" style="display:none;margin:8px 0 0"><button type="button" id="gift-voice-btn" style="background:var(--green);color:#fff;border:none;border-radius:999px;padding:9px 20px;font-size:.9rem;font-weight:800;cursor:pointer">🔊 声で聞く</button></p><audio id="gift-audio" preload="auto"></audio></div>
 <p style="margin:8px auto 0;font-size:.78rem;text-align:center"><a href="https://laponas.com/zayuunomei-meigen/" target="_blank" rel="noopener" style="color:var(--green-deep)">📖 言葉の出典：名言・格言集（ラポナス）</a></p>
+<div id="profile-box" style="margin:16px auto 0;background:var(--card);border:2px solid var(--green);border-radius:16px;padding:14px 16px;text-align:center">
+<button type="button" class="done-bar" id="name-bar" aria-expanded="false" style="display:none">💌 名前で呼んでくれる挨拶（済み）タップで開く</button>
+<p id="name-heading" style="font-weight:800;margin:0 0 6px">💌 名前で呼んでくれる挨拶<span class="new-badge" data-new="2026-12-24">NEW</span></p>
+<div id="name-form">
+<input type="text" id="name-input" placeholder="お名前（例：ひろこ）" maxlength="20" autocomplete="off" style="width:62%;max-width:240px;border:1.5px solid var(--green);border-radius:999px;padding:9px 14px;font-size:.95rem;background:#fff;color:var(--ink)" />
+<button type="button" id="name-save" style="background:var(--green);color:#fff;border:none;border-radius:999px;padding:10px 18px;font-size:.9rem;font-weight:800;cursor:pointer;margin-left:6px">保存する</button>
+<p style="margin:6px 0 0;font-size:.78rem;line-height:1.6;color:var(--ink-soft)">名前はこのスマホの中だけに保存されます</p>
+</div>
+<div id="name-saved" style="display:none">
+<p id="name-saved-line" style="margin:0 0 6px;font-size:.92rem;line-height:1.7"></p>
+<button type="button" id="name-edit" style="background:#fff;color:var(--green-deep);border:1.5px solid var(--green);border-radius:999px;padding:7px 16px;font-size:.85rem;font-weight:800;cursor:pointer">変更する</button>
+<button type="button" id="name-clear" style="background:#fff;color:var(--ink-soft);border:1.5px solid var(--gold);border-radius:999px;padding:7px 16px;font-size:.85rem;font-weight:800;cursor:pointer;margin-left:6px">削除する</button>
+</div>
+<div id="birthday-box" style="margin-top:12px">
+<button type="button" class="done-bar" id="birthday-bar" aria-expanded="false" style="display:none">🎂 お誕生日（済み）タップで開く</button>
+<p id="birthday-heading" style="font-weight:800;margin:0 0 6px">🎂 お誕生日<span class="new-badge" data-new="2026-12-24">NEW</span></p>
+<div id="birthday-form">
+<select id="birthday-month" aria-label="お誕生日の月" style="border:1.5px solid var(--green);border-radius:999px;padding:9px 10px;font-size:.95rem;background:#fff;color:var(--ink)"></select> 月
+<select id="birthday-day" aria-label="お誕生日の日" style="border:1.5px solid var(--green);border-radius:999px;padding:9px 10px;font-size:.95rem;background:#fff;color:var(--ink)"></select> 日
+<button type="button" id="birthday-save" style="background:var(--green);color:#fff;border:none;border-radius:999px;padding:10px 18px;font-size:.9rem;font-weight:800;cursor:pointer;margin-left:6px">保存する</button>
+<p style="margin:6px 0 0;font-size:.78rem;line-height:1.6;color:var(--ink-soft)">お誕生日も、このスマホの中だけに保存されます。当日は、ちょすがお祝いするよ🎂</p>
+</div>
+<div id="birthday-saved" style="display:none">
+<p id="birthday-saved-line" style="margin:0 0 6px;font-size:.92rem;line-height:1.7"></p>
+<button type="button" id="birthday-edit" style="background:#fff;color:var(--green-deep);border:1.5px solid var(--green);border-radius:999px;padding:7px 16px;font-size:.85rem;font-weight:800;cursor:pointer">変更する</button>
+<button type="button" id="birthday-clear" style="background:#fff;color:var(--ink-soft);border:1.5px solid var(--gold);border-radius:999px;padding:7px 16px;font-size:.85rem;font-weight:800;cursor:pointer;margin-left:6px">削除する</button>
+</div>
+</div>
+</div>
 <div id="holiday-video" style="margin:16px auto 0;background:#fdf6ec;border:3px solid #b8452f;border-radius:18px;padding:14px 14px 16px;text-align:center;box-shadow:inset 0 0 0 2px #c9a24d">
 <p style="margin:0 0 4px;font-size:1rem;letter-spacing:3px">🔴✨🟢✨🟡✨🔴✨🟢✨🟡</p>
 <p style="font-weight:900;color:#a63d2a;font-size:1.05rem;margin:0 0 6px">🎄 タイタス博士からのホリデーメッセージ<span class="new-badge" data-new="2026-12-24">NEW</span></p>
@@ -827,34 +856,6 @@ body{font-size:17.5px;font-weight:600}
 <p id="flower-line" style="margin:0;font-size:.95rem;line-height:1.8"></p>
 <hr style="border:none;border-top:1px dashed var(--gold);margin:10px 0" />
 <p id="watch-line" style="margin:8px 0 0;font-size:.9rem;line-height:1.7"></p>
-<hr style="border:none;border-top:1px dashed var(--gold);margin:10px 0" />
-<button type="button" class="done-bar" id="name-bar" aria-expanded="false" style="display:none">💌 名前で呼んでくれる挨拶（済み）タップで開く</button>
-<p id="name-heading" style="font-weight:800;margin:0 0 6px">💌 名前で呼んでくれる挨拶<span class="new-badge" data-new="2026-12-24">NEW</span></p>
-<div id="name-form">
-<input type="text" id="name-input" placeholder="お名前（例：ひろこ）" maxlength="20" autocomplete="off" style="width:62%;max-width:240px;border:1.5px solid var(--green);border-radius:999px;padding:9px 14px;font-size:.95rem;background:#fff;color:var(--ink)" />
-<button type="button" id="name-save" style="background:var(--green);color:#fff;border:none;border-radius:999px;padding:10px 18px;font-size:.9rem;font-weight:800;cursor:pointer;margin-left:6px">保存する</button>
-<p style="margin:6px 0 0;font-size:.78rem;line-height:1.6;color:var(--ink-soft)">名前はこのスマホの中だけに保存されます</p>
-</div>
-<div id="name-saved" style="display:none">
-<p id="name-saved-line" style="margin:0 0 6px;font-size:.92rem;line-height:1.7"></p>
-<button type="button" id="name-edit" style="background:#fff;color:var(--green-deep);border:1.5px solid var(--green);border-radius:999px;padding:7px 16px;font-size:.85rem;font-weight:800;cursor:pointer">変更する</button>
-<button type="button" id="name-clear" style="background:#fff;color:var(--ink-soft);border:1.5px solid var(--gold);border-radius:999px;padding:7px 16px;font-size:.85rem;font-weight:800;cursor:pointer;margin-left:6px">削除する</button>
-</div>
-<div id="birthday-box" style="margin-top:12px">
-<button type="button" class="done-bar" id="birthday-bar" aria-expanded="false" style="display:none">🎂 お誕生日（済み）タップで開く</button>
-<p id="birthday-heading" style="font-weight:800;margin:0 0 6px">🎂 お誕生日<span class="new-badge" data-new="2026-12-24">NEW</span></p>
-<div id="birthday-form">
-<select id="birthday-month" aria-label="お誕生日の月" style="border:1.5px solid var(--green);border-radius:999px;padding:9px 10px;font-size:.95rem;background:#fff;color:var(--ink)"></select> 月
-<select id="birthday-day" aria-label="お誕生日の日" style="border:1.5px solid var(--green);border-radius:999px;padding:9px 10px;font-size:.95rem;background:#fff;color:var(--ink)"></select> 日
-<button type="button" id="birthday-save" style="background:var(--green);color:#fff;border:none;border-radius:999px;padding:10px 18px;font-size:.9rem;font-weight:800;cursor:pointer;margin-left:6px">保存する</button>
-<p style="margin:6px 0 0;font-size:.78rem;line-height:1.6;color:var(--ink-soft)">お誕生日も、このスマホの中だけに保存されます。当日は、ちょすがお祝いするよ🎂</p>
-</div>
-<div id="birthday-saved" style="display:none">
-<p id="birthday-saved-line" style="margin:0 0 6px;font-size:.92rem;line-height:1.7"></p>
-<button type="button" id="birthday-edit" style="background:#fff;color:var(--green-deep);border:1.5px solid var(--green);border-radius:999px;padding:7px 16px;font-size:.85rem;font-weight:800;cursor:pointer">変更する</button>
-<button type="button" id="birthday-clear" style="background:#fff;color:var(--ink-soft);border:1.5px solid var(--gold);border-radius:999px;padding:7px 16px;font-size:.85rem;font-weight:800;cursor:pointer;margin-left:6px">削除する</button>
-</div>
-</div>
 <hr style="border:none;border-top:1px dashed var(--gold);margin:10px 0" />
 <p style="font-weight:800;margin:0 0 4px">🌿 季節の便り<span class="new-badge" data-new="2026-12-24">NEW</span></p>
 <p id="sekki-line" style="margin:0;font-size:.9rem;line-height:1.7;color:var(--green-deep)"></p>
