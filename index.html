@@ -858,11 +858,11 @@ body{font-size:17.5px;font-weight:600}
 <h2>📢 ちょすからのお知らせ<span class="new-badge" data-new="2026-12-19">NEW</span></h2>
 <div class="notice-list">
 <!-- お知らせは新しいものをこの下に、上から追加していく -->
-<article class="notice-item">
+<article class="notice-item" data-seminar="2026-12-26" data-pub="2026-12-24">
 <span class="notice-date">2026.12.24</span>
 <p><span class="h-line">急きょ、12月26日（土）夜に</span><span class="h-line">東京・国立でセミナーが</span><span class="h-line">開催されることになりました✨</span><span class="h-line">ロバート社長も参加されます。</span><span class="h-line">カレンダーの26日をタップして</span><span class="h-line">ご覧ください😊</span></p>
 </article>
-<article class="notice-item">
+<article class="notice-item" data-seminar="2027-02-21" data-pub="2026-12-24">
 <span class="notice-date">2026.12.24</span>
 <p><span class="h-line">2月21日（日）の</span><span class="h-line">岡山セミナーの詳細が</span><span class="h-line">決まりました🍑</span><span class="h-line">カレンダーの日付をタップして</span><span class="h-line">ご覧ください😊</span></p>
 </article>
@@ -877,6 +877,22 @@ body{font-size:17.5px;font-weight:600}
 </div>
 </section>
 
+<script>
+/* セミナーのお知らせは「追加した週」と「開催5日前〜当日」だけ表示する（2026-12-24） */
+(function(){
+try{
+var items=document.querySelectorAll('.notice-item[data-seminar]');
+function parseD(x){var q=x.split('-');return new Date(+q[0],+q[1]-1,+q[2]);}
+var now=new Date(); var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+items.forEach(function(it){
+var dSem=Math.round((parseD(it.getAttribute('data-seminar'))-today)/86400000);
+var dPub=Math.round((today-parseD(it.getAttribute('data-pub')))/86400000);
+var show=(dPub>=0&&dPub<=6)||(dSem>=0&&dSem<=5);
+it.style.display=show?'':'none';
+});
+}catch(e){}
+})();
+</script>
 <!-- ===== Flow ===== -->
 <nav class="flow" aria-label="スタートの流れ">
 <h2>🌱 スタートの流れ</h2>
