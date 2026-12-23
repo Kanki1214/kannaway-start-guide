@@ -1557,6 +1557,16 @@ qc.appendChild(b);});}
 /* 花 */
 var FLOWER_IDS=["intro","step1","movie3","hakokai","refs","catalog","step3","step4","step5","videos"];
 var done=0; FLOWER_IDS.forEach(function(id){var sec=document.getElementById(id); var ver=sec?parseInt(sec.getAttribute("data-ver")||"1",10):1; if(!(ver>0)){ver=1;} var m=/^v(\d+)$/.exec(ls("sg-done-"+id)||""); if(m&&parseInt(m[1],10)>=ver){done++;}});
+var blooms=parseInt(ls("sg-blooms")||"0",10); if(!(blooms>=0)){blooms=0;}
+var armed=(ls("sg-bloom-armed")!=="0");
+if(done<10){armed=true;}
+else if(armed){blooms++; armed=false;}
+lsSet("sg-blooms",String(blooms)); lsSet("sg-bloom-armed",armed?"1":"0");
+var cycle=(done>=10)?Math.max(blooms,1):blooms+1;
+var petal="#eda9bf", petalSide="#f3c3d4";
+if(cycle===2){petal="#b48ede"; petalSide="#cdb1ec";}
+else if(cycle===3){petal="#f6c453"; petalSide="#f9d47e";}
+else if(cycle>=4){petal="#e9b949"; petalSide="#f3cd72";}
 var fa=document.getElementById('flower-art');
 if(fa){var h=14+done*6; var stem='<rect x="78" y="'+(118-h)+'" width="4" height="'+h+'" rx="2" fill="#5c8a4a"/>';
 var leaves='', head='';
@@ -1564,12 +1574,13 @@ if(done>=1){leaves='<ellipse cx="72" cy="'+(118-h+14)+'" rx="9" ry="4.5" fill="#
 if(done===0){head='<ellipse cx="80" cy="119" rx="5" ry="3.5" fill="#a9713f"/>';}
 else if(done<=2){head='<path d="M80 '+(112-h)+' q-7 -8 -3 -14 q5 4 3 10 q1 -6 5 -9 q3 7 -1 13 z" fill="#79ac66"/>';}
 else if(done<=4){head='<ellipse cx="80" cy="'+(108-h)+'" rx="6" ry="9" fill="#8fb573"/><path d="M74 '+(112-h)+' q6 5 12 0 l-2 6 h-8 z" fill="#5c8a4a"/>';}
-else if(done<=6){head='<ellipse cx="80" cy="'+(106-h)+'" rx="8" ry="12" fill="#eda9bf"/><path d="M73 '+(112-h)+' q7 6 14 0 l-2 7 h-10 z" fill="#5c8a4a"/>';}
+else if(done<=6){head='<ellipse cx="80" cy="'+(106-h)+'" rx="8" ry="12" fill="'+petal+'"/><path d="M73 '+(112-h)+' q7 6 14 0 l-2 7 h-10 z" fill="#5c8a4a"/>';}
 else{var cy=104-h; var petals='';var pts=[[0,-13],[-12,-5],[-8,9],[8,9],[12,-5]];
-pts.forEach(function(p){petals+='<circle cx="'+(80+p[0])+'" cy="'+(cy+p[1])+'" r="9" fill="#eda9bf"/>';});
+pts.forEach(function(p){petals+='<circle cx="'+(80+p[0])+'" cy="'+(cy+p[1])+'" r="9" fill="'+petal+'"/>';});
 head=petals+'<circle cx="80" cy="'+cy+'" r="6.5" fill="#f2c14e"/>';
-if(done>=10){var side=function(cx,cy2,s){var pp='';pts.forEach(function(p){pp+='<circle cx="'+(cx+p[0]*s)+'" cy="'+(cy2+p[1]*s)+'" r="'+(9*s)+'" fill="#f3c3d4"/>';});return pp+'<circle cx="'+cx+'" cy="'+cy2+'" r="'+(6.5*s)+'" fill="#f2c14e"/>';};
-head+=side(38,cy+16,0.62)+side(122,cy+16,0.62);}}
+if(done>=10){var side=function(cx,cy2,s){var pp='';pts.forEach(function(p){pp+='<circle cx="'+(cx+p[0]*s)+'" cy="'+(cy2+p[1]*s)+'" r="'+(9*s)+'" fill="'+petalSide+'"/>';});return pp+'<circle cx="'+cx+'" cy="'+cy2+'" r="'+(6.5*s)+'" fill="#f2c14e"/>';};
+head+=side(38,cy+16,0.62)+side(122,cy+16,0.62);
+if(cycle>=4){head+='<text x="16" y="'+(cy-4)+'" font-size="11">✨</text><text x="130" y="'+(cy+4)+'" font-size="11">✨</text>';}}}
 fa.innerHTML='<svg width="160" height="128" viewBox="0 0 160 128" role="img" aria-label="育つ花"><rect x="30" y="118" width="100" height="5" rx="2.5" fill="#d9c39a"/>'+stem+leaves+head+'</svg>';}
 var fl=document.getElementById('flower-line');
 if(fl){var stage,note;
@@ -1578,7 +1589,11 @@ else if(done<=2){stage="🌱 芽が出たよ";note="（"+done+"/10）いいス�
 else if(done<=4){stage="🌿 育ってきたよ";note="（"+done+"/10）その調子！";}
 else if(done<=6){stage="🌷 つぼみがついたよ";note="（"+done+"/10）あと少しだね";}
 else if(done<=9){stage="🌸 もう少しで満開";note="（"+done+"/10）よくがんばったね";}
-else{stage="🌸🌸 満開です！";note="全部できたね。ありがとう。これからも一緒に進もうね💓";}
+else if(blooms<=1){stage="🌸🌸 満開です！";note="全部できたね。ありがとう。これからも一緒に進もうね💓";}
+else if(blooms===2){stage="🌸🌸 2回目の満開です！";note="今度は藤色の花が咲いたよ。これからも一緒に進もうね💓";}
+else if(blooms===3){stage="🌸🌸 3回目の満開です！";note="今度は黄色い花が咲いたよ。これからも一緒に進もうね💓";}
+else{stage="🌸🌸 "+blooms+"回目の満開です！";note="金色の花が咲いたよ。いつもありがとう💓";}
+if(done<10&&cycle>=2){note="（"+cycle+"周目）"+note;}
 fl.textContent=stage+" "+note;}
 
 /* 時間帯の挨拶 */
