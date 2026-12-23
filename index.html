@@ -841,7 +841,8 @@ body{font-size:17.5px;font-weight:600}
 <button type="button" id="name-clear" style="background:#fff;color:var(--ink-soft);border:1.5px solid var(--gold);border-radius:999px;padding:7px 16px;font-size:.85rem;font-weight:800;cursor:pointer;margin-left:6px">削除する</button>
 </div>
 <div id="birthday-box" style="margin-top:12px">
-<p style="font-weight:800;margin:0 0 6px">🎂 お誕生日<span class="new-badge" data-new="2026-12-24">NEW</span></p>
+<button type="button" class="done-bar" id="birthday-bar" aria-expanded="false" style="display:none">🎂 お誕生日（済み）タップで開く</button>
+<p id="birthday-heading" style="font-weight:800;margin:0 0 6px">🎂 お誕生日<span class="new-badge" data-new="2026-12-24">NEW</span></p>
 <div id="birthday-form">
 <select id="birthday-month" aria-label="お誕生日の月" style="border:1.5px solid var(--green);border-radius:999px;padding:9px 10px;font-size:.95rem;background:#fff;color:var(--ink)"></select> 月
 <select id="birthday-day" aria-label="お誕生日の日" style="border:1.5px solid var(--green);border-radius:999px;padding:9px 10px;font-size:.95rem;background:#fff;color:var(--ink)"></select> 日
@@ -1782,11 +1783,11 @@ function lsDel(k){try{if(window.localStorage){localStorage.removeItem(k);}}catch
 function cleanName(v){v=(v||"").replace(/^\s+|\s+$/g,""); while(v.length>2&&v.slice(-2)==="さん"){v=v.slice(0,-2);} return v;}
 var nameCollapsed=false;
 function refreshNameUI(){var nm=cleanName(ls("sg-name")||"");
-var form=document.getElementById('name-form'), saved=document.getElementById('name-saved'), inp=document.getElementById('name-input'), line=document.getElementById('name-saved-line'), bar=document.getElementById('name-bar'), head=document.getElementById('name-heading'), bb=document.getElementById('birthday-box');
+var form=document.getElementById('name-form'), saved=document.getElementById('name-saved'), inp=document.getElementById('name-input'), line=document.getElementById('name-saved-line'), bar=document.getElementById('name-bar'), head=document.getElementById('name-heading');
 if(nm){if(line)line.textContent="「"+nm+"」さんって呼ぶね💌 トップの挨拶を見てみてね"; if(inp)inp.value=nm;
-if(nameCollapsed){if(bar){bar.style.display='block'; bar.setAttribute('aria-expanded','false');} if(head)head.style.display='none'; if(form)form.style.display='none'; if(saved)saved.style.display='none'; if(bb)bb.style.display='block';}
-else{if(bar)bar.style.display='none'; if(head)head.style.display='block'; if(form)form.style.display='none'; if(saved)saved.style.display='block'; if(bb)bb.style.display='block';}}
-else{nameCollapsed=false; if(bar)bar.style.display='none'; if(head)head.style.display='block'; if(form)form.style.display='block'; if(saved)saved.style.display='none'; if(bb)bb.style.display='block';}}
+if(nameCollapsed){if(bar){bar.style.display='block'; bar.setAttribute('aria-expanded','false');} if(head)head.style.display='none'; if(form)form.style.display='none'; if(saved)saved.style.display='none';}
+else{if(bar)bar.style.display='none'; if(head)head.style.display='block'; if(form)form.style.display='none'; if(saved)saved.style.display='block';}}
+else{nameCollapsed=false; if(bar)bar.style.display='none'; if(head)head.style.display='block'; if(form)form.style.display='block'; if(saved)saved.style.display='none';}}
 var nameBar=document.getElementById('name-bar');
 if(nameBar){nameBar.addEventListener('click',function(){nameCollapsed=!nameCollapsed; refreshNameUI();});}
 var nameSaveBtn=document.getElementById('name-save');
@@ -1809,15 +1810,21 @@ var bMonthEl=document.getElementById('birthday-month'), bDayEl=document.getEleme
 function fillBirthdayDays(mo,keep){if(!bDayEl)return; var max=[31,29,31,30,31,30,31,31,30,31,30,31][mo-1]||31; var cur=keep||bDayEl.value||"1"; bDayEl.innerHTML=""; for(var d=1;d<=max;d++){var o=document.createElement('option'); o.value=String(d); o.textContent=String(d); bDayEl.appendChild(o);} bDayEl.value=String(Math.min(parseInt(cur,10)||1,max));}
 if(bMonthEl){bMonthEl.innerHTML=""; for(var mi=1;mi<=12;mi++){var om=document.createElement('option'); om.value=String(mi); om.textContent=String(mi); bMonthEl.appendChild(om);} bMonthEl.addEventListener('change',function(){fillBirthdayDays(parseInt(bMonthEl.value,10)||1);});}
 fillBirthdayDays(1);
-function refreshBirthdayUI(){var b=getBirthday(); var bf=document.getElementById('birthday-form'), bs=document.getElementById('birthday-saved'), bl=document.getElementById('birthday-saved-line');
-if(b){if(bl)bl.textContent="🎂 お誕生日は"+b.m+"月"+b.d+"日だね。当日はちょすがお祝いするよ"; if(bf)bf.style.display='none'; if(bs)bs.style.display='block'; if(bMonthEl)bMonthEl.value=String(b.m); fillBirthdayDays(b.m,String(b.d)); if(bDayEl)bDayEl.value=String(b.d);}
-else{if(bf)bf.style.display='block'; if(bs)bs.style.display='none';}}
+var birthdayCollapsed=false;
+function refreshBirthdayUI(){var b=getBirthday(); var bf=document.getElementById('birthday-form'), bs=document.getElementById('birthday-saved'), bl=document.getElementById('birthday-saved-line'), bbar=document.getElementById('birthday-bar'), bhead=document.getElementById('birthday-heading');
+if(b){if(bl)bl.textContent="🎂 お誕生日は"+b.m+"月"+b.d+"日だね。当日はちょすがお祝いするよ"; if(bMonthEl)bMonthEl.value=String(b.m); fillBirthdayDays(b.m,String(b.d)); if(bDayEl)bDayEl.value=String(b.d);
+if(birthdayCollapsed){if(bbar)bbar.style.display='block'; if(bhead)bhead.style.display='none'; if(bf)bf.style.display='none'; if(bs)bs.style.display='none';}
+else{if(bbar)bbar.style.display='none'; if(bhead)bhead.style.display='block'; if(bf)bf.style.display='none'; if(bs)bs.style.display='block';}}
+else{birthdayCollapsed=false; if(bbar)bbar.style.display='none'; if(bhead)bhead.style.display='block'; if(bf)bf.style.display='block'; if(bs)bs.style.display='none';}}
 var bSaveBtn=document.getElementById('birthday-save');
-if(bSaveBtn){bSaveBtn.addEventListener('click',function(){var mo=bMonthEl?parseInt(bMonthEl.value,10):0, dy=bDayEl?parseInt(bDayEl.value,10):0; if(!(mo>=1&&mo<=12&&dy>=1&&dy<=31))return; lsSet("sg-birthday",(mo<10?"0":"")+mo+"-"+(dy<10?"0":"")+dy); refreshBirthdayUI(); applyGreet(); if(isBirthdayToday()){applyBirthdayHero();}else{restoreBirthdayHero();}});}
+if(bSaveBtn){bSaveBtn.addEventListener('click',function(){var mo=bMonthEl?parseInt(bMonthEl.value,10):0, dy=bDayEl?parseInt(bDayEl.value,10):0; if(!(mo>=1&&mo<=12&&dy>=1&&dy<=31))return; lsSet("sg-birthday",(mo<10?"0":"")+mo+"-"+(dy<10?"0":"")+dy); birthdayCollapsed=true; refreshBirthdayUI(); applyGreet(); if(isBirthdayToday()){applyBirthdayHero();}else{restoreBirthdayHero();}});}
 var bEditBtn=document.getElementById('birthday-edit');
-if(bEditBtn){bEditBtn.addEventListener('click',function(){var b=getBirthday(); var bf=document.getElementById('birthday-form'), bs=document.getElementById('birthday-saved'); if(bf)bf.style.display='block'; if(bs)bs.style.display='none'; if(b){if(bMonthEl)bMonthEl.value=String(b.m); fillBirthdayDays(b.m,String(b.d)); if(bDayEl)bDayEl.value=String(b.d);}});}
+if(bEditBtn){bEditBtn.addEventListener('click',function(){birthdayCollapsed=false; var bbar=document.getElementById('birthday-bar'), bhead=document.getElementById('birthday-heading'); if(bbar)bbar.style.display='none'; if(bhead)bhead.style.display='block'; var b=getBirthday(); var bf=document.getElementById('birthday-form'), bs=document.getElementById('birthday-saved'); if(bf)bf.style.display='block'; if(bs)bs.style.display='none'; if(b){if(bMonthEl)bMonthEl.value=String(b.m); fillBirthdayDays(b.m,String(b.d)); if(bDayEl)bDayEl.value=String(b.d);}});}
 var bClearBtn=document.getElementById('birthday-clear');
-if(bClearBtn){bClearBtn.addEventListener('click',function(){lsDel("sg-birthday"); refreshBirthdayUI(); applyGreet(); restoreBirthdayHero();});}
+if(bClearBtn){bClearBtn.addEventListener('click',function(){lsDel("sg-birthday"); birthdayCollapsed=false; refreshBirthdayUI(); applyGreet(); restoreBirthdayHero();});}
+var bBarEl=document.getElementById('birthday-bar');
+if(bBarEl){bBarEl.addEventListener('click',function(){birthdayCollapsed=!birthdayCollapsed; refreshBirthdayUI();});}
+birthdayCollapsed=!!getBirthday();
 refreshBirthdayUI();
 /* 今日の小さな一歩（2026-12-23） */
 var STEP_TASKS=["お水を一杯、ゆっくり飲もう","大切な人に「ありがとう」を言おう","窓を開けて、深呼吸を3回しよう","今日よかったことを、ひとつ思い出そう","肩と首を、ゆっくり回そう","好きな飲み物を、自分にごちそうしよう","外に出て、空を見上げてみよう","机の上を、ひとつだけ片づけよう","自分の体に「いつもありがとう」と言おう","誰かの良いところを、ひとつ見つけよう","早めにお風呂に入って、温まろう","今日の夕食に、緑の野菜をひとつ足そう","スマホを置いて、5分ぼーっとしよう","寝る前に、明日楽しみなことをひとつ考えよう"];
