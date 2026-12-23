@@ -180,9 +180,7 @@ align-items: center;
 justify-content: center;
 }
 .flow-arrow { margin-left: auto; color: var(--gold); font-size: 13px;}
-.flow a.flow-done { color: var(--ink-soft); }
-.flow a.flow-done .flow-num { background: var(--green); color: #fff; }
-.flow a.flow-done .flow-arrow { color: var(--green); }
+.flow li.flow-hidden { display: none; }
 
 /* ---------- Step cards ---------- */
 .step {
@@ -1779,7 +1777,7 @@ if(c&&(c.contains("done-btn")||c.contains("done-bar"))){setTimeout(apply,80);}
 })();
 </script>
 <script>
-/* スタートの流れ: 畳み終わったステップに✓を付ける（2026-12-23 Kankiの希望） */
+/* スタートの流れ: 畳み終わったステップは一覧から消す（2026-12-23 Kankiの希望） */
 (function(){
 try{
 function ls(k){try{return window.localStorage?localStorage.getItem(k):null;}catch(e){return null;}}
@@ -1798,12 +1796,8 @@ var key=links[i].getAttribute("data-flow");
 var blocks=MAP[key]||[];
 var done=blocks.length>0;
 for(var j=0;j<blocks.length;j++){if(!isDone(blocks[j])){done=false;break;}}
-links[i].classList.toggle("flow-done",done);
-var num=links[i].querySelector(".flow-num");
-if(num){
-if(!num.getAttribute("data-orig")){num.setAttribute("data-orig",num.textContent);}
-num.textContent=done?"\u2713":num.getAttribute("data-orig");
-}
+var li=links[i].parentNode;
+if(li){li.classList.toggle("flow-hidden",done);}
 }
 }
 apply();
