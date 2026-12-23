@@ -843,9 +843,6 @@ body{font-size:17.5px;font-weight:600}
 <button type="button" id="gacha-btn" style="background:var(--gold);color:#fff;border:none;border-radius:999px;padding:10px 22px;font-size:.95rem;font-weight:800;cursor:pointer">ガチャをまわす</button>
 <p id="gacha-result" style="margin:8px 0 0;font-size:.95rem;line-height:1.8"></p>
 <hr style="border:none;border-top:1px dashed var(--gold);margin:10px 0" />
-<p style="font-weight:800;margin:0 0 6px">📅 今月のチャレンジ</p>
-<p id="challenge-line" style="margin:0;font-size:.95rem;line-height:1.8"></p>
-<hr style="border:none;border-top:1px dashed var(--gold);margin:10px 0" />
 <p style="font-weight:800;margin:0 0 6px">👣 今日の小さな一歩<span class="new-badge" data-new="2026-12-24">NEW</span></p>
 <p id="step-text" style="margin:0 0 8px;font-size:.95rem;line-height:1.8"></p>
 <button type="button" id="step-btn" style="background:var(--green);color:#fff;border:none;border-radius:999px;padding:10px 26px;font-size:.95rem;font-weight:800;cursor:pointer">できた！</button>
@@ -856,9 +853,6 @@ body{font-size:17.5px;font-weight:600}
 <p id="flower-line" style="margin:0;font-size:.95rem;line-height:1.8"></p>
 <hr style="border:none;border-top:1px dashed var(--gold);margin:10px 0" />
 <p id="watch-line" style="margin:8px 0 0;font-size:.9rem;line-height:1.7"></p>
-<hr style="border:none;border-top:1px dashed var(--gold);margin:10px 0" />
-<p style="font-weight:800;margin:0 0 4px">🌿 季節の便り<span class="new-badge" data-new="2026-12-24">NEW</span></p>
-<p id="sekki-line" style="margin:0;font-size:.9rem;line-height:1.7;color:var(--green-deep)"></p>
 </div>
 
 <!-- ===== ちょすからのお知らせ ===== -->
@@ -1731,11 +1725,6 @@ var iv=setInterval(function(){var r=POOL[Math.floor(Math.random()*POOL.length)];
 if(n>=18){clearInterval(iv); var g=POOL[doy%POOL.length];
 gr.innerHTML="🎉 今日のおすすめは…<br /><a href='"+g[1]+"' style='display:inline-block;margin-top:6px;background:var(--green);color:#fff;border-radius:999px;padding:9px 20px;font-weight:800;text-decoration:none;animation:sgpop .45s ease'>"+g[0]+"</a>";
 gb.disabled=false; gb.textContent='ガチャをまわす';}},75);});}
-/* 今月のチャレンジ */
-var CHALLENGES={"1": "新しい年の目標を、ひとつ書いてみよう", "2": "感謝を3人に伝えてみよう", "3": "自分の体験を、ひとつ誰かに話してみよう", "4": "新しい仲間を、水曜Zoomに誘ってみよう", "5": "製品の好きなところを、3つ挙げてみよう", "6": "スマートシップの中身を、見直してみよう", "7": "朝の深呼吸を、1週間続けてみよう", "8": "家族に、健康の話をしてみよう", "9": "セミナーに1回、参加してみよう", "10": "ご紹介者さんに、近況を伝えてみよう", "11": "今年の体験を、振り返ってみよう", "12": "大切な人に「ありがとう」を手渡ししよう"};
-var cl=document.getElementById('challenge-line');
-if(cl){cl.textContent=CHALLENGES[String(now.getMonth()+1)]||"";}
-
 /* 日替わりちょすの表情 */
 var FACES=["assets/chosu-wave.png","assets/chosu-smile.png","assets/chosu-thumb.png","assets/chosu-heart.png","assets/chosu-cheer.png","assets/chosu-surprise.png","assets/chosu-calm.png"];
 var heroImg=document.querySelector('.hero-chosu');
@@ -1846,16 +1835,6 @@ for(var si=0;si<SEMINARS.length;si++){var pp=SEMINARS[si][0].split("-"); var sd=
 if(!foundSem){scText.textContent="📅 次の日程は決まり次第お知らせするね";}
 else if(foundSem.diff===0){scText.textContent="📅 次のセミナー（"+foundSem.m+"月"+foundSem.d+"日・"+foundSem.area+"）は、今日だよ！🎉";}
 else{scText.textContent="📅 次のセミナー（"+foundSem.m+"月"+foundSem.d+"日・"+foundSem.area+"）まで、あと"+foundSem.diff+"日だよ";}}
-/* 二十四節気（2026-12-23） */
-var SEKKI=[[1,5,"小寒"],[1,20,"大寒"],[2,4,"立春"],[2,19,"雨水"],[3,5,"啓蟄"],[3,20,"春分"],[4,5,"清明"],[4,20,"穀雨"],[5,5,"立夏"],[5,21,"小満"],[6,5,"芒種"],[6,21,"夏至"],[7,7,"小暑"],[7,23,"大暑"],[8,7,"立秋"],[8,23,"処暑"],[9,7,"白露"],[9,23,"秋分"],[10,8,"寒露"],[10,23,"霜降"],[11,7,"立冬"],[11,22,"小雪"],[12,7,"大雪"],[12,22,"冬至"]];
-var sekkiEl=document.getElementById('sekki-line');
-if(sekkiEl){var yrNow=now.getFullYear(); var t0=new Date(yrNow,now.getMonth(),now.getDate());
-var cand=[]; [yrNow-1,yrNow,yrNow+1].forEach(function(yy){SEKKI.forEach(function(sk){cand.push({date:new Date(yy,sk[0]-1,sk[1]),name:sk[2]});});});
-cand.sort(function(a,b){return a.date-b.date;});
-var curSek=null, nxtSek=null;
-for(var ki=0;ki<cand.length;ki++){if(cand[ki].date<=t0){curSek=cand[ki];}else{nxtSek=cand[ki]; break;}}
-if(curSek&&nxtSek){var dn1=Math.round((t0-curSek.date)/86400000)+1; var dn2=Math.round((nxtSek.date-t0)/86400000);
-sekkiEl.textContent=curSek.name+"から"+dn1+"日目。次の"+nxtSek.name+"まであと"+dn2+"日だよ";}}
 /* 訪問カレンダー */
 var days=[]; try{days=JSON.parse(ls("sg-visit-days")||"[]");}catch(e){days=[];}
 if(days.indexOf(todayKey)<0){days.push(todayKey); if(days.length>400){days=days.slice(days.length-400);} lsSet("sg-visit-days",JSON.stringify(days));}
