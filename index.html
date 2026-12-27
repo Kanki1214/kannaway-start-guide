@@ -892,7 +892,7 @@ body{font-size:17.5px;font-weight:600}
 </section>
 
 <script>
-/* セミナーのお知らせは「追加した週」と「開催5日前〜当日」だけ表示する（2026-12-24） */
+/* セミナーのお知らせは「追加した週」と「開催5日前〜当日」だけ表示し、開催日を過ぎたら必ず消す（2026-12-24／終了後非表示を2026-12-27追加） */
 (function(){
 try{
 var items=document.querySelectorAll('.notice-item[data-seminar]');
@@ -901,7 +901,7 @@ var now=new Date(); var today=new Date(now.getFullYear(),now.getMonth(),now.getD
 items.forEach(function(it){
 var dSem=Math.round((parseD(it.getAttribute('data-seminar'))-today)/86400000);
 var dPub=Math.round((today-parseD(it.getAttribute('data-pub')))/86400000);
-var show=(dPub>=0&&dPub<=6)||(dSem>=0&&dSem<=5);
+var show=dSem>=0&&((dPub>=0&&dPub<=6)||(dSem<=5));
 it.style.display=show?'':'none';
 });
 var meItems=document.querySelectorAll('.notice-item[data-monthend]');
