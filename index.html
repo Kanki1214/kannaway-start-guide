@@ -700,7 +700,7 @@ body{font-size:17.5px;font-weight:600}
 
 /* ===== パスワードの案内文を目立たせる（2026-12-22） ===== */
 .gate-note{background:#fff8e6;border:1.5px solid var(--gold);border-radius:12px;padding:12px 14px;font-size:.98rem;font-weight:700;color:var(--ink);line-height:1.9}
-.fold-toggle { display: block; width: 100%; border: none; background: var(--green-soft); color: var(--green-deep); font-size: 15px; font-weight: 800; text-align: left; padding: 10px 14px; border-radius: 12px; cursor: pointer; }
+.fold-toggle { display: block; width: 100%; border: none; background: var(--green-deep); color: #fff; font-size: 17px; font-weight: 900; text-align: center; padding: 15px 14px; border-radius: 999px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.22); letter-spacing: .02em; }
 </style>
 </head>
 <body class="gate-locked">
@@ -991,7 +991,7 @@ meItems.forEach(function(it){it.style.display=(now.getDate()>=25)?'':'none';});
 
 <!-- ===== 新規登録のしかた ===== -->
 <section class="step" id="signup">
-<button type="button" class="fold-toggle" id="signup-toggle" aria-expanded="false">📝 新規登録のしかた（タップで開く）</button>
+<button type="button" class="fold-toggle" id="signup-toggle" aria-expanded="false"><span id="signup-toggle-label">📝 新規登録のしかた（タップで開く）▼</span> <span class="new-badge" data-new="2026-12-27">NEW</span></button>
 <div id="signup-body" style="display:none">
 <div class="step-head">
 <div class="badge badge-intro" aria-hidden="true">📝</div>
@@ -1031,7 +1031,7 @@ meItems.forEach(function(it){it.style.display=(now.getDate()>=25)?'':'none';});
 </div>
 </section>
 <script>
-(function(){var t=document.getElementById('signup-toggle');var b=document.getElementById('signup-body');if(!t||!b)return;t.addEventListener('click',function(){var open=b.style.display!=='none';b.style.display=open?'none':'';t.setAttribute('aria-expanded',String(!open));t.textContent=open?'📝 新規登録のしかた（タップで開く）':'📝 新規登録のしかた（タップで閉じる）';});})();
+(function(){var t=document.getElementById('signup-toggle');var b=document.getElementById('signup-body');if(!t||!b)return;t.addEventListener('click',function(){var open=b.style.display!=='none';b.style.display=open?'none':'';t.setAttribute('aria-expanded',String(!open));var lb=document.getElementById('signup-toggle-label');if(lb){lb.textContent=open?'📝 新規登録のしかた（タップで開く）▼':'📝 新規登録のしかた（タップで閉じる）▲';}});})();
 </script>
 
 <!-- ===== ステップ① グループLINE ===== -->
