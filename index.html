@@ -874,6 +874,14 @@ body{font-size:17.5px;font-weight:600}
 <span class="notice-date">月末のお知らせ</span>
 <p><span class="h-line">もうすぐ月が変わります🌙</span><span class="h-line">パスワードも来月分に変わります。</span><span class="h-line">来月のパスワードをゲットしておかないと、</span><span class="h-line">来月から入れなくなっちゃうので、</span><span class="h-line">ご紹介者様に確認しておいてくださいね😊</span></p>
 </article>
+<article class="notice-item" data-seminar="2027-01-05" data-pub="2026-12-31">
+<span class="notice-date">2026.12.31</span>
+<p><span class="h-line">1月5日（火）22時から、</span><span class="h-line">新年最初のZoom会議があります🎍</span><span class="h-line">ロバート・ケリーさんのお話です✨</span><span class="h-line">カレンダーの1月5日をタップして</span><span class="h-line">ご覧ください😊</span></p>
+</article>
+<article class="notice-item" data-seminar="2027-01-07" data-pub="2026-12-31">
+<span class="notice-date">2026.12.31</span>
+<p><span class="h-line">1月7日（木）21時から、</span><span class="h-line">体験シェア会がZoomで</span><span class="h-line">開催されます💬</span><span class="h-line">カレンダーの1月7日をタップして</span><span class="h-line">ご覧ください😊</span></p>
+</article>
 <article class="notice-item" data-seminar="2026-12-27" data-pub="2026-12-26">
 <span class="notice-date">2026.12.26</span>
 <p><span class="h-line">明日12月27日（日）に、浜松で</span><span class="h-line">「麻と健康のお話会」が開催されます🌿</span><span class="h-line">ロバート・ケリーさんもお話されます✨</span><span class="h-line">カレンダーの12月27日をタップして</span><span class="h-line">ご覧ください😊</span></p>
@@ -1253,7 +1261,7 @@ meItems.forEach(function(it){it.style.display=(now.getDate()>=25)?'':'none';});
 <table class="cal">
 <tr><th class="sun">日</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th class="sat">土</th></tr>
 <tr><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td data-date="2027-01-01"><span class="d">1</span></td><td data-date="2027-01-02"><span class="d">2</span></td></tr>
-<tr><td data-date="2027-01-03"><span class="d">3</span></td><td data-date="2027-01-04"><span class="d">4</span></td><td data-date="2027-01-05"><span class="d">5</span></td><td data-date="2027-01-06"><span class="d">6</span></td><td data-date="2027-01-07"><span class="d">7</span></td><td data-date="2027-01-08"><span class="d">8</span></td><td class="ev" data-date="2027-01-09"><span class="d">9</span><span class="area">博多</span></td></tr>
+<tr><td data-date="2027-01-03"><span class="d">3</span></td><td data-date="2027-01-04"><span class="d">4</span></td><td class="ev" data-date="2027-01-05"><span class="d">5</span><span class="area">Zoom</span></td><td data-date="2027-01-06"><span class="d">6</span></td><td class="ev" data-date="2027-01-07"><span class="d">7</span><span class="area">Zoom</span></td><td data-date="2027-01-08"><span class="d">8</span></td><td class="ev" data-date="2027-01-09"><span class="d">9</span><span class="area">博多</span></td></tr>
 <tr><td data-date="2027-01-10"><span class="d">10</span></td><td data-date="2027-01-11"><span class="d">11</span></td><td data-date="2027-01-12"><span class="d">12</span></td><td data-date="2027-01-13"><span class="d">13</span></td><td data-date="2027-01-14"><span class="d">14</span></td><td data-date="2027-01-15"><span class="d">15</span></td><td class="ev join" data-date="2027-01-16"><span class="d">16</span><span class="area">名古屋</span><span class="join-star">⭐</span></td></tr>
 <tr><td class="ev join" data-date="2027-01-17"><span class="d">17</span><span class="area">大阪</span><span class="join-star">⭐</span></td><td data-date="2027-01-18"><span class="d">18</span></td><td data-date="2027-01-19"><span class="d">19</span></td><td data-date="2027-01-20"><span class="d">20</span></td><td data-date="2027-01-21"><span class="d">21</span></td><td data-date="2027-01-22"><span class="d">22</span></td><td data-date="2027-01-23"><span class="d">23</span></td></tr>
 <tr><td class="ev" data-date="2027-01-24"><span class="d">24</span><span class="area">渋谷</span></td><td data-date="2027-01-25"><span class="d">25</span></td><td data-date="2027-01-26"><span class="d">26</span></td><td data-date="2027-01-27"><span class="d">27</span></td><td data-date="2027-01-28"><span class="d">28</span></td><td data-date="2027-01-29"><span class="d">29</span></td><td data-date="2027-01-30"><span class="d">30</span></td></tr>
@@ -1382,6 +1390,8 @@ try {
 var SEMINAR_DETAILS = {
 "2026-12-26": { area: "国立", detail: "急きょ開催が決まりました✨ 年内最後の東京セミナーです\nキャナウェイジャパン🇯🇵 ロバート社長参加‼️\n\n18:00開場／18:30スタート／21:00終了予定\n\n会場：ひかりプラザ 501\n国分寺市光町1-46-8\nJR国立駅北口から徒歩約5分\n※初めての会場です。お気をつけください❣️\n※会場は「まなびを深める会＠じゅあん」という団体名で予約されています\n駐車場：地下35台（建物の北側に回ると入口があります）／駐輪場あり\n会場のご案内：https://www.city.kokubunji.tokyo.jp/shisetsu/shikanren/shiyakusyo/1003818.html\n\n参加費：1,000円（新規の方は無料）\n🌟新規の方をお連れになると、ハイドロラックスクリームをプレゼント！もちろん新規の方にもプレゼントです\n⚠️19:30以降に入場の方、または入場してすぐに帰られる方には、プレゼントをお渡しできません" },
 "2026-12-27": { area: "浜松", detail: "🌿 麻と健康のお話会 in 浜松 🌿\n〜麻の魅力と、健康・美容への新たな可能性〜\n\n2026年12月27日（日）\n13:30開始〜16:00終了予定（開場 13:15）\n\n会場：アクトシティ浜松 研修交流センター\n3階 セミナー室37\n〒430-0929 静岡県浜松市中央区中央3丁目9-1\nJR浜松駅から徒歩約10分\n会場のご案内：https://share.google/UvBIf6dl0yc3qfYcF\n交通アクセス：https://share.google/oQmyLRkYvv8nJyWvg\n\n【当日の内容】\n⭐ 麻と健康のお話\n「麻は、なぜ身体によいと言われているの？」\n麻やCBDについて、わかりやすくお伝えします。\n\n⭐ ロバート・ケリーさんの\n「麻の記憶を取り戻そう」\n〜失われた麻の魅力と復活プロジェクト〜のお話\n\n⭐ ミラクル体験会\n麻製品を実際に手に取り、体験していただけます♡\n\n🎁 初参加の方とご紹介者様へ、ハイドロラックス ボディクリーム（約20,000円相当）をプレゼント！\n\n会場協力費：1,000円\n\nこんな方におすすめ\n・麻やCBDについて知りたい方\n・健康や美容に関心のある方\n・麻製品を実際に体験してみたい方\n・日本の麻文化や、その可能性に興味のある方\n\n初めての方も大歓迎です😊" },
+"2027-01-05": { area: "Zoom", detail: "🎍 新年最初のZoom会議 🎍\nKannaway Japan 公式Zoom会議\n\n2027年1月5日（火）\n22:00〜22:20（20分間）\n\nロバート・ケリーさんが、皆様のビジネスをサポートする耳寄りな情報を、20分間に凝縮してお届けします✨\n\n【Zoom参加情報】\n参加はこちらから（タップで参加できます）\nhttps://us02web.zoom.us/j/82365081597?pwd=gAcyE97ug38ym3zebduODgS0ohoZ6x.1\nミーティングID：823 6508 1597\nパスコード：500647\n\nぜひご予定を調整のうえ、ご参加ください😊" },
+"2027-01-07": { area: "Zoom", detail: "💬 体験シェア会 💬\n\n2027年1月7日（木）\n21:00〜\n\nZoomで開催します。\n参加用URLは、当日の朝に届きます📩\n\n届きましたら、そのURLからご参加ください😊" },
 "2027-01-09": { area: "博多", detail: "🌸 健康のお話会 in 博多 🌸\n\n2027年1月9日（土）\n13:30〜16:30（開場 13:00）\n\n会場：博多東ビル 7階 174号室（No.174）\n福岡市博多区博多駅中央街5-12\n（1階はファミリーマートです）\n地図：https://maps.app.goo.gl/DU6yHSxECzkgVDWy8?g_st=ic\n\n【当日の内容】\n① 麻と健康についてのお話\n「麻の記憶を取り戻そう」\n予防医学のスペシャリスト 吉澤あきらさん\n\n② ロバート・ケリーさんのお話\nアップル創業メンバーとして常に新しい時代を切り開いてきた視点から、麻の魅力と、麻がこれからの日本を変えていくお話\n\n③ ミニ体験 ❤️ ミラクル体験会\n\n🎁 初参加の方とご紹介者様へ、ボディークリーム（20,000円相当）をプレゼント！\n\n参加費：1,000円\n\nこんな方におすすめ\n・健康や美容に興味のある方\n・肩・腰・足・膝・坐骨神経痛など、痛みのお悩みがある方\n・麻に興味のある方\n\nお友達やご家族とのご参加も大歓迎です🌷" },
 "2027-01-16": { area: "名古屋", detail: "", join: 1 },
 "2027-01-17": { area: "大阪", detail: "", join: 1 },
@@ -1903,7 +1913,7 @@ if(stepDoneLine){stepDoneLine.textContent=doneToday?"今日の小さな一歩、
 if(stepBtn){stepBtn.addEventListener('click',function(){if(stepDays.indexOf(todayKey)<0){stepDays.push(todayKey); if(stepDays.length>400){stepDays=stepDays.slice(stepDays.length-400);} lsSet("sg-step-days",JSON.stringify(stepDays));} paintStep(); renderVisitCal();});}
 paintStep();
 /* 次のセミナーまでのカウントダウン（2026-12-23） */
-var SEMINARS=[["2026-12-26","国立"],["2026-12-27","浜松"],["2027-01-09","博多"],["2027-01-16","名古屋"],["2027-01-17","大阪"],["2027-01-24","渋谷"],["2027-02-06","大阪"],["2027-02-07","名古屋"],["2027-02-13","渋谷"],["2027-02-21","岡山"],["2027-03-06","名古屋"],["2027-03-07","大阪"],["2027-03-14","渋谷"]];
+var SEMINARS=[["2026-12-26","国立"],["2026-12-27","浜松"],["2027-01-05","Zoom"],["2027-01-07","Zoom"],["2027-01-09","博多"],["2027-01-16","名古屋"],["2027-01-17","大阪"],["2027-01-24","渋谷"],["2027-02-06","大阪"],["2027-02-07","名古屋"],["2027-02-13","渋谷"],["2027-02-21","岡山"],["2027-03-06","名古屋"],["2027-03-07","大阪"],["2027-03-14","渋谷"]];
 var scText=document.getElementById('seminar-count-text');
 if(scText){var today0=new Date(now.getFullYear(),now.getMonth(),now.getDate()); var foundSem=null;
 for(var si=0;si<SEMINARS.length;si++){var pp=SEMINARS[si][0].split("-"); var sd=new Date(parseInt(pp[0],10),parseInt(pp[1],10)-1,parseInt(pp[2],10)); var diff=Math.round((sd-today0)/86400000); if(diff>=0){foundSem={m:parseInt(pp[1],10),d:parseInt(pp[2],10),area:SEMINARS[si][1],diff:diff}; break;}}
